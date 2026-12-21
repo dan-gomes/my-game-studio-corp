@@ -1,0 +1,48 @@
+name: Montar o app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    env:
+      TEM_CHAVE: ${{ secrets.CHAVE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: App de teste (APK para instalar direto no celular)
+        run: ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app-de-teste
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: App da loja (AAB assinado)
+        if: env.TEM_CHAVE == 'true'
+        env:
+          CHAVE_BASE64: ${{ secrets.CHAVE_BASE64 }}
+          CHAVE_ARQUIVO: loja.jks
+          CHAVE_SENHA: ${{ secrets.CHAVE_SENHA }}
+          CHAVE_APELIDO: ${{ secrets.CHAVE_APELIDO }}
+          CHAVE_SENHA_APELIDO: ${{ secrets.CHAVE_SENHA_APELIDO }}
+        run: |
+          echo "$CHAVE_BASE64" | base64 -d > loja.jks
+          ./gradlew bundleRelease --no-daemon
+          rm -f loja.jks
+
+      - uses: actions/upload-artifact@v7
+        if: env.TEM_CHAVE == 'true'
+        with:
+          name: app-da-loja
+          path: app/build/outputs/bundle/release/*.aab

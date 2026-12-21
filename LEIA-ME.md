@@ -1,0 +1,42 @@
+# My Game Studio Corp para Android
+
+> **Versão de validação, com nomes reais.** Esta versão cita empresas, consoles e jogos de verdade, só em texto. Instale direto no celular ou use com o seu grupo de teste, e não envie para a Play Store aberta ao público: a loja não aceita marcas de outras empresas sem autorização. Se um dia for publicar, troque os nomes em `codigo-fonte/src/mercado_mundial.js` e monte de novo.
+
+O jogo inteiro está em `app/src/main/assets/index.html`. O resto é o app que abre esse arquivo, guarda o progresso no aparelho e cuida do botão voltar, das bordas da tela e do exportar e importar.
+
+- Identificador: `com.gamesdani.mygamestudiocorp`. **Depois do primeiro envio para a Play Store ele não muda mais.** Se quiser outro, troque agora em `app/build.gradle.kts`, na linha `applicationId`.
+- Android 7 ou mais novo (`minSdk 24`), com alvo no Android 16 (`targetSdk 36`), que a Play Store exige desde agosto de 2026.
+- Nenhuma permissão, nem internet. O botão **Ver o trailer** abre o YouTube fora do jogo.
+
+## Caminho 1: pelo computador, com o Android Studio
+
+1. Descompacte a pasta e abra no Android Studio em **File > Open**. Espere a sincronização terminar.
+2. Ligue o celular no cabo, com a depuração USB ativada, e aperte **Run**. Ele instala uma versão de teste, separada da versão da loja.
+3. Para mandar a outras pessoas do teste: **Build > Build App Bundle(s) / APK(s) > Build APK(s)**. O `.apk` fica em `app/build/outputs/apk/debug/`.
+
+## Caminho 2: só pelo celular ou navegador, com o GitHub
+
+1. Crie um repositório **privado** no GitHub e envie todos os arquivos desta pasta, inclusive a pasta `.github`. O ramo principal precisa se chamar `main`.
+2. Abra a aba **Actions**. O fluxo **Montar o app** roda sozinho a cada envio.
+3. No fim, baixe **app-de-teste**. É um `.apk` que você instala direto no celular.
+
+## Levar o seu estúdio da página para o app
+
+1. Na página do jogo: botão de menu, **Levar para outro aparelho**, **Copiar o código**.
+2. No app: **Trazer um estúdio de outro aparelho**, cole e confirme.
+
+## Mudar o jogo
+
+O código fica em `codigo-fonte/`, separado em partes:
+
+- `src/mercado_mundial.js`: consoles, sucessos e notícias
+- `src/logic.js`: regras, notas, rivais, prêmios e acontecimentos
+- `src/telas.js`, `src/acoes.js`, `src/head.html`: telas, botões e visual
+- `src/cena.js`, `src/tv.js`, `src/som.js`: desenho do estúdio, TV e som
+- `teste/sim3.js`: robô que joga partidas inteiras para medir o equilíbrio
+
+Para montar, com Python e Node: `python3 src/montar.py` dentro de `codigo-fonte`. O resultado sai em `web/index.html`. Copie esse arquivo para `app/src/main/assets/index.html` e aumente o `versionCode` em `app/build.gradle.kts`.
+
+## Fontes de letra
+
+Pixelify Sans, Instrument Sans e Silkscreen, todas com licença livre (OFL). Os textos das licenças estão em `app/src/main/assets/licencas/`.

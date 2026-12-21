@@ -1,0 +1,14 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+# a chave nunca vai para o GitHub
+*.jks
+*.keystore
+chave.properties
+
+# resultado da montagem do jogo
+codigo-fonte/web/
+__pycache__/

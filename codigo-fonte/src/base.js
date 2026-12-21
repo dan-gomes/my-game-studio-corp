@@ -1,0 +1,28 @@
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const {low,gn,hk,HY,CR,CH,MD,FM,lvOf,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,RV,rv,MODE,busy,fm,fn}=G,VERSAO='1.1.0';
+const KEY='estudio-garagem-1',MKEY='estudio-garagem-legado',OKEY='estudio-garagem-opcoes',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ico=(h,c='')=>`<svg class="ic ${c}" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${h.match(/../g).map((b,y)=>[...parseInt(b,16).toString(2).padStart(8,'0')].map((v,x)=>v>0?`<path d="M${x} ${y}h1v1h-1z"/>`:'').join('')).join('')}</svg>`;
+const IC={g:'ff818d8db1f9ff00',j:'003c7edbffe7c300',h:'7effffff7e302000',s:'0e0a080838787830'},NAV=[['studio','Estúdio','183c7eff7e666666'],['team','Equipe','183c3c187effff66'],['lab','Pesquisa','3c7e7e7e3c183c18'],['games','Jogos','7e7e42427e7e5a5a'],['market','Mercado','03031b1bdbdbdbdb']];
+let S=null,W=null,C=null,M=null,tab='studio',seg={games:'meus',market:'paradas'},spd=1,acc=0,locked=false,parts=[],ref=null,refM=null,remote=null,canSync=false,writing=false,studioName='',mode='classico',useM=true;
+let O={som:1,mus:1,era:'auto'};
+const dlg=$('dlg'),panel=$('panel');
+const eraOf=y=>y<1992?0:y<1998?1:y<2006?2:y<2014?3:4;
+
+/* ---------- salvar: no app, em um arquivo do aparelho; na página, no navegador e na conta ---------- */
+const NAT=window.Nativo||null;
+const rd=k=>{try{return JSON.parse((NAT?NAT.ler(k):localStorage.getItem(k))||'null')}catch(e){return null}};
+const wr=(k,v)=>{try{const s=v===null?'':JSON.stringify(v);NAT?NAT.gravar(k,s):v===null?localStorage.removeItem(k):localStorage.setItem(k,s)}catch(e){}};
+const store=()=>{if(!S)return;S.at=Date.now();wr(KEY,S);push()};
+async function push(){if(!ref||!canSync||writing||!S)return;writing=true;try{await ref.set(JSON.parse(JSON.stringify(S)))}catch(e){}setTimeout(()=>writing=false,8000)}
+function keep(){if(!S||!S.games.length)return;M=G.legacy(M,S);wr(MKEY,M);if(refM)refM.set(JSON.parse(JSON.stringify(M))).catch(()=>{})}
+async function cloud(){try{const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;const c='data/users/'+id;
+ const m=await d.doc(c+'/legado').get();if(!(m.metadata?.fromCache&&!m.exists)){refM=d.doc(c+'/legado');if(m.exists&&!M){M=JSON.parse(JSON.stringify(m.data()));wr(MKEY,M);if(!S)paint()}}
+ ref=d.doc(c+'/save');const s=await ref.get();if(s.metadata?.fromCache&&!s.exists)return;remote=s.exists?JSON.parse(JSON.stringify(s.data())):null;
+ if(!remote){canSync=true;return}
+ if(!S){paint();return}
+ if(remote.id===S.id){if((remote.at||0)>(S.at||0)+5000&&remote.week>S.week&&!dlg.open){S=G.up(remote);era(1);paint()}canSync=true;return}
+ S.pend.push({t:'conflict'})}catch(e){}}
+/* código para levar o estúdio de um aparelho para outro */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function pack(){const t=JSON.stringify({s:S,m:M}),u=new TextEncoder().encode(t);try{const z=new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('gzip')));return'MGZ1:'+b64(new Uint8Array(await z.arrayBuffer()))}catch(e){return'MGS1:'+b64(u)}}
+async function unpack(x){x=x.replace(/\s+/g,'');let u=u8(x.slice(5));if(x.startsWith('MGZ1:'))u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());else if(!x.startsWith('MGS1:'))throw 0;const o=JSON.parse(new TextDecoder().decode(u));if(!o.s||!Array.isArray(o.s.staff)||!Array.isArray(o.s.games)||typeof o.s.week!=='number')throw 0;return o}

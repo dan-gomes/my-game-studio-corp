@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">My Game Studio Corp</string>
+    <string name="arquivo_salvo">Arquivo salvo.</string>
+    <string name="arquivo_erro">Não deu para abrir ou salvar o arquivo.</string>
+    <string name="sem_navegador">Não há navegador para abrir o trailer.</string>
+</resources>
