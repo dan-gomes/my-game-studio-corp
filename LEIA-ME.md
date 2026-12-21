@@ -31,8 +31,11 @@ O jogo inteiro está em `app/src/main/assets/index.html`. O resto é o app que a
 O código fica em `codigo-fonte/`, separado em partes:
 
 - `src/mercado_mundial.js`: consoles, sucessos e notícias
-- `src/logic.js`: regras, notas, rivais, prêmios e acontecimentos
-- `src/telas.js`, `src/acoes.js`, `src/head.html`: telas, botões e visual
+- `src/acervo.js`: gêneros, temas, misturas, combinações especiais, estilos e receitas. É aqui que se criam combinações novas
+- `src/novidades.js`: preço, fases, nomes, entrevistas e competições
+- `src/logic.js`: regras gerais, notas, rivais, prêmios e acontecimentos
+- `src/capas.js`: símbolos dos temas e desenho das capas
+- `src/telas.js`, `src/telas2.js`, `src/acoes.js`, `src/head.html`: telas, botões e visual
 - `src/cena.js`, `src/tv.js`, `src/som.js`: desenho do estúdio, TV e som
 - `teste/sim3.js`: robô que joga partidas inteiras para medir o equilíbrio
 

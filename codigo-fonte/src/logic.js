@@ -13,7 +13,7 @@ const HY={'acao+aventura':'Ação e aventura','acao+puzzle':'Quebra-cabeça de a
  'puzzle+rpg':'Masmorra de peças','puzzle+terror':'Sala sem saída','puzzle+ritmo':'Blocos no compasso','corrida+simulacao':'Simulador de direção','corrida+ritmo':'Trio elétrico','rpg+simulacao':'Vida no interior','rpg+luta':'Torneio de lendas','rpg+estrategia':'RPG tático','rpg+cartas':'Baralho de heróis',
  'simulacao+terror':'Plantão da noite','simulacao+ritmo':'Banda de garagem','simulacao+estrategia':'Construtor de cidades','terror+cartas':'Baralho maldito','estrategia+cartas':'Duelo de baralho'};
 const CH=[{n:'16 bits',a:1990,c:12e5},{n:'32 bits',a:1995,c:3e6},{n:'64 bits',a:2001,c:8e6},{n:'Alta definição',a:2007,c:2e7}],MD=[{n:'Cartucho',a:1986,c:4e5},{n:'CD',a:1994,c:8e5},{n:'DVD',a:2001,c:2e6},{n:'Só download',a:2009,c:3e6}],FM=[{n:'De mesa',c:8e5,m:1,y:7},{n:'Portátil',c:5e5,m:.75,y:8}];
-const GK=Object.keys(GE),hk=(a,b)=>GK.indexOf(a)<GK.indexOf(b)?a+'+'+b:b+'+'+a,gn=(a,b,t)=>!b?GE[a].n:t==='onibus'&&hk(a,b)==='corrida+simulacao'?'Simulador de ônibus':HY[hk(a,b)]||`${GE[a].n} com ${low(b)}`,low=(a,b,t)=>{const n=gn(a,b,t);return n.startsWith('RPG')?n:n[0].toLowerCase()+n.slice(1)};
+const GK=Object.keys(GE),hk=(a,b)=>GK.indexOf(a)<GK.indexOf(b)?a+'+'+b:b+'+'+a,gn=(a,b,t)=>!b?(t&&ES[t+'|'+a]?ES[t+'|'+a].n:GE[a].n):t==='onibus'&&hk(a,b)==='corrida+simulacao'?'Simulador de ônibus':HY[hk(a,b)]||`${GE[a].n} com ${low(b)}`,low=(a,b,t)=>{const n=gn(a,b,t);return n.startsWith('RPG')?n:n[0].toLowerCase()+n.slice(1)};
 const ideal=(a,b)=>{const x=GE[a].i;if(!b)return x;const v=x.map((q,i)=>q*.6+GE[b].i[i]*.4),o=v.map(Math.floor);let l=10-o.reduce((p,q)=>p+q,0);v.map((q,i)=>[q-o[i],i]).sort((p,q)=>q[0]-p[0]).forEach(e=>{if(l-->0)o[e[1]]++});return o};
 // afinidade do tema com cada gênero, na ordem de GK: 0 estranho, 1 funciona, 2 combina muito
 const TH={
@@ -34,11 +34,12 @@ const TH={
  carnaval:{n:'Carnaval',f:'111210200210',t:['Rainha da Bateria','Bloco na Rua','Quarta de Cinzas'],c:26},
  novela:{n:'Novela',f:'020101201101',t:['Capítulo Final','A Gêmea Má','Cenas do Próximo'],c:28}};
 /*{{MERCADO_MUNDIAL}}*/
+/*{{ACERVO}}*/
 const SZ=[{n:'Pequeno',w:10,c:1500,e:.8,m:1,p:14,q:1,r:4},{n:'Médio',w:20,c:12000,e:1.75,m:1.5,p:26,q:2,r:10},{n:'Grande',w:34,c:80000,e:3.4,m:2.2,p:45,q:4,r:24}];
 const TE=[['sprites','Sprites grandes','g',.25,18,1986],['fm','Trilha com sintetizador','s',.35,15,1986],['save','Salvar o progresso','h',.3,22,1987],['fases','Editor de fases','j',.25,26,1988],['camadas','Fundo em camadas','g',.25,40,1990],['voz','Vozes gravadas','h',.35,55,1993],['cd','Música em CD','s',.4,50,1994],['tri','Gráficos 3D','g',.45,85,1995],['ia','Inimigos espertos','j',.35,80,1997],['online','Modo online','j',.4,120,2000],['ramos','História com escolhas','h',.5,130,2003],['fisica','Física realista','j',.35,140,2004],['orq','Orquestra de verdade','s',.5,140,2005],['hd','Gráficos em HD','g',.5,190,2007],['mundo','Mundo aberto','j',.5,250,2010],['captura','Captura de movimento','h',.5,240,2011],['gerado','Mundos que se criam sozinhos','j',.5,270,2014],['luz','Luz realista','g',.55,300,2018],['espacial','Som em três dimensões','s',.5,260,2019],['vivo','Jogo que muda toda semana','j',.5,320,2020],['conversa','Personagens que conversam','h',.55,340,2023]].map(([id,n,k,m,c,y])=>({id,n,k,m,c,y}));
 const OF=[{n:'Garagem dos seus pais',cap:2,m:900,c:0,s:1},{n:'Sala em cima da padaria',cap:4,m:4500,c:60000,s:5},{n:'Andar inteiro no centro',cap:7,m:24000,c:700000,s:22},{n:'Prédio com o seu nome',cap:10,m:95000,c:9e6,s:70}];
 const MK=[{id:'cartaz',n:'Cartaz na locadora',c:400,h:10,a:1986,z:2005},{id:'revista',n:'Anúncio em revista',c:4000,h:24,a:1986,z:2011},{id:'feira',n:'Estande em feira de games',c:25000,h:42,a:1993,z:2099},{id:'tv',n:'Comercial de TV',c:160000,h:75,a:1996,z:2099},{id:'stream',n:'Enviar para streamers',c:15000,h:40,a:2011,z:2099}];
-const GO=[['l1','Lance seu primeiro jogo',S=>S.games.length>0,8],['n6','Receba nota 6 ou mais',S=>S.games.some(g=>g.score>=6),10],['tr','Treine alguém até o nível 2 da carreira',S=>S.staff.some(p=>Object.values(p.lv).some(v=>v>1)),8],['c1','Contrate alguém',S=>S.staff.length>1,12],['gm','Lance um jogo de tamanho médio',S=>S.games.some(g=>g.size>0),15],['mx','Misture dois gêneros em um jogo',S=>S.hyb.length>0,15],['v10','Venda 10 mil cópias de um jogo',S=>S.games.some(g=>g.units>=1e4),20],['of1','Saia da garagem',S=>S.office>0,25],['n8','Receba nota 8 ou mais',S=>S.games.some(g=>g.score>=8),30],['sq','Lance uma continuação com nota 8 ou mais',S=>S.games.some(g=>g.part>1&&g.score>=8),30],['df','Forme alguém em direção ou produção',S=>S.staff.some(p=>p.lv.dir||p.lv.prod),30],['f50','Junte 50 mil fãs',S=>S.fans>=5e4,40],['of2','Ocupe um andar inteiro',S=>S.office>1,50],['rf','Vire referência em um tema',S=>Object.values(S.tl).some(o=>o.l>=5),50],['n9','Receba nota 9 ou mais',S=>S.games.some(g=>g.score>=9),60],['tf','Ganhe um troféu na festa de fim de ano',S=>S.troph.some(t=>t.c!=='abacaxi'),30],['pt','Leve um jogo para outra plataforma',S=>S.games.some(g=>g.ports?.length),20],['bs','Compre um estúdio rival',S=>Object.values(S.rv).some(r=>r.owned),60],['of3','Tenha um prédio com o seu nome',S=>S.office>2,80],['con','Lance o seu próprio console',S=>S.cons.length>0,80],['v1m','Venda 1 milhão de cópias de um jogo',S=>S.games.some(g=>g.units>=1e6),90]],OLDGO=['l1','n6','c1','gm','v10','of1','n8','f50','of2','n9','v1m'];
+const GO=[['l1','Lance seu primeiro jogo',S=>S.games.length>0,8],['es1','Faça uma combinação especial, como Ação criminal',S=>S.esp.length>0,8],['rc1','Descubra uma receita entre design, jogabilidade, história e som',S=>S.rec.length>0,8],['en1','Dê uma entrevista',S=>S.nent>0,8],['n6','Receba nota 6 ou mais',S=>S.games.some(g=>g.score>=6),10],['tr','Treine alguém até o nível 2 da carreira',S=>S.staff.some(p=>Object.values(p.lv).some(v=>v>1)),8],['c1','Contrate alguém',S=>S.staff.length>1,12],['gm','Lance um jogo de tamanho médio',S=>S.games.some(g=>g.size>0),15],['mx','Misture dois gêneros em um jogo',S=>S.hyb.length>0,15],['v10','Venda 10 mil cópias de um jogo',S=>S.games.some(g=>g.units>=1e4),20],['of1','Saia da garagem',S=>S.office>0,25],['n8','Receba nota 8 ou mais',S=>S.games.some(g=>g.score>=8),30],['sq','Lance uma continuação com nota 8 ou mais',S=>S.games.some(g=>g.part>1&&g.score>=8),30],['df','Forme alguém em direção ou produção',S=>S.staff.some(p=>p.lv.dir||p.lv.prod),30],['f50','Junte 50 mil fãs',S=>S.fans>=5e4,40],['of2','Ocupe um andar inteiro',S=>S.office>1,50],['rf','Vire referência em um tema',S=>Object.values(S.tl).some(o=>o.l>=5),50],['n9','Receba nota 9 ou mais',S=>S.games.some(g=>g.score>=9),60],['tf','Ganhe um troféu na festa de fim de ano',S=>S.troph.some(t=>t.c!=='abacaxi'),30],['pt','Leve um jogo para outra plataforma',S=>S.games.some(g=>g.ports?.length),20],['bs','Compre um estúdio rival',S=>Object.values(S.rv).some(r=>r.owned),60],['of3','Tenha um prédio com o seu nome',S=>S.office>2,80],['con','Lance o seu próprio console',S=>S.cons.length>0,80],['v1m','Venda 1 milhão de cópias de um jogo',S=>S.games.some(g=>g.units>=1e6),90],['mes1','Ganhe o jogo do mês',S=>S.mes.length>0,12],['top1','Chegue ao primeiro lugar das paradas',S=>S.topo>0,20],['fe1','Suba ao pódio do Festival Primeiro Play',S=>S.troph.some(t=>t.c==='fest'),25],['co1','Vença a Copa dos Estúdios',S=>S.troph.some(t=>t.c==='copa'),40],['ap1','Complete um ano perfeito',S=>S.anos>0,30],['es10','Faça 10 combinações especiais',S=>S.esp.length>9,30],['rc10','Descubra 10 receitas de estilos',S=>S.rec.length>9,30],['hy10','Descubra 10 misturas de gêneros',S=>S.hyb.length>9,30],['op1','Lance uma expansão ou uma nova versão de um clássico',S=>S.games.some(g=>g.ops?.some(o=>o==='exp'||o==='rem')),25],['gl12','Lance jogos de 12 gêneros',S=>Object.keys(S.gl).length>11,50],['n95','Receba nota 9,5 ou mais',S=>S.games.some(g=>g.score>=9.5),80],['es30','Faça 30 combinações especiais',S=>S.esp.length>29,70],['rc25','Descubra 25 receitas de estilos',S=>S.rec.length>24,70],['gl20','Lance jogos de todos os 20 gêneros',S=>Object.keys(S.gl).length>19,90],['ap10','Complete 10 anos perfeitos',S=>S.anos>9,90]],OLDGO=['l1','n6','c1','gm','v10','of1','n8','f50','of2','n9','v1m'];
 const FN=['Bia','Rafa','Dudu','Tainá','Jorge','Lívia','Caio','Naná','Wesley','Yumi','Tonho','Carol','Iara','Beto','Sueli','Davi','Mirela','Zeca','Kátia','Ruan','Jandira','Otávio','Lia','Moacir','Pilar','Edu','Rosana','Vitor','Cida','Heitor','Malu','Nando','Teca','Ubiratan','Zuleica','Gael'];
 const R=Math.random,rnd=(a,b)=>a+R()*(b-a),pick=a=>a[Math.floor(R()*a.length)],cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const year=S=>1986+Math.floor(S.week/48),yf=S=>1986+S.week/48,month=S=>Math.floor(S.week%48/4);
@@ -51,18 +52,18 @@ const plats=S=>Object.keys(PL).filter(k=>base(k,yf(S))>0);
 const fit=(t,g,b)=>Math.min(+TH[t].f[GK.indexOf(g)],b?+TH[t].f[GK.indexOf(b)]:2);
 const topL=(S,j,now)=>S.staff.reduce((a,p)=>Math.max(a,now&&p.job!==j?0:p.lv[j]||0),0);
 const mult=(S,k)=>TE.reduce((a,t)=>a+(t.k===k&&S.techs.includes(t.id)?t.m:0),1);
-const expct=S=>4.8*Math.exp(.088*(yf(S)-1986))*(M0(S).bar||1);
+const expct=S=>4.8*Math.exp(.0905*(yf(S)-1986))*(M0(S).bar||1);
 const look=()=>({sk:pick(['#f1c49c','#d99a68','#b06f42','#7d4a2b','#5e3620']),hc:pick(['#1d1412','#3b2314','#6b3d1c','#c98a34','#8c2f1f']),hs:Math.floor(R()*5),sh:pick(['#d23a20','#3457c9','#ffcb3d','#7a3fa0','#f5f0e6','#2f9e5b','#e87fa5'])});
 const person=S=>{const y=yf(S)-1986,p={n:pick(FN.filter(n=>!S.staff.some(s=>s.n===n))),look:look()},top=pick(K);
  for(const k of K)p[k]=+cl(rnd(1.2,3.4)+y*.13+(k===top?rnd(1.6,2.8):0),1,10).toFixed(1);
  p.pay=Math.round((400+(p.g+p.j+p.h+p.s)*90)*(1+y*.16)/50)*50;const j={g:'arte',j:'prog',h:'rote',s:'som'}[top];p.job=j;p.lv={[j]:cl(1+Math.floor(y/9+R()*1.6),1,4)};return p};
-const NEW=()=>({rv:{},rg:[],hr:[],bo:{},ex:{},troph:[],wish:null,prom:null,port:null,off:[]});
-const fresh=(name,mode='classico',M=null)=>{const S={v:4,mode,...NEW(),gl:{},tl:{},hyb:[],series:{},cons:[],build:null,done:[],id:Date.now().toString(36)+Math.floor(R()*1e6).toString(36),studio:name||'Pixel de Quintal',week:0,cash:12000,fans:0,rp:6,gas:100,office:0,staff:[{n:'Você',me:1,job:'prog',lv:{prog:1},g:3,j:3.6,h:3,s:2.4,pay:0,look:{sk:'#d99a68',hc:'#1d1412',hs:0,sh:'#d23a20'}}],themes:Object.keys(TH).filter(k=>!TH[k].c),genres:GK.filter(k=>!GE[k].u),techs:[],known:{},learn:{},dev:null,job:null,sales:[],games:[],log:[],pend:[],flags:{},held:0,trend:null,cands:null,over:0};
+const NEW=()=>({rv:{},rg:[],hr:[],bo:{},ex:{},troph:[],wish:null,prom:null,port:null,off:[],...NOVO()});
+const fresh=(name,mode='classico',M=null)=>{const S={v:5,mode,...NEW(),gl:{},tl:{},hyb:[],series:{},cons:[],build:null,done:[],id:Date.now().toString(36)+Math.floor(R()*1e6).toString(36),studio:name||'Pixel de Quintal',week:0,cash:12000,fans:0,rp:6,gas:100,office:0,staff:[{n:'Você',me:1,job:'prog',lv:{prog:1},g:3,j:3.6,h:3,s:2.4,pay:0,look:{sk:'#d99a68',hc:'#1d1412',hs:0,sh:'#d23a20'}}],themes:Object.keys(TH).filter(k=>!TH[k].c),genres:GK.filter(k=>!GE[k].u),techs:[],known:{},learn:{},dev:null,job:null,sales:[],games:[],log:[],pend:[],flags:{},held:0,trend:null,cands:null,over:0};
  if(M){for(const a of['gl','tl'])for(const[k,l]of Object.entries(M[a]||{})){const n=Math.max(1,Math.ceil(l/2));if(n>1)S[a][k]={l:n,x:XP[n-1]}}Object.assign(S.known,M.known);Object.assign(S.learn,M.learn);S.legado=1}
  if(mode==='aperto')S.cash=3000;
  if(mode==='mono')S.themes=[pick(Object.keys(TH))];
  if(mode==='noventa'){Object.assign(S,{week:48*9,cash:95000,office:1,rp:25,fans:1500});S.techs=TE.filter(t=>t.y<=1993).map(t=>t.id);S.staff[0].lv.prog=3;for(const k of K)S.staff[0][k]+=1.5;S.staff.push(person(S),person(S));unlock(S);S.pend=[]}
- news(S,mode==='noventa'?'Você abriu um estúdio em cima da padaria.':'Você abriu um estúdio na garagem dos seus pais.');S.off=Object.keys(PL).filter(k=>PL[k].z<=yf(S));sync(S);semear(S);return S};
+ news(S,mode==='noventa'?'Você abriu um estúdio em cima da padaria.':'Você abriu um estúdio na garagem dos seus pais.');S.off=Object.keys(PL).filter(k=>PL[k].z<=yf(S));sync(S);semear(S);novoAno(S);return S};
 // consoles do jogador entram na lista de plataformas; saves antigos ganham os campos novos
 function sync(S){for(const k of Object.keys(PL)){if(PL[k].own)delete PL[k];else{PL[k].bo=S?.bo?.[k]||1;PL[k].ex=S?.ex?.[k]||0}}for(const c of S?.cons||[])PL[c.id]={n:c.name,d:'seu console',a:c.a,z:c.z,p:c.p,l:0,f:c.f,own:1};return S}
 function up(S){if(!S)return S;if(!(S.v>=2)){S.gl={};S.tl={};S.hyb=[];S.series={};S.cons=[];S.build=null;S.done=OLDGO.slice(0,S.goal||0);
@@ -73,6 +74,8 @@ function up(S){if(!S)return S;if(!(S.v>=2)){S.gl={};S.tl={};S.hyb=[];S.series={}
   for(const g of S.games)g.cat=g.cat||{g:g.score,j:g.score,h:g.score,s:g.score};for(const[n,e]of Object.entries(S.series))e.fans=e.fans??Math.round(S.games.filter(g=>(g.root||g.name)===n).reduce((a,g)=>a+g.units,0)*.05);S.v=3}
  if(S.v<4){const t=k=>TROCA[k]||k;for(const g of S.games){g.plat=t(g.plat);if(g.ports)g.ports=g.ports.map(t)}if(S.dev)S.dev.plat=t(S.dev.plat);if(S.port)S.port.plat=t(S.port.plat);for(const g of [...S.rg,...S.hr])g.plat=t(g.plat);
   S.log=S.log.map(([w,x])=>[w,Object.entries(NOMES_ANTIGOS).sort((a,b)=>b[0].length-a[0].length).reduce((q,[a,b])=>q.replaceAll(a,b),x)]);S.bo={};S.ex={};S.off=Object.keys(PL).filter(k=>PL[k].z<=yf(S));sync(S);semear(S);S.v=4}
+ if(S.v<5){for(const[k,v]of Object.entries(NOVO()))if(S[k]===undefined)S[k]=v;if(S.mode!=='mono')for(const k in TH)if(!TH[k].c&&!S.themes.includes(k))S.themes.push(k);for(const k of GK)if(!GE[k].u&&!S.genres.includes(k))S.genres.push(k);
+  for(const g of S.games){const e=esp(g.theme,g.genre,g.genre2);if(e&&!S.esp.includes(e))S.esp.push(e)}novoAno(S);S.v=5}
  return sync(S)}
 const XP=[0,3,7,13,21];
 function xp(o,k,size,score){const e=o[k]=o[k]||{l:1,x:0};e.x+=1+size+(score>=7?1:0);if(e.l<5&&e.x>=XP[e.l]){e.l++;return e.l}return 0}
@@ -81,7 +84,7 @@ const lvOf=(o,k)=>o[k]?o[k].l:0;
 const TC=[0,6,10,16,24],tc=p=>Math.round((TC[p.lv[p.job]]||0)*CR[p.job].k),can=(p,j)=>Object.entries(CR[j].q||{}).every(([a,n])=>(p.lv[a]||0)>=n),sw=j=>CR[j].q?12:5;
 function train(S,p){const c=tc(p);if(!c||S.rp<c)return;S.rp-=c;p.lv[p.job]++;p.pay=Math.round(p.pay*1.08/50)*50;for(const k in CR[p.job].b)p[k]=+cl(p[k]+(CR[p.job].q?.25:.5),0,12).toFixed(2);unlock(S)}
 function swap(S,p,j){const c=sw(j);if(!can(p,j)||S.rp<c)return;S.rp-=c;p.job=j;p.lv[j]=p.lv[j]||1;unlock(S)}
-function unlock(S){for(const k of GK){const u=GE[k].u;if(u&&!S.genres.includes(k)&&topL(S,u[0])>=u[1]){S.genres.push(k);news(S,`A equipe aprendeu a fazer jogos de ${low(k)}.`);S.pend.push({t:'toast',d:`Gênero novo: ${low(k)}. Veio de ${CR[u[0]].n.toLowerCase()} nível ${u[1]}.`})}}}
+function unlock(S){for(const k of GK){const u=GE[k].u;if(u&&!S.genres.includes(k)&&!(GE[k].y>yf(S))&&topL(S,u[0])>=u[1]){S.genres.push(k);news(S,`A equipe aprendeu a fazer jogos de ${low(k)}.`);S.pend.push({t:'toast',d:`Gênero novo: ${low(k)}. Veio de ${CR[u[0]].n.toLowerCase()} nível ${u[1]}.`})}}}
 /* continuações */
 const seqs=S=>Object.entries(S.series).filter(([,e])=>!e.ended).map(([n,e])=>({n,...e,wait:Math.max(0,40-(S.week-e.last))}));
 /* console próprio */
@@ -94,8 +97,9 @@ function conLaunch(S){const b=S.build,q=conQ(S,b),y=yf(S),ct={};for(const g of S
  const c={id:'meu'+(S.cons.length+1),name:b.name,a:y,z:y+FM[b.form].y,p:Math.round(500*Math.exp(.085*(y-1990))*(.15+q*.95)*FM[b.form].m),f:Object.keys(ct).sort((a,z)=>ct[z]-ct[a]).slice(0,3),q:+(1+q*9).toFixed(1),units:0};
  S.cons.push(c);S.build=null;S.rp+=25;sync(S);news(S,`O estúdio lançou o próprio console: ${c.name}.`);S.pend.push({t:'msg',h:`${c.name} está nas lojas`,x:1,d:`A imprensa deu nota ${String(c.q).replace('.',',')} ao console. ${c.f.length?`O público dele gosta do que vocês mais fazem: ${c.f.map(k=>low(k)).join(', ')}. `:''}Jogos seus com nota 8 ou mais aumentam as vendas do aparelho.`})}
 function news(S,t){S.log.unshift([S.week,t]);S.log.length=Math.min(S.log.length,90)}
-const costOf=(S,W)=>Math.round(SZ[W.size].c*(W.genre2?1.25:1)*(1-.04*topL(S,'prod',1))/100)*100+Math.round(PL[W.plat].l*(S.flags.dolar>S.week?1.3:1)/100)*100;
-function start(S,W){S.cash-=costOf(S,W);const e=W.ser&&S.series[W.ser];S.dev={name:W.name,theme:W.theme,genre:W.genre,genre2:W.genre2||null,ser:W.ser||null,plat:W.plat,size:W.size,focus:[...W.focus],wk:0,tot:SZ[W.size].w,pts:[0,0,0,0],bugs:0,hype:3*topL(S,'prod',1)+(lvOf(S.tl,W.theme)>=5?15:0)+(e?Math.round(e.score*3+8)+(S.prom?.n===W.ser?20:0):0),mk:[],used:[],crunch:false,ready:false,spent:costOf(S,W)}}
+const custoCapa=(S,W)=>(ART.find(a=>a[0]===W.capa?.a)||ART[0])[2]*sc(S);
+const costOf=(S,W)=>custoCapa(S,W)+Math.round(SZ[W.size].c*(W.genre2?1.25:1)*(1-.04*topL(S,'prod',1))/100)*100+Math.round(PL[W.plat].l*(S.flags.dolar>S.week?1.3:1)/100)*100;
+function start(S,W){S.cash-=costOf(S,W);const e=W.ser&&S.series[W.ser];S.dev={name:W.name,theme:W.theme,genre:W.genre,genre2:W.genre2||null,ser:W.ser||null,plat:W.plat,size:W.size,focus:[...W.focus],wk:0,tot:SZ[W.size].w,pts:[0,0,0,0],bugs:0,pub:W.pub||null,est:Object.fromEntries(AX.map(k=>[k,W.est?.[k]||pick(Object.keys(ST[k].o))])),capa:W.capa||null,fa:{},hype:(ART.find(a=>a[0]===W.capa?.a)||ART[0])[3]+(S.tt?.t===W.theme?6:0)+3*topL(S,'prod',1)+(lvOf(S.tl,W.theme)>=5?15:0)+(e?Math.round(e.score*3+8)+(S.prom?.n===W.ser?20:0):0),mk:[],used:[],crunch:false,ready:false,spent:costOf(S,W)}}
 const power=S=>.6+.4*S.gas/100;
 function work(S){const d=S.dev,out=[];
  if(d.ready){const f=.9+S.staff.length*.55;d.bugs=Math.max(0,d.bugs-f*power(S));S.gas=cl(S.gas-.3,0,100);return out}
@@ -104,23 +108,30 @@ function work(S){const d=S.dev,out=[];
  d.wk++;d.bugs+=(.22+d.size*.28)*(d.crunch?2.2:1)*rnd(.6,1.5)*(1+(100-S.gas)/120);
  S.gas=cl(S.gas-(d.crunch?3.6:.9),0,100);S.rp+=.2*S.staff.length+.12;
  if(d.wk>=d.tot){d.ready=true;d.crunch=false;S.pend.push({t:'ready'})}
- else for(const at of [.3,.65])if(d.wk===Math.round(d.tot*at)&&R()<.85){const e=pick(Object.keys(EV).filter(k=>!d.used.includes(k)&&!EV[k].x&&!GEV[k]&&k!=='pirata'&&!(S.flags.last||[]).includes(k)&&(!EV[k].if||EV[k].if(S,d))));if(e){d.used.push(e);S.flags.last=[e,...(S.flags.last||[])].slice(0,4);S.pend.push({t:'ev',id:e})}}
+ else if(!d.fa)d.fa={};
+ if(!d.ready)for(const[n,at]of[[2,.36],[3,.78]])if(d.wk>=Math.round(d.tot*at)&&!d.fa?.[n]&&!S.pend.some(p=>p.t==='fase')){S.pend.push({t:'fase',n});break}
+ if(!d.ready)for(const at of [.3,.65])if(d.wk===Math.round(d.tot*at)&&R()<.85){const e=pick(Object.keys(EV).filter(k=>!d.used.includes(k)&&!EV[k].x&&!GEV[k]&&k!=='pirata'&&!(S.flags.last||[]).includes(k)&&(!EV[k].if||EV[k].if(S,d))));if(e){d.used.push(e);S.flags.last=[e,...(S.flags.last||[])].slice(0,4);S.pend.push({t:'ev',id:e})}}
  return out}
 function rate(S,d){const id=ideal(d.genre,d.genre2),e=d.ser&&S.series[d.ser];
  const diff=id.reduce((a,v,n)=>a+Math.abs(v-d.focus[n]),0),m=cl(1-diff/10,0,1),f=fit(d.theme,d.genre,d.genre2)/2;
- const ratio=d.pts.reduce((a,b)=>a+b,0)/d.tot/(expct(S)*SZ[d.size].e*(e?1.04+.07*(e.part-1):1)),A=.34*m,B=.2*f,C=.46*Math.min(ratio,1.2)/1.2,x=A+B+C,main=9*x**1.3,why=[];
+ const ratio=d.pts.reduce((a,b)=>a+b,0)/d.tot/(expct(S)*SZ[d.size].e*(e?1.04+.07*(e.part-1):1)),E=estilos(d),P=(faseQ(d,2)+faseQ(d,3))/2,A=.28*m,B=.17*f,D=.1*E.v,Q=.07*P,C=.38*Math.min(ratio,1.2)/1.2,x=A+B+C+D+Q,main=8.8*x**1.42,why=[];
  // cada linha da explicação soma na nota; o começo de todo jogo é 1
- for(const[l,v,mx]of[['Equilíbrio do foco',A,.34],['Tema com gênero',B,.2],['Capricho da equipe',C,.46]])why.push([l,x?main*v/x:0,9*mx]);
+ for(const[l,v,mx]of[['Equilíbrio do foco',A,.28],['Tema com gênero',B,.17],['Estilos que se completam',D,.1],['Prioridades de cada fase',Q,.07],['Capricho da equipe',C,.38]])why.push([l,x?main*v/x:0,9*mx]);
  let sc=1+main;const bug=sc*Math.min(.35,d.bugs*.018);sc-=bug;if(bug>.05)why.push(['Bugs',-bug]);
  const rep=!e&&S.games.slice(0,2).some(g=>g.theme===d.theme&&g.genre===d.genre&&(g.genre2||null)===(d.genre2||null));if(rep){sc-=1.2;why.push(['Fórmula repetida',-1.2])}
  const fresh=e?S.techs.length>e.techs:null;if(e){const v=(fresh?.2:-.6)-.2*(e.part-1);sc+=v;why.push([fresh?'Continuação com novidade':'Continuação sem novidade',v])}
- if(d.genre2&&f===1){sc+=.35;why.push(['Mistura que deu certo',.35])}
- return{sc:cl(sc,1,10),m,f,ratio,rep,fresh,why:why.map(w=>w.map(v=>typeof v==='number'?+v.toFixed(2):v))}}
-function tip(S,d,r,id){const w=r.why.slice(0,3).map(([l,v,m])=>m-v),k=w.indexOf(Math.max(...w));
+ if(d.genre2&&f===1){sc+=.25;why.push(['Mistura que deu certo',.25])}
+ if(esp(d.theme,d.genre,d.genre2)&&!rep){sc+=.2;why.push(['Combinação especial',.2])}
+ return{sc:cl(sc,1,10),m,f,E,ratio,rep,fresh,why:why.map(w=>w.map(v=>typeof v==='number'?+v.toFixed(2):v))}}
+function tip(S,d,r,id){const w=r.why.slice(0,5).map(([l,v,m])=>m-v),k=w.indexOf(Math.max(...w));
  if(k===0){const df=id.map((v,n)=>[v-d.focus[n],KN[K[n]]]).sort((a,b)=>b[0]-a[0]);return df[0][0]>0?`Da próxima vez, tire fichas de ${df[3][1]} e coloque em ${df[0][1]}.`:'O foco estava certo. Agora é evoluir a equipe.'}
  if(k===1){const o=S.genres.filter(g=>fit(d.theme,g)===2).slice(0,3).map(g=>low(g));return o.length?`${TH[d.theme].n} combina melhor com ${o.join(', ')}.`:`Nenhum gênero que vocês dominam combina muito com ${TH[d.theme].n.toLowerCase()}.`}
+ if(k===2){const u=r.E.a.slice().sort((a,b)=>a[2]-b[2])[0];return u&&u[2]<1?`${ST[u[0]].n}: ${ST[u[0]].o[u[1]][0].toLowerCase()} não conversa com ${low(d.genre,d.genre2,d.theme)}. Teste outro estilo.`:'Os estilos combinam com o jogo, mas não entre si. Procure uma receita nova entre design, jogabilidade, história e som.'}
+ if(k===3){const n=faseQ(d,2)<=faseQ(d,3)?2:3,v=fv(d,n),b=v.indexOf(Math.max(...v.map((x,i)=>d.fa?.[n]?.includes(i)?-1:x)));return`Na fase de ${FA[n].n.toLowerCase()}, ${low(d.genre,d.genre2,d.theme)} pede ${FA[n].o[b][0].toLowerCase()}.`}
  const pc=Math.round(r.ratio*100);return pc>=120?'Não sobrou quase nada para melhorar. Guarde esta receita.':pc>=95?`A equipe entregou ${pc}% do que ${year(S)} pede. Com 120%, essa parte da nota chega ao máximo.`:`A equipe entregou ${pc}% do que ${year(S)} pede. Treine gente, pesquise técnicas ou faça um jogo menor.`}
-function release(S){const d=S.dev,r=rate(S,d),e=d.ser&&S.series[d.ser],id=ideal(d.genre,d.genre2),y=year(S),yy=yf(S);
+// fãs que compram no lançamento: acima de 600 mil, cada fã novo pesa menos
+const vf=S=>S.fans<6e5?S.fans:6e5*(S.fans/6e5)**.45;
+function release(S,L={}){const d=S.dev,r=rate(S,d),e=d.ser&&S.series[d.ser],id=ideal(d.genre,d.genre2),y=year(S),yy=yf(S);
  const revs=(y<2004?['Joga Mais','Pixel Popular','Fliperama News','Fita Cassete']:y<2014?['Joga Mais','Portal Pixel','Fliperama TV','Fórum da Fita']:['Joga Mais','Pixel Diário','Canal do Zeca','Podcast da Fita']).map(n=>[n,Math.round(cl(r.sc+rnd(-.75,.75),1,10))]);
  const score=+(revs.reduce((a,b)=>a+b[1],0)/4).toFixed(1),say=[],q=score/10,gs=[d.genre,d.genre2].filter(Boolean);
  const df=id.map((v,n)=>[v-d.focus[n],K[n]]).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0])),nm=low(d.genre,d.genre2,d.theme);
@@ -130,24 +141,31 @@ function release(S){const d=S.dev,r=rate(S,d),e=d.ser&&S.series[d.ser],id=ideal(
  say.push(e&&!r.fresh?'É o mesmo jogo com outro número na capa.':e&&score>e.score?'Continuação que supera o anterior. Raro.':r.rep?'De novo a mesma fórmula? Cansou.':score>=8.5?pick(['Já está na lista dos melhores do ano.','Perdi o ônibus jogando isso.','Cancelei um jantar por causa deste jogo.']):score>=6.5?(y<2004?'Vale alugar no fim de semana. E talvez comprar.':'Vale o preço cheio, sem esperar promoção.'):score>=4.5?'Tem boas ideias, mas falta alguma coisa.':(y<2004?'Devolva a fita antes do prazo.':'Peça o reembolso enquanto dá.'));
  // o que pesou nas vendas
  const extra=[],mul=[],m=(l,v)=>{if(Math.abs(v-1)>.005)mul.push([l,+v.toFixed(2)]);return v},pl=PL[d.plat],own=pl.own,tr=S.trend&&gs.includes(S.trend.g),fv=gs.some(g=>pl.f.includes(g));
- let k=m('Tamanho do jogo',SZ[d.size].m)*m('Expectativa',1+d.hype/120)*m(`Público do ${pl.n}`,fv?1.25:1)*m('Gênero na moda',tr?1.35:1)*m('Plano Real',yy>=1994.5&&yy<1995.5?1.2:1)*m('Todo mundo em casa',S.flags.casa>S.week?1.25:1)*m('Nível do gênero e do tema',1+.07*Math.max(0,lvOf(S.gl,d.genre)-1)+.07*Math.max(0,lvOf(S.tl,d.theme)-1))*m('Mistura de gêneros',d.genre2&&r.f?(HY[hk(d.genre,d.genre2)]?1.25:1.1):1)*m('Nome da série',e?1.25:1);
+ let k=m('Tamanho do jogo',SZ[d.size].m)*m('Expectativa',1+Math.min(d.hype,90+d.hype*.2)/125)*m(`Público do ${pl.n}`,fv?1.25:1)*m('Gênero na moda',tr?1.35:1)*m('Plano Real',yy>=1994.5&&yy<1995.5?1.2:1)*m('Todo mundo em casa',S.flags.casa>S.week?1.25:1)*m('Nível do gênero e do tema',1+.07*Math.max(0,lvOf(S.gl,d.genre)-1)+.07*Math.max(0,lvOf(S.tl,d.theme)-1))*m('Mistura de gêneros',d.genre2&&r.f?(HYT[hk(d.genre,d.genre2)]?1.25:1.12):1)*m('Nome da série',e?1.25:1);
+ const es=esp(d.theme,d.genre,d.genre2),pi=d.pub?TH[d.theme].p.indexOf(d.pub):1,cb=capaBonus(d.capa,d),mod=L.mod&&modos(S,d).includes(L.mod)?L.mod:'cheio',pr=mod==='gratis'?1:cl(L.r||1,.4,2),va=valor(S,score,d),D=mod==='gratis'?1:demanda(pr,va);
+ k*=m(es?ES[es].n:'',es?1.15:1)*m(['Público acertado em cheio','Público certo','Público errado'][pi],[1.12,1,.82][pi])*m('Tema na moda',S.tt?.t===d.theme?1.2:1)*m('Capa que chama atenção',1+cb*.03)*m('Demonstração grátis',mod==='demo'?(score>=7?1.2:score<5.5?.8:1.03):1);
  const cp=S.rg.filter(g=>g.i<10&&gs.includes(g.genre)).sort((a,b)=>b.score-a.score)[0];if(cp){if(cp.score>score+.3){k*=m(`Disputa com ${cp.n}`,.8);extra.push(`${cp.n} (${quem(cp.o)}) disputou o mesmo público.`)}else{cp.tot*=.75;k*=m(`Ganhou de ${cp.n}`,1.08);extra.push(`Você tirou público de ${cp.n} (${quem(cp.o)}).`)}}
  if(S.wish&&S.wish.theme===d.theme&&gs.includes(S.wish.genre)){if(score>=6){k*=m('Pedido dos fãs',1.2);S.fans+=Math.round(S.fans*.05+200);S.rp+=10;extra.push(`${S.wish.fan}, escreveu de novo. Só tinha a palavra "OBRIGADO", em letras enormes.`)}else extra.push(`${S.wish.fan}, disse que o irmão estava certo.`);S.wish=null}
- const total=(base(d.plat,yy)*1000*(.0015+.04*q**3.3)*k+S.fans*q*.35+(e?(e.fans||0)*q*.5:0))*rnd(.9,1.12);
+ const total=(base(d.plat,yy)*1000*(.0014+.031*q**3.3)*k+vf(S)*q*.33+(e?Math.min(e.fans||0,3e6)*q*.4:0))*rnd(.9,1.12)*m('Preço',D)*(mod==='gratis'?m('Grátis',5):1);
  const cat={};K.forEach((c,n)=>cat[c]=+cl(score*.7+3*Math.min(1,d.pts[n]/d.tot/(expct(S)*SZ[d.size].e*.4)),0,10).toFixed(1));
- const g={name:d.name,theme:d.theme,genre:d.genre,genre2:d.genre2||null,root:d.ser||d.name,part:e?e.part+1:1,plat:d.plat,size:d.size,focus:d.focus,score,wk:S.week,units:0,money:0,spent:d.spent,cat,excl:d.excl||0,why:r.why,mul,tip:tip(S,d,r,id)};
- S.games.unshift(g);sell(S,d.name,S.week,total,netOf(S,d.plat,d.size));
+ const g={name:d.name,theme:d.theme,genre:d.genre,genre2:d.genre2||null,root:d.ser||d.name,part:e?e.part+1:1,plat:d.plat,size:d.size,focus:d.focus,score,wk:S.week,units:0,money:0,spent:d.spent,cat,excl:d.excl||0,why:r.why,mul,tip:tip(S,d,r,id),pub:d.pub||null,est:d.est,capa:d.capa,r:pr,rn:pr,mod,bugs:+d.bugs.toFixed(1),fa:d.fa,nv:(es&&!S.esp.includes(es)?1:0)+(d.genre2&&!S.hyb.includes(hk(d.genre,d.genre2))?1:0)};
+ S.games.unshift(g);const co=L.ed&&S.cash>=custoEd(S)?1+.22*Math.min(1,S.fans/3e4)*(score>=7?1:score>=5.5?.4:0):1;if(co>1||L.ed){S.cash-=custoEd(S);g.spent+=custoEd(S);g.ed=1}
+ sell(S,d.name,S.week,total,netOf(S,d.plat,d.size)*pr*co*(mod==='gratis'?(gs.some(x=>MOG.includes(x))?.27:.13):1),{r:pr,v:va,gr:mod==='gratis'?1:0,lg:gs.includes('mmo')?1:0,ff:pr<=.75?1.15:pr>va?.6:1});
+ if(mod!=='gratis'&&pr>va)extra.push('Muita gente achou caro para o que o jogo entrega.');else if(pr<=.7&&score>=7.5)extra.push('Com esse preço, virou presente de aniversário no país inteiro.');cobrar(S,g,extra);
  for(const x of gs)S.known[d.theme+'|'+x]=fit(d.theme,x);const lk=lkey(d.genre,d.genre2);S.learn[lk]=Math.min(4,learnt(S,d.genre,d.genre2)+1);
  S.rp+=SZ[d.size].r+Math.round(score/2);S.gas=cl(S.gas+18,0,100);
  for(const p of S.staff)K.forEach((c,n)=>{p[c]=+cl(p[c]+d.focus[n]/10*(.3+d.size*.28)*(p[c]>8?.4:1),0,12).toFixed(2)});
  if(tr)extra.push(`${GE[S.trend.g].n} está na moda: vendas maiores.`);
- if(d.genre2){const h=hk(d.genre,d.genre2);if(HY[h]&&!S.hyb.includes(h)){S.hyb.push(h);S.rp+=6;extra.push(`Mistura descoberta: ${HY[h]}. Mais 6 ideias.`)}}
+ if(d.genre2){const h=hk(d.genre,d.genre2);if(HY[h]&&!S.hyb.includes(h)){S.hyb.push(h);S.rp+=5;extra.push(`Mistura descoberta: ${HY[h]}. Mais 5 ideias.`)}}
+ if(es&&!S.esp.includes(es)){S.esp.push(es);S.rp+=5;extra.push(`Combinação especial: ${ES[es].n}. Mais 5 ideias.`)}
+ for(const h of r.E.r)if(!S.rec.includes(h)){S.rec.push(h);S.rp+=5;extra.push(`Receita de estilos: ${RC[h]}. Mais 5 ideias.`)}
+ if(d.est)for(const k of AX)S.est[d.genre+'|'+d.est[k]]=bate(ST[k].o[d.est[k]][1],GM[d.genre]);
  for(const x of gs){const l=xp(S.gl,x,d.size,score);if(l)extra.push(`${GE[x].n} subiu para o nível ${l}.`)}
  const tl=xp(S.tl,d.theme,d.size,score);if(tl)extra.push(tl===5?`O estúdio virou referência em ${TH[d.theme].n.toLowerCase()}.`:`${TH[d.theme].n} subiu para o nível ${tl}.`);
  if(e){Object.assign(e,{part:e.part+1,last:S.week,score,techs:S.techs.length});if(S.prom?.n===d.ser){S.prom=null;extra.push('Promessa cumprida. Os fãs da série comemoraram.')}if(score<8){e.ended=1;if(score<6)S.fans=Math.round(S.fans*.93);extra.push(`Ficou abaixo de 8, e a série ${d.ser} acabou aqui.`)}else extra.push(`A série ${d.ser} continua viva.`)}
  else if(score>=8){S.series[d.name]={part:1,last:S.week,score,techs:S.techs.length,theme:d.theme,genre:d.genre,genre2:d.genre2||null,fans:0};extra.push('Dá para fazer uma continuação daqui a alguns meses.')}
  if(own&&score>=8){const c=S.cons.find(c=>c.id===d.plat);c.p=Math.round(c.p*1.12);sync(S);extra.push(`O jogo fez mais gente comprar o ${c.name}.`)}else if(score>=8&&!pl.ab){hit(S,d.plat,d.size);extra.push(`Seu jogo fez as vendas do ${pl.n} subirem.`)}
- S.dev=null;S.pend.push({t:'rev',name:g.name,wk:g.wk,score,revs,say,extra,genre:d.genre});news(S,`${g.name} foi lançado e levou nota ${score.toFixed(1).replace('.',',')}.`);
+ S.dev=null;if(S.week>=(S.flags.ent||0)&&S.week>12&&(score>=7.5&&R()<.55||score<4.5&&R()<.5))entrevista(S,score>=7.5?'pos':'flop',g);S.pend.push({t:'rev',name:g.name,wk:g.wk,score,revs,say,extra,genre:d.genre});news(S,`${g.name} foi lançado e levou nota ${score.toFixed(1).replace('.',',')}.`);
  if(score>=6.5&&yy<2010&&R()<.3)S.flags.pir={at:S.week+3,name:g.name,wk:g.wk};return g}
 const lkey=(a,b)=>b?hk(a,b):a,learnt=(S,a,b)=>S.learn[lkey(a,b)]??(b?Math.floor(((S.learn[a]||0)+(S.learn[b]||0))/2):0);
 const sc=S=>OF[S.office].s;
@@ -176,7 +194,6 @@ const RV=[
  {id:'capivara',n:'Capivara Interativa',d:'Calmos. Lançam pouco, e quase sempre bem.',g:['simulacao','puzzle','estrategia'],a:1990,s:6.5,w:44,v:2,c:'#a8662a'},
  {id:'mangue',n:'Mangue Games',d:'Barulhentos, rápidos e ótimos de trilha.',g:['ritmo','acao','corrida'],a:1992,s:5.7,w:24,v:1.5,c:'#0b7d78'},
  {id:'norte',n:'Estrela do Norte',d:'Gastam como cinema e querem ser gigantes.',g:['acao','corrida','esporte'],a:1994,s:6.9,w:32,v:9,big:1,c:'#7a3fa0'}];
-const RN={varzea:'Chuteira',folclore:'Caipora',caramelo:'Totó',espaco:'Cometa',boteco:'Balcão',onibus:'Cobrador',pipa:'Cerol',dino:'Raptor',escola:'Bedel',junina:'Sanfona',piratas:'Caveira',detetive:'Suspeito',cangaco:'Mandacaru',fazenda:'Celeiro',carnaval:'Confete',novela:'Vilão'};
 const RF=[n=>'Super '+n,n=>'Mega '+n,n=>'Ultra '+n,n=>n+' Total',n=>n+' Zero',n=>n+' 2000',n=>'Operação '+n,n=>'Projeto '+n,n=>'Código '+n,n=>n+' Clube',n=>n+' em Fúria',n=>'Capitão '+n],CL=[n=>'Super '+n,n=>n+' Mania',n=>n+' do Mal',n=>'Turma do '+n,n=>n+' Turbo'];
 const rv=id=>RV.find(r=>r.id===id),rst=(S,id)=>S.rv[id]=S.rv[id]||{next:S.week+Math.round(rnd(4,20)),up:0,hits:0,games:0,cd:0};
 const rivals=S=>RV.filter(r=>r.a<=yf(S));
@@ -187,8 +204,8 @@ const MODE={classico:{n:'Clássico',d:'A história completa, do começo.',m:1},r
 
 function rivalRelease(S,r){const st=rst(S,r.id),y=yf(S);let g,t,name,ref=null;
  const h=S.games.find(x=>x.score>=7.5&&S.week-x.wk>10&&S.week-x.wk<70&&!x.cloned);
- if(h&&!st.owned&&(r.copy||R()<.08)){ref=h;h.cloned=1;g=h.genre;t=h.theme;name=pick(CL)(h.root||h.name)}
- else{g=R()<.6?pick(r.g):S.trend&&R()<.5?S.trend.g:pick(GK);t=pick(Object.keys(TH));if(st.last&&R()<.3&&st.last.p<6){name=st.last.r+' '+(st.last.p+1);g=st.last.g;t=st.last.t;st.last.p++}else{let k=0;do name=pick(RF)(RN[t]);while(S.rg.some(x=>x.n===name)&&++k<9)}}
+ if(h&&!st.owned&&(r.copy||R()<.08)){ref=h;h.cloned=1;g=h.genre;t=h.theme;name=pick(CL)((h.root||h.name).slice(0,22))}
+ else{g=R()<.6?pick(r.g):S.trend&&R()<.5?S.trend.g:pick(gks(S));t=pick(Object.keys(TH));if(st.last&&R()<.3&&st.last.p<6){name=st.last.r+' '+(st.last.p+1);g=st.last.g;t=st.last.t;st.last.p++}else{let k=0;do name=nomeRival(t,g);while(S.rg.some(x=>x.n===name)&&++k<9)}}
  const size=r.big&&y>1996?2:Math.min(2,Math.floor(rnd(0,y<1992?1.7:3))),score=+cl(r.s+st.up+(M0(S).rv||0)+(fit(t,g)-1)*.5+rnd(-1.9,1.7)-(ref?.8:0),1.2,9.8).toFixed(1);
  const own=st.owned&&S.cons.find(c=>c.z>y),pl=own?own.id:pick(plats(S).filter(k=>!PL[k].own).sort((a,b)=>base(b,y)-base(a,y)).slice(0,3)),q=score/10;
  const tot=Math.round(base(pl,y)*1000*(.0015+.04*q**3.3)*SZ[size].m*(1+Math.min(1,st.hits*.05))*(S.trend&&S.trend.g===g?1.35:1)*rnd(.9,1.15));
@@ -204,7 +221,7 @@ function rivalWeek(S){const y=yf(S);for(const r of rivals(S)){const st=rst(S,r.i
  const f=S.flags;if(S.week>110&&S.staff.length>1&&S.week>=(f.ass||0)&&R()<.012*(S.staff.length>3?1.5:1)){const rs=rivals(S).filter(r=>!S.rv[r.id]?.owned),i=S.staff.reduce((b,p,i)=>!p.me&&(b<0||p.lv[p.job]*2+p.g+p.j+p.h+p.s>S.staff[b].lv[S.staff[b].job]*2+S.staff[b].g+S.staff[b].j+S.staff[b].h+S.staff[b].s)?i:b,-1);if(rs.length&&i>0){f.ass=S.week+100;const mad=rs.filter(r=>(S.rv[r.id].mad||0)>S.week);S.pend.push({t:'ev',id:'assedio',who:pick(mad.length?mad:rs).id,staff:S.staff[i].n})}}}
 const price=(S,id)=>Math.round((.8+rst(S,id).hits*.22)*rv(id).v*18e5*Math.exp(.075*(yf(S)-1990))/1e5)*1e5;
 // alcance dos sucessos reais na escala do jogo
-const forca=(u,y)=>15000*Math.exp(.06*(y-1986))*u**.62;
+const forca=(u,y)=>21000*Math.exp(.06*(y-1986))*u**.62;
 const mundial=(h,wk)=>{const c=()=>+cl(h.s+rnd(-.7,.3),1,9.9).toFixed(1);return{n:h.n,o:'@'+h.c,theme:null,genre:h.g,genre2:h.g2,score:h.s,plat:h.pl,size:2,wk,units:0,tot:Math.round(forca(h.u,h.y+h.m/12)*rnd(.9,1.1)),i:0,cat:{g:c(),j:c(),h:c(),s:c()}}};
 const kindOf=t=>/celular|iPhone|iPad|App Store/i.test(t)?'celular':/Game Boy|Game Gear|DS |3DS|PSP|Tamagotchi|Steam Deck/.test(t)?'portatil':/console|Mega Drive|Super |PlayStation|Xbox|Saturn|Dreamcast|Nintendo 64|GameCube|Wii|Switch|PC Engine|Master System|Neo Geo/.test(t)?'console':/computador|PC|Steam|internet/.test(t)?'computador':'mundo';
 function mundoMes(S,y,m){for(const h of HITS)if(h.y===y&&h.m===m){S.rg.push(mundial(h,S.week));if(h.moda&&!(S.trend&&S.trend.g===h.g)){S.trend={g:h.g,z:S.week+40,por:h.n};const t=`Febre de ${h.n}: todo mundo quer jogo de ${low(h.g)}.`;news(S,t);S.pend.push({t:'toast',d:t,k:h.g})}else if(h.s>=9.5){news(S,`${h.n} (${h.c}) é o assunto do mês.`);S.pend.push({t:'toast',d:`${h.n} (${h.c}) é o assunto do mês.`,k:h.g})}}
@@ -222,23 +239,25 @@ const chart=S=>[...S.sales.map(s=>({n:s.name,who:S.studio,u:s.hist[s.hist.length
 /* hall da fama */
 const hp=g=>g.score*10+Math.log10((g.units||0)+1)*8;
 const hall=S=>[...S.games.map(g=>({n:g.name,who:S.studio,mine:1,score:g.score,units:g.units,wk:g.wk,genre:g.genre,genre2:g.genre2,theme:g.theme})),...S.rg,...S.hr].map(g=>({...g,n:g.n||g.name,who:g.who||quem(g.o),h:hp(g)})).sort((a,b)=>b.h-a.h).slice(0,15);
-const CATS=[['jogo','Jogo do ano no mundo',g=>g.score*10+Math.log10(g.units+1)],['br','Melhor jogo brasileiro',g=>g.score*10+Math.log10(g.units+1),g=>g.br],['g','Melhor visual',g=>g.cat.g],['h','Melhor história',g=>g.cat.h],['s','Melhor trilha',g=>g.cat.s],['abacaxi','Abacaxi de Ouro',g=>-g.score,g=>!g.mundo]];
-function awards(S){const y=year(S),mine=S.games.filter(g=>g.cat&&1986+Math.floor(g.wk/48)===y).map(g=>({n:g.name,score:g.score,units:g.units,cat:g.cat,who:S.studio,mine:1,br:1})),all=[...mine,...S.rg.filter(g=>1986+Math.floor(g.wk/48)===y).map(g=>({n:g.n,score:g.score,units:g.units,cat:g.cat,who:quem(g.o),mundo:g.o[0]==='@',br:!['koji','norte'].includes(g.o)&&g.o[0]!=='@'}))];
+const CATS=[['jogo','Jogo do ano no mundo',g=>g.score*10+Math.log10(g.units+1)],['br','Melhor jogo brasileiro',g=>g.score*10+Math.log10(g.units+1),g=>g.br],['g','Melhor design',g=>g.cat.g],['j','Melhor jogabilidade',g=>g.cat.j],['h','Melhor história',g=>g.cat.h],['s','Melhor trilha',g=>g.cat.s],['sq','Melhor continuação',g=>g.score,g=>g.pt>1],['ino','Ideia mais original',g=>g.orig],['pub','Voto do público',g=>g.voto],['est','Estúdio brasileiro do ano',g=>g.est,g=>g.est],['abacaxi','Abacaxi de Ouro',g=>-g.score,g=>!g.mundo&&!g.est]],TROF={...Object.fromEntries(CATS.map(c=>[c[0],c[1]])),copa:'Copa dos Estúdios',fest:'Festival Primeiro Play',ano:'Ano perfeito'};
+function awards(S){const y=year(S),mine=S.games.filter(g=>g.cat&&1986+Math.floor(g.wk/48)===y).map(g=>({n:g.name,score:g.score,units:g.units,cat:g.cat,who:S.studio,mine:1,br:1,pt:g.part,orig:orig(S,g)})),all=[...mine,...S.rg.filter(g=>1986+Math.floor(g.wk/48)===y).map(g=>({n:g.n,score:g.score,units:g.units,cat:g.cat,who:quem(g.o),pt:/ (\d{1,2}|I{2,3}|IV|V|VI|VII)\b/.test(g.n)||/:/.test(g.n)&&g.o[0]==='@'?2:1,orig:+cl(g.score*.7+rnd(-.5,2.6),1,9.6).toFixed(1),mundo:g.o[0]==='@',br:!['koji','norte'].includes(g.o)&&g.o[0]!=='@'}))];
  // estúdios menores completam a lista, para nenhum ano ser fácil
- for(let i=0,n=Math.max(4,9-all.filter(g=>g.br).length);i<n;i++){const v=()=>+cl(rnd(4.6,9.5),1,9.8).toFixed(1),t=pick(Object.values(RN)),a=v();all.push({n:pick(RF)(t),score:a,units:rnd(2e3,8e4)*Math.exp(.06*(y-1986)),cat:{g:v(),j:v(),h:v(),s:v()},who:pick(OUT),br:1})}
- const res=CATS.map(([c,label,f,q])=>{const o=all.filter(q||(()=>1)).sort((a,b)=>f(b)-f(a));return{c,label,noms:o.slice(0,3).map(g=>({n:g.n,who:g.who,mine:g.mine}))}}),won=res.filter(r=>r.noms[0].mine);let cash=0,rp=0,fans=0;
- for(const r of won){S.troph.push({y,c:r.c,n:r.noms[0].n});if(r.c==='jogo'){cash+=40000*sc(S);rp+=60;fans+=Math.round(S.fans*.12+800)}else if(r.c==='br'){cash+=10000*sc(S);rp+=25;fans+=Math.round(S.fans*.05+250)}else if(r.c==='abacaxi'){rp+=8;fans+=Math.round(S.fans*.01+60)}else{rp+=15;fans+=Math.round(S.fans*.03+120)}}
+ for(let i=0,n=Math.max(7+(y>1994)*2+(y>2004)*2,12-all.filter(g=>g.br).length);i<n;i++){const v=()=>+cl(rnd(4.6,9.5),1,9.8).toFixed(1),t=pick(Object.keys(TH)),a=v();all.push({n:nomeRival(t,pick(gks(S))),orig:v(),pt:rnd(1,2)>1.8?2:1,score:a,units:rnd(2e3,8e4)*Math.exp(.06*(y-1986)),cat:{g:v(),j:v(),h:v(),s:v()},who:pick(OUT),br:1})}
+ for(const g of all)g.voto=g.score*4+Math.log10(g.units+1)*6+(g.mine?Math.log10(S.fans+1)*2+S.imp*.05:rnd(0,9));
+ const es={};for(const g of all)if(g.br)(es[g.who]=es[g.who]||[]).push(g.score);const lista=Object.entries(es).map(([w,a])=>{a.sort((x,y)=>y-x);return{n:w,who:`${a.length} ${a.length>1?'jogos':'jogo'} no ano`,mine:w===S.studio,est:a[0]+(a[1]||3)*.5,br:0}});
+ const res=CATS.map(([c,label,f,q])=>{const o=(c==='est'?lista:all).filter(q||(()=>1)).sort((a,b)=>f(b)-f(a));return{c,label,noms:o.slice(0,3).map(g=>({n:g.n,who:g.who,mine:g.mine}))}}).filter(r=>r.noms.length),won=res.filter(r=>r.noms[0].mine);let cash=0,rp=0,fans=0;
+ for(const r of won){S.troph.push({y,c:r.c,n:r.noms[0].n});if(r.c==='jogo'){cash+=40000*sc(S);rp+=60;fans+=Math.round(S.fans*.05+800)}else if(r.c==='br'){cash+=10000*sc(S);rp+=25;fans+=Math.round(S.fans*.02+250)}else if(r.c==='abacaxi'){rp+=8;fans+=Math.round(S.fans*.01+60)}else if(r.c==='est'){cash+=8000*sc(S);rp+=20;fans+=Math.round(S.fans*.01+150)}else{rp+=8;fans+=Math.round(S.fans*.005+90)}}
  S.cash+=cash;S.rp+=rp;S.fans+=fans;news(S,`Troféu Fliperama ${y}: ${res[0].noms[0].n} foi o jogo do ano no mundo, e ${res[1].noms[0].n}, o melhor do Brasil.`);
- if(mine.length)S.pend.push({t:'aw',y,res,cash,rp,fans});else S.pend.push({t:'toast',d:`Troféu Fliperama: ${res[0].noms[0].n} foi o jogo do ano.`})}
+ if(mine.length){S.pend.push({t:'aw',y,res,cash,rp,fans});if(won.some(r=>r.c!=='abacaxi')&&R()<.6)entrevista(S,'premio')}else S.pend.push({t:'toast',d:`Troféu Fliperama: ${res[0].noms[0].n} foi o jogo do ano.`})}
 /* outras plataformas */
 const portTo=(S,g)=>g.excl||g.score<5||S.week-g.wk>150||S.week-g.wk<6?[]:plats(S).filter(k=>k!==g.plat&&!(g.ports||[]).includes(k));
 const portCost=(S,g,k)=>Math.round(SZ[g.size].c*.3/100)*100+PL[k].l;
 function port(S,g,k){const c=portCost(S,g,k);if(S.cash<c||busy(S))return;S.cash-=c;g.spent+=c;S.port={name:g.name,wk:g.wk,plat:k,left:5+g.size*2,tot:5+g.size*2}}
-function portDone(S){const p=S.port,g=S.games.find(g=>g.wk===p.wk&&g.name===p.name);S.port=null;if(!g)return;(g.ports=g.ports||[]).push(p.plat);const q=g.score/10,fv=[g.genre,g.genre2].some(k=>k&&PL[p.plat].f.includes(k)),tot=(base(p.plat,yf(S))*1000*(.0015+.04*q**3.3)*SZ[g.size].m*.42*(fv?1.25:1)+S.fans*q*.1)*rnd(.9,1.1);
+function portDone(S){const p=S.port,g=S.games.find(g=>g.wk===p.wk&&g.name===p.name);S.port=null;if(!g)return;if(p.k)return opDone(S,p,g);(g.ports=g.ports||[]).push(p.plat);const q=g.score/10,fv=[g.genre,g.genre2].some(k=>k&&PL[p.plat].f.includes(k)),tot=(base(p.plat,yf(S))*1000*(.0014+.031*q**3.3)*SZ[g.size].m*.42*(fv?1.25:1)+vf(S)*q*.1)*rnd(.9,1.1);
  sell(S,g.name,g.wk,tot,netOf(S,p.plat,g.size));if(g.score>=8)hit(S,p.plat,g.size,.6);news(S,`${g.name} chegou ao ${PL[p.plat].n}.`);S.pend.push({t:'toast',d:`${g.name} chegou ao ${PL[p.plat].n}.`})}
 const busy=S=>!!(S.dev||S.job||S.build||S.port);
 const netOf=(S,k,size)=>SZ[size].p*(PL[k].own?.95:PL[k].ab?.8:.62)*(PL[k].mob?.3:1)*(yf(S)>=2008?1.1:1);
-function sell(S,name,wk,total,net){const w=[];let a=1;for(let i=0;i<16;i++){w.push(a);a*=.8}const sm=w.reduce((x,z)=>x+z,0);S.sales.push({name,wk,i:0,plan:w.map(x=>Math.round(total*x/sm)),net,hist:[]})}
+function sell(S,name,wk,total,net,x={}){const w=[];let a=1;for(let i=0;i<(x.lg?30:16);i++){w.push(a);a*=x.lg?.9:.8}const sm=w.reduce((x,z)=>x+z,0);S.sales.push({name,wk,i:0,plan:w.map(x=>Math.round(total*x/sm)),net,hist:[],...x})}
 /* cartas de fãs */
 const FAN=['Júlia, de Recife','Marcos, de Belém','Dona Neide, de Bauru','Téo, de Manaus','Paulinha, de Contagem','Igor, de Pelotas','Rosa, de Feira de Santana','Kenji, de Londrina','Bento, de Natal','Aline, de Goiânia'];
 const LS=[n=>`Joguei ${n} até gastar o controle. Quando sai o próximo? Pode ser em qualquer dia, menos quinta, que eu tenho inglês.`,n=>`Terminei ${n} onze vezes. Na décima segunda minha mãe escondeu o cabo. Façam outro, por favor, ela não sabe onde fica a loja.`,n=>`Eu e meu pai não conversávamos muito. Aí a gente jogou ${n} junto. Ele perguntou se vai ter continuação. Eu também quero saber.`,n=>`Tenho uma teoria de quatro páginas sobre o final de ${n}. Está em anexo. Só um jogo novo pode provar que estou errado.`,n=>`Meu cachorro se chama ${n}. Isso não é brincadeira. Ele merece uma continuação.`],
@@ -247,8 +266,8 @@ function letters(S){if(S.week<60||S.week<(S.flags.let||0)||R()>.09)return;S.flag
  if(q.length&&!S.prom&&R()<.55)return S.pend.push({t:'ev',id:'cartaSerie',serie:pick(q).n,fan:pick(FAN),v:Math.floor(R()*LS.length)});
  if(!S.wish){const g=pick(S.genres),t=pick(S.themes.filter(t=>fit(t,g)>0));if(t)S.pend.push({t:'ev',id:'cartaPedido',theme:t,genre:g,fan:pick(FAN),v:Math.floor(R()*LP.length)})}}
 /* pontuação e legado */
-const finalScore=S=>Math.round((S.games.map(g=>g.score).sort((a,b)=>b-a).slice(0,12).reduce((a,b)=>a+b*60,0)+S.troph.filter(t=>t.c!=='abacaxi').length*180+Math.log10(S.games.reduce((a,g)=>a+g.units,0)+1)*500+Math.sqrt(S.fans)*4+Object.values(S.rv).filter(r=>r.owned).length*600+S.cons.length*500)*M0(S).m);
-const rank=p=>p>27000?'Lenda viva':p>21000?'Estúdio histórico':p>16000?'Queridinho do público':p>11000?'Veterano respeitado':p>6000?'Batalhador':'Sonhador';
+const finalScore=S=>Math.round((S.games.map(g=>g.score).sort((a,b)=>b-a).slice(0,12).reduce((a,b)=>a+b*60,0)+S.troph.reduce((a,t)=>a+({abacaxi:0,jogo:300,br:200,est:180,copa:150}[t.c]??90),0)+S.esp.length*20+S.rec.length*20+S.mes.length*15+Math.log10(S.games.reduce((a,g)=>a+g.units,0)+1)*500+Math.sqrt(S.fans)*4+Object.values(S.rv).filter(r=>r.owned).length*600+S.cons.length*500)*M0(S).m);
+const rank=p=>p>42000?'Lenda viva':p>31000?'Estúdio histórico':p>22000?'Queridinho do público':p>14000?'Veterano respeitado':p>7000?'Batalhador':'Sonhador';
 function legacy(M,S){M=M||{runs:[],gl:{},tl:{},known:{},learn:{}};for(const a of['gl','tl'])for(const[k,e]of Object.entries(S[a]))M[a][k]=Math.max(M[a][k]||0,e.l);Object.assign(M.known,S.known);for(const[k,v]of Object.entries(S.learn))M.learn[k]=Math.max(M.learn[k]||0,v);
  const b=S.games.slice().sort((a,b)=>b.score-a.score)[0],r={id:S.id,studio:S.studio,mode:S.mode||'classico',y:year(S),pts:finalScore(S),best:b?{n:b.name,s:b.score}:null,units:S.games.reduce((a,g)=>a+g.units,0),troph:S.troph.length,over:S.over};
  if(S.games.length)M.runs=[r,...M.runs.filter(x=>x.id!==S.id)].sort((a,b)=>b.pts-a.pts).slice(0,12);return M}
@@ -315,21 +334,22 @@ const LINE=[
  [2020,2,'A equipe foi trabalhar de casa, e as pessoas passaram a jogar mais.',S=>{S.flags.casa=S.week+64;S.gas=Math.max(20,S.gas-15);S.pend.push({t:'msg',h:'Todo mundo em casa',d:'Março de 2020. A equipe passou a trabalhar de casa, cada um no seu canto. As pessoas estão jogando mais: vendas 25% maiores por mais de um ano.'})}],
  [2026,0,'Seu estúdio fez 40 anos.',S=>{S.gas=100;S.pend.push({t:'msg',h:'Quarenta anos de estúdio',d:'A garagem ainda está lá, com o mesmo portão. Falta um ano para fechar esta história, e o mundo inteiro espera um certo jogo em novembro.'})}]];
 LINE.forEach(l=>{l[3]=l[3]||null;l[4]=/^Seu estúdio/.test(l[2])?0:1});
+/*{{NOVIDADES}}*/
 const fm=n=>{const a=Math.abs(n),s=n<0?'−':'';return s+'R$\u00a0'+(a>=1e6?(a/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':a>=1e5?Math.round(a/1e3)+' mil':Math.round(a).toLocaleString('pt-BR'))};
 const fn=n=>n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':n>=1e5?Math.round(n/1e3)+' mil':Math.round(n).toLocaleString('pt-BR');
 const monthly=S=>OF[S.office].m+S.staff.reduce((a,p)=>a+p.pay,0);
 const CUP=[1986,1990,1994,1998,2002,2006,2010,2014,2018,2022,2026];
 function tick(S){if(S.over)return[];S.week++;let out=[];const inv=S.flags.inv>S.week?.9:1;
- for(const s of S.sales){const u=s.plan[s.i++]||0,g=S.games.find(g=>g.wk===s.wk&&g.name===s.name),m=u*s.net*inv;s.hist.push(u);S.cash+=m;if(g){g.units+=u;g.money+=m;S.fans+=Math.round(u*Math.max(-.02,(g.score/10-.42)*.14));const e=S.series[g.root||g.name];if(e)e.fans=Math.round((e.fans||0)+u*.06)}}
- S.fans=Math.max(0,S.fans);S.sales=S.sales.filter(s=>s.i<s.plan.length);rivalWeek(S);
+ for(const s of S.sales){const u=s.plan[s.i++]||0,g=S.games.find(g=>g.wk===s.wk&&g.name===s.name),m=u*s.net*inv;s.hist.push(u);S.cash+=m;if(g){g.units+=u;g.money+=m;S.fans+=Math.round(u*(s.gr?.2:1)*Math.max(-.02,(g.score/10-.42)*.14*(s.ff||1)));const e=S.series[g.root||g.name];if(e)e.fans=Math.round((e.fans||0)+u*.06)}}
+ S.fans=Math.max(0,Math.round(S.fans*(1-.0016*Math.min(3,S.fans/25e5))));S.sales=S.sales.filter(s=>s.i<s.plan.length);rivalWeek(S);semana(S);
  if(S.week%4===0){S.cash-=monthly(S);const y=year(S),m=month(S),Y=yf(S);for(const[a,b,t,f]of LINE)if(a===y&&b===m){news(S,t);f?f(S):S.pend.push({t:'toast',d:t})}
   for(const[k,p]of Object.entries(PL))if(!p.own&&!S.off.includes(k)&&Y>=p.z+(p.ex||0)){S.off.push(k);news(S,`Os estúdios pararam de fazer jogos para ${p.n}.`);S.pend.push({t:'toast',d:`Os estúdios pararam de fazer jogos para ${p.n}.`})}
   for(const e of Object.values(S.series))if(S.week-e.last>200)e.fans=Math.round((e.fans||0)*.97);
   if(m===(y===2022?10:5)&&CUP.includes(y)&&S.week>4){S.trend={g:'esporte',z:S.week+16};const t='Ano de Copa: jogos de esporte estão na moda até setembro.';news(S,t);S.pend.push({t:'toast',d:t})}
-  mundoMes(S,y,m);if(m===11)awards(S);if(y===2026&&m===11&&!S.flags.fim){S.flags.fim=1;S.pend.push({t:'end'})}}
+  mundoMes(S,y,m);mesNovo(S,y,m);if(m===11)awards(S);if(y===2026&&m===11&&!S.flags.fim){S.flags.fim=1;S.pend.push({t:'end'})}}
  if(S.week%12===0)S.cands=null;
  if(S.trend&&S.week>=S.trend.z)S.trend=null;
- if(!S.trend&&S.week>40&&R()<.012){S.trend={g:pick(GK),z:S.week+44};const t=`Moda nova: agora todo mundo quer jogo de ${low(S.trend.g)}.`;news(S,t);S.pend.push({t:'toast',d:t})}
+ if(!S.trend&&S.week>40&&R()<.012){S.trend={g:pick(gks(S)),z:S.week+44};const t=`Moda nova: agora todo mundo quer jogo de ${low(S.trend.g)}.`;news(S,t);S.pend.push({t:'toast',d:t})}
  if(S.dev)out=work(S);
  else if(S.job){S.job.left--;S.gas=cl(S.gas-.4,0,100);if(S.job.left<=0){S.cash+=S.job.pay;S.rp+=1;S.pend.push({t:'toast',d:`Bico entregue: ${fm(S.job.pay)} no caixa.`});S.job=null}}
  else if(S.port){S.port.left--;S.gas=cl(S.gas-.6,0,100);S.rp+=.1*S.staff.length;if(S.port.left<=0)portDone(S)}
@@ -347,5 +367,5 @@ function tick(S){if(S.over)return[];S.week++;let out=[];const inv=S.flags.inv>S.
 function goals(S){for(const g of GO)if(!S.done.includes(g[0])&&g[2](S)){S.done.push(g[0]);S.rp+=g[3];S.pend.push({t:'toast',d:`Meta cumprida: “${g[1]}”. Mais ${g[3]} ideias.`})}}
 const JOB=['Sistema de caixa para a padaria','Cadastro de clientes da locadora','Folha de ponto da oficina','Controle de estoque da farmácia','Site da imobiliária'];
 const job=S=>({n:JOB[Math.floor(S.week/4)%(yf(S)<1997?4:5)],left:4,pay:Math.round((1500+S.staff.length*500)*sc(S)*.8*(1+(yf(S)-1986)*.05)/100)*100});
-return{HITS,linha,quem,forca,any:id=>!!(EV[id].x||GEV[id]||id==='pirata'),RV,rv,rst,rivals,MODE,buy,price,raid,raidCost,chart,hall,CATS,portTo,portCost,port,busy,finalScore,rank,legacy,netOf,low,gn,hk,HY,ideal,CR,CH,MD,FM,tc,can,sw,train,swap,unlock,topL,lvOf,learnt,seqs,parts,conCost,conQ,conNeed,conStart,up,sync,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,year,yf,date,base,plats,fit,mult,person,fresh,news,costOf,start,release,choose,tick,job,monthly,fm,fn,rate,MES,cl,pick,goals}
+return{ES,HYT,ST,RC,FA,CAT,ART,MO,ANO,OPS,TROF,FE,esp,estilos,rcPares,faseQ,fv,fase,ref$,valor,demanda,palpite,modos,custoEd,setPreco,custoCapa,nomes,ideia,PESQ,pesquisar,opsDe,op,entrevista,opsEnt,pergunta,responder,nivelImp,VE,recentes,copaJoga,festival,feira,DISP,val,doAno,bate,GM,gks,orig,capaBonus,HITS,linha,quem,forca,any:id=>!!(EV[id].x||GEV[id]||id==='pirata'),RV,rv,rst,rivals,MODE,buy,price,raid,raidCost,chart,hall,CATS,portTo,portCost,port,busy,finalScore,rank,legacy,netOf,low,gn,hk,HY,ideal,CR,CH,MD,FM,tc,can,sw,train,swap,unlock,topL,lvOf,learnt,seqs,parts,conCost,conQ,conNeed,conStart,up,sync,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,year,yf,date,base,plats,fit,mult,person,fresh,news,costOf,start,release,choose,tick,job,monthly,fm,fn,rate,MES,cl,pick,goals}
 })();
