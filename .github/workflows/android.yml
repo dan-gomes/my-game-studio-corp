@@ -5,8 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# escrita só para guardar o instalador pronto no ramo "instalador"
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   montar:
@@ -35,6 +36,21 @@ jobs:
         with:
           name: app-de-teste
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Guardar o instalador no ramo "instalador"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/instalador"
+          cp app/build/outputs/apk/debug/*.apk "$RUNNER_TEMP/instalador/My-Game-Studio-Corp.apk"
+          cd "$RUNNER_TEMP/instalador"
+          sha256sum My-Game-Studio-Corp.apk
+          git init -q -b instalador
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add My-Game-Studio-Corp.apk
+          git commit -qm "Instalador da montagem $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" instalador
 
       - name: App da loja (AAB assinado)
         if: env.TEM_CHAVE == 'true'
