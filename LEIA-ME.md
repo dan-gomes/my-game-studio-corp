@@ -18,7 +18,8 @@ O jogo inteiro está em `app/src/main/assets/index.html`. O resto é o app que a
 
 1. Crie um repositório **privado** no GitHub e envie todos os arquivos desta pasta, inclusive a pasta `.github`. O ramo principal precisa se chamar `main`.
 2. Abra a aba **Actions**. O fluxo **Montar o app** roda sozinho a cada envio.
-3. No fim, baixe **app-de-teste**. É um `.apk` que você instala direto no celular.
+3. No fim, baixe **app-de-teste**. Ele vem em `.zip`: abra e toque no `.apk` para instalar.
+4. Para atualizar, instale a versão nova por cima da antiga, sem desinstalar. O progresso continua.
 
 ## Levar o seu estúdio da página para o app
 

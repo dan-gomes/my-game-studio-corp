@@ -27,6 +27,14 @@ android {
     }
 
     signingConfigs {
+        // Chave só do app de teste, com a senha padrão do Android. Fica fixa para que
+        // uma versão nova instale por cima da antiga sem apagar o progresso.
+        getByName("debug") {
+            storeFile = file("teste.jks")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         if (segredo("CHAVE_ARQUIVO") != null) {
             create("loja") {
                 storeFile = rootProject.file(segredo("CHAVE_ARQUIVO")!!)

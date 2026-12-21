@@ -23,6 +23,14 @@ jobs:
       - name: App de teste (APK para instalar direto no celular)
         run: ./gradlew assembleDebug --no-daemon
 
+      - name: Conferir o APK
+        run: |
+          APK=$(ls app/build/outputs/apk/debug/*.apk)
+          F=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$F/aapt2" dump badging "$APK" | grep -E "^(package|minSdk|sdkVersion|targetSdk|application:|launchable|uses-permission)"
+          "$F/apksigner" verify --print-certs "$APK" | grep -E "DN|SHA-256"
+          unzip -p "$APK" assets/index.html | cmp - app/src/main/assets/index.html && echo "O jogo dentro do APK é o mesmo do projeto"
+
       - uses: actions/upload-artifact@v7
         with:
           name: app-de-teste
