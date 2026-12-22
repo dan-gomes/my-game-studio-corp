@@ -129,4 +129,4 @@ function semana(S){const c=chart(S)[0];if(c?.mine){const s=S.sales.find(s=>s.nam
 /* promessas feitas em entrevista, cobradas no lançamento */
 function cobrar(S,g,extra){const a=S.flags.ap,b=S.flags.pb;if(a?.n===g.name){if(g.score>=8.5){S.fans=Math.round(S.fans*1.06+80*sc(S));S.imp=cl(S.imp+6,0,100);extra.push('Você prometeu nota acima de 8,5 e cumpriu. A imprensa tirou o chapéu.')}else{S.fans=Math.round(S.fans*.96);S.imp=cl(S.imp-6,0,100);extra.push('Você prometeu nota acima de 8,5. A manchete voltou para assombrar.')}delete S.flags.ap}
  if(b?.n===g.name){if((g.r||1)<=.8||g.mod==='gratis'){S.fans=Math.round(S.fans*1.05+60*sc(S));extra.push('Você prometeu preço baixo e cumpriu. Os fãs espalharam a notícia.')}else{S.fans=Math.round(S.fans*.95);extra.push('Você prometeu preço baixo e não cumpriu. Os fãs notaram.')}delete S.flags.pb}}
-const NOVO=()=>({tt:null,esp:[],rec:[],mes:[],man:[],nent:0,imp:8,topo:0,copaF:0,anos:0,ano:null,est:{},fest:null});
+const NOVO=()=>({tt:null,esp:[],rec:[],mes:[],man:[],nent:0,imp:8,topo:0,copaF:0,anos:0,ano:null,est:{},fest:null,livros:[],insp:{}});

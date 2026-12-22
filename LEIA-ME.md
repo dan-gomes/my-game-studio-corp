@@ -31,6 +31,9 @@ O jogo inteiro está em `app/src/main/assets/index.html`. O resto é o app que a
 O código fica em `codigo-fonte/`, separado em partes:
 
 - `src/mercado_mundial.js`: consoles, sucessos e notícias
+- `src/futuro.js`: aparelhos, jogos, rivais, técnicas e notícias de 2027 a 2066, todos inventados, e a estante de livros de ficção científica
+- `src/eventos.js`: acontecimentos aleatórios de cada época e datas marcadas do futuro
+- `src/planta.js`: o estúdio visto de cima
 - `src/acervo.js`: gêneros, temas, misturas, combinações especiais, estilos e receitas. É aqui que se criam combinações novas
 - `src/novidades.js`: preço, fases, nomes, entrevistas e competições
 - `src/logic.js`: regras gerais, notas, rivais, prêmios e acontecimentos

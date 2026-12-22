@@ -19,8 +19,8 @@ css=''.join("@font-face{font-family:'%s';font-weight:%s;font-display:swap;src:ur
 css+="@font-face{font-family:'Numeros';font-display:swap;size-adjust:92%%;unicode-range:U+30-39,U+2C,U+2E,U+25,U+2B,U+2D;src:url(data:font/woff;base64,%s) format('woff')}\n"%num()
 r=lambda n:open('src/'+n,encoding='utf8').read()
 h=r('head.html').replace('{{FONTES}}',css.strip())
-js='{\n'+'\n'.join(r(n) for n in ['base.js','sede.js','cena.js','som.js','tv.js','capas.js','telas.js','telas2.js','inicio.js','cheater.js','acoes.js'])+'}\n'
-logica=r('logic.js').replace('/*{{MERCADO_MUNDIAL}}*/',r('mercado_mundial.js')).replace('/*{{ACERVO}}*/',r('acervo.js')).replace('/*{{NOVIDADES}}*/',r('novidades.js')).replace('/*{{COLA}}*/',r('cola.js'))
+js='{\n'+'\n'.join(r(n) for n in ['base.js','sede.js','planta.js','cena.js','som.js','tv.js','capas.js','telas.js','telas2.js','inicio.js','cheater.js','acoes.js'])+'}\n'
+logica=r('logic.js').replace('/*{{MERCADO_MUNDIAL}}*/',r('mercado_mundial.js')).replace('/*{{ACERVO}}*/',r('acervo.js')).replace('/*{{NOVIDADES}}*/',r('novidades.js')).replace('/*{{FUTURO}}*/',r('futuro.js')).replace('/*{{EVENTOS}}*/',r('eventos.js')).replace('/*{{COLA}}*/',r('cola.js'))
 os.makedirs('web',exist_ok=True);open('web/logic.js','w',encoding='utf8').write(logica)
 for a in (logica,js): assert '</script' not in a.lower()
 os.makedirs('web',exist_ok=True)

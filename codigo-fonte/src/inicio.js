@@ -3,7 +3,7 @@ const BKEY='estudio-garagem-anterior',aberta=()=>S||remote,feitos=()=>{const x=a
 const resumo=x=>`${G.MES[Math.floor(x.week%48/4)]} ${1986+Math.floor(x.week/48)}, ${x.games.length} ${x.games.length===1?'jogo':'jogos'}, ${fm(x.cash)}`;
 const legBtn=()=>M?.runs?.length||S?.games.length?`<button class="b ${useM?'on':'q'} op" data-a="leg" aria-pressed="${useM}">Legado: ${useM?'sim':'não'}<small>${useM?'Parte dos níveis e as combinações que você já descobriu vêm junto.':'Tudo do zero, como na primeira vez.'}</small></button>`:'';
 const nomeAtual=()=>T==='criar'?studioName||'Pixel de Quintal':T==='marca'?studioName||S.studio:(S||remote)?.studio||'Pixel de Quintal';
-const OFN=['Garagem','Padaria','Andar','Prédio'];
+const OFN=['Garagem','Padaria','Andar','Prédio','Campus','Órbita'];
 V.titulo=()=>{const x=S||remote,ant=rd(BKEY),nr=M?.runs?.length;return`<div class="stack">${x?`<div class="li" style="padding:0;border:0">${mTag(marcaDe(x),x.studio,'gd',64)}<div><h2>${esc(x.studio)}</h2><small>${x.marca?.l?esc(x.marca.l)+'<br>':''}${resumo(x)}</small></div></div>
  <button class="b" data-a="jogar">${x.over?'Ver o resultado final':'Continuar'}</button>
  <div class="row"><button class="b q" data-a="nova">Nova empresa</button><button class="b q" data-a="reiniciar" ${S?'':'disabled'}>Reiniciar esta</button></div>${S?'<button class="b q" data-a="marca">Símbolo e sede</button>':''}`
@@ -18,7 +18,7 @@ const telaSimbolo=()=>`<div class="row"><h2>Símbolo da empresa</h2><button clas
  <h3>Cores: ${MCO[B.c][0].toLowerCase()}</h3><div class="pal cinco">${MCO.map((p,i)=>`<button data-a="mm" data-x="c:${i}" aria-pressed="${B.c===i}" aria-label="${p[0]}" style="background:linear-gradient(135deg,${p[1]} 50%,${p[2]} 50%)"></button>`).join('')}</div>
  <label for="lema"><b>Lema</b> <small>opcional</small></label><input type="text" id="lema" maxlength="40" value="${esc(B.l)}" placeholder="Feito com café e teimosia" autocomplete="off">`;
 const custoObra=()=>T==='marca'&&S.marca&&S.marca.ok&&S.marca.t!==B.t?800*OF[S.office].s:0;
-const telaSede=()=>`<h2>Temática da sede</h2><div class="seg" role="group" aria-label="Tamanho da empresa na imagem">${OFN.map((n,i)=>`<button data-a="mpv" data-x="${i}" aria-pressed="${pv===i}">${n}</button>`).join('')}</div><small>Toque para ver de longe como ela fica em cada fase da empresa.</small>
+const telaSede=()=>`<h2>Temática da sede</h2><div class="seg" role="group" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))" aria-label="Tamanho da empresa na imagem">${OFN.map((n,i)=>`<button data-a="mpv" data-x="${i}" aria-pressed="${pv===i}">${n}</button>`).join('')}</div><small>Toque para ver de longe como ela fica em cada fase da empresa.</small>
  <div class="chips">${Object.entries(TEMA).map(([k,t])=>`<button data-a="mm" data-x="t:${k}" aria-pressed="${B.t===k}">${fTag(pv,{...B,t:k},nomeAtual(),1990,'Sede no estilo '+t.n)}${t.n}<small>${t.fx}</small></button>`).join('')}</div><div class="card"><h3>${TEMA[B.t].n}</h3><small>${TEMA[B.t].d}</small></div>`;
 V.criar=()=>`<div class="stack">${passo3(pc,3)}${pc===0?`<h2>Nova empresa</h2><label for="nm"><b>Nome da empresa</b></label><input type="text" id="nm" maxlength="24" value="${esc(studioName)}" placeholder="Pixel de Quintal" autocomplete="off">
  <h3>Modo de jogo</h3><div class="chips">${Object.entries(MODE).map(([k,m])=>`<button data-a="mode" data-x="${k}" aria-pressed="${mode===k}">${m.n}<small>${m.d}</small></button>`).join('')}</div>${legBtn()}`:pc===1?telaSimbolo():telaSede()}
@@ -45,5 +45,5 @@ const INI={
  reinicia2(){sfx('award');abrir(S.studio,S.mode||'classico',marcaDe(S))},
  desfazer(){if(duas())return;const a=rd(BKEY);if(!a)return;const b=feitos()?S:null;keep();S=G.up(a);wr(BKEY,b);remote=null;canSync=!!ref;store();ir('titulo');toast(`${S.studio} está de volta.`)},
  antigas(){open(`<h2>Empresas que você já teve</h2><div>${M.runs.map((r,i)=>`<div class="li"><b class="pos num">${i+1}</b><div><h3>${esc(r.studio)}</h3><small>${MODE[r.mode]?.n||'Clássico'}${r.cola?' com cola':''}, até ${r.y}. ${r.best?`Melhor jogo: ${esc(r.best.n)}, ${d1(r.best.s)}`:''}</small></div><b class="fx num">${r.pts.toLocaleString('pt-BR')}</b></div>`).join('')}</div><button class="b" data-a="x">Fechar</button>`)},
- opcoes(){opcoes()},fora(){fora=!fora;bgKey='';paint()}};
+ opcoes(){opcoes()},fora(){fora=!fora;bgKey='';paint()},vista(){if(fora)fora=false;else O.vista=O.vista==='lado'?'cima':'lado';wr(OKEY,O);bgKey='';paint()}};
 const pick2=a=>a[Math.floor(Math.random()*a.length)],lerMarca=()=>{if($('nm'))studioName=$('nm').value;if($('lema')&&B)B.l=$('lema').value};

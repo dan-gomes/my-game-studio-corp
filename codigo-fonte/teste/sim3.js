@@ -12,18 +12,20 @@ function run(S,sk,end){const st={ev:{},port:0,aw:0,seq:0,seq8:0,hyb:0,riv:0,raid
   if(S.dev&&S.dev.ready&&S.dev.bugs<1.5){const d=S.dev,pv=G.valor(S,G.palpite(S),d);let R=1;if(sk>0){let b=0;for(let r=.5;r<1.9;r+=.1){const x=r*G.demanda(r,pv);if(x>b){b=x;R=r}}}const g=G.release(S,{r:R,mod:sk>0&&G.modos(S,d).includes('demo')&&G.palpite(S)>7?'demo':'cheio',ed:sk>0&&S.fans>1e4});if(d.pub)st.pub=1;const sum=1+g.why.reduce((a,w)=>a+w[1],0);if(Math.abs(sum-g.score)>1.1)st.why++;if(/undefined|NaN/.test(JSON.stringify([g.why,g.mul,g.tip,S.pend])))throw Error('texto '+JSON.stringify([g.tip,g.mul,S.pend]));if(d.genre2)st.hyb++;if(d.ser){st.seq++;if(g.score>=8)st.seq8++}G.goals(S);continue}
   if(!G.busy(S)){const y=G.year(S);
    for(const t of G.TE)if(t.y<=y&&!S.techs.includes(t.id)&&S.rp>=t.c){S.rp-=t.c;S.techs.push(t.id)}
+   for(const b of G.livrosDe(S))if(S.rp>b.c+15&&sk>0&&Math.random()<.3)G.ler(S,b.id);
    for(const p of S.staff)if(S.rp>30){const t=['prog','rote','arte','som','dir','prod','eng'].find(j=>j!==p.job&&G.can(p,j)&&!p.lv[j]);if(p.lv[p.job]>=(p.me?3:5)&&t)G.swap(S,p,t);else G.train(S,p)}
-   const nx=G.OF[S.office+1];if(nx&&S.cash>nx.c*(sk<0?1.02:1.6)){S.office++;S.cash-=nx.c}
+   const nx=G.sedeOk(S);if(nx&&S.cash>nx.c*(sk<0?1.02:1.6)){S.office++;S.cash-=nx.c}
    while(S.staff.length<G.OF[S.office].cap&&S.cash>(sk<0?2500:G.monthly(S)*8+9000)){const p=G.person(S);S.cash-=p.pay;S.staff.push(p)}
    if(sk>0){for(const r of G.rivals(S))if(!S.rv[r.id]?.owned&&S.cash>G.price(S,r.id)*3&&S.office>1){G.buy(S,r.id);if(S.rv[r.id].owned)st.riv++}
     const g=S.games.slice(0,4).find(g=>g.score>=7&&G.portTo(S,g).length&&!g.ports);if(g){const k=G.portTo(S,g).sort((a,b)=>G.base(b,G.yf(S))-G.base(a,G.yf(S)))[0];if(S.cash>G.portCost(S,g,k)*4){G.port(S,g,k);st.port++;continue}}}
    if(!G.conNeed(S).length){const l=a=>G.parts(S,a).pop().i,C={chip:l(G.CH),media:l(G.MD),form:0,name:'X'};if(S.cash>G.conCost(C)*1.6){G.conStart(S,C);continue}}
    const ps=G.plats(S).filter(p=>G.PL[p].l<S.cash*.3).sort((a,b)=>G.base(b,G.yf(S))*(b==='telinha'?.3:1)-G.base(a,G.yf(S))*(a==='telinha'?.3:1));
-   let size=0;for(let i=0;i<3;i++)if(S.staff.length>=G.SZ[i].q&&S.cash>(sk<0?G.SZ[i].c*1.3:G.SZ[i].c*2.2+G.monthly(S)*G.SZ[i].w/4*1.3))size=i;
+   let size=0;for(let i=0;i<4;i++)if(S.staff.length>=G.SZ[i].q&&!(G.SZ[i].a>y)&&S.cash>(sk<0?G.SZ[i].c*1.3:G.SZ[i].c*2.2+G.monthly(S)*G.SZ[i].w/4*1.3))size=i;
    let genre=G.pick(S.genres),genre2=null,ser=null,theme=G.pick(S.themes);const smart=Math.random()<Math.max(0,sk),sq=G.seqs(S).filter(e=>!e.wait&&S.techs.length>e.techs);
    if(S.wish&&smart){genre=S.wish.genre;theme=S.wish.theme}
    else if(sq.length&&smart&&Math.random()<.6){const e=G.pick(sq);ser=e.n;theme=e.theme;genre=e.genre;genre2=e.genre2||null}
    else{const mx=G.lvOf(S.gl,genre)>=2?S.genres.filter(k=>k!==genre&&G.lvOf(S.gl,k)>=2):[];if(mx.length&&Math.random()<.5)genre2=G.pick(mx);if(smart)theme=S.themes.slice().sort((a,b)=>G.fit(b,genre,genre2)-G.fit(a,genre,genre2)+Math.random()-.5)[0]}
+   if(sk>0&&size>1){const pv=[];for(let q=0;q<=size;q++)pv.push(G.preve(S,{theme,genre,genre2,ser,plat:ps[0]||'pc',size:q}));while(size>1&&pv[size]<7.5&&pv[size-1]>pv[size]+.4)size--}
    const W={theme,genre,genre2,ser,plat:ps[0]||'pc',size,focus:smart?G.ideal(genre,genre2).slice():[3,3,2,2],name:G.nomes(S,{theme,genre,genre2},1)[0]+(S.games.length)};W.pub=smart?G.TH[theme].p[0]:G.pick(['L','J','A']);if(smart){let b=-1;for(let i=0;i<60;i++){const e={};for(const k in G.ST)e[k]=G.pick(Object.keys(G.ST[k].o));const v=G.estilos({...W,est:e}).v;if(v>b){b=v;W.est=e}}}W.capa={l:0,c:G.pick([0,1,2,3,4,5,6,7]),a:sk>0&&S.cash>30000*G.OF[S.office].s?'fama':'casa'};
    if(G.costOf(S,W)>S.cash)S.job=G.job(S);else G.start(S,W)}
   G.tick(S);for(const v of[S.cash,S.fans,S.rp,S.gas])if(!Number.isFinite(v))throw Error('NaN '+G.date(S))}
@@ -34,4 +36,9 @@ for(const[sk,mode,n]of[[-1,'classico',50],[0,'classico',40],[.5,'classico',50],[
  const a=(f,d=1)=>avg(o.map(f)).toFixed(d);
  console.log(mode,'hab',sk,'| faliu',o.filter(x=>x.S.over).length+'/'+n,'ano',a(x=>G.year(x.S),0),'| nota',a(x=>avg(x.S.games.map(g=>g.score))),'1º',a(x=>x.S.games.at(-1)?.score||0),'jogos',a(x=>x.S.games.length,0),'| caixa mi',a(x=>x.S.cash/1e6,0),'fãs mil',a(x=>x.S.fans/1e3,0),'| seq',a(x=>x.st.seq),'≥8',a(x=>x.st.seq8),'| ports',a(x=>x.st.port),'troféus',a(x=>x.S.troph.length),'comprou',a(x=>x.st.riv),'consoles',a(x=>x.S.cons.length),'saíram',a(x=>x.st.left),'metas',a(x=>x.S.done.length)+'/'+G.GO.length,'pts',a(x=>G.finalScore(x.S),0),'esp',a(x=>x.S.esp.length,0),'rec',a(x=>x.S.rec.length,0),'hib',a(x=>x.S.hyb.length,0),'mês',a(x=>x.S.mes.length),'topo',a(x=>x.S.topo),'ano',a(x=>x.S.anos),'fest',a(x=>x.st.fest||0),'copa',a(x=>x.st.copa||0),'ent',a(x=>x.S.nent),'no hall',a(x=>G.hall(x.S).filter(g=>g.mine).length),'soma≠',a(x=>x.st.why))
  if(sk===.5&&mode==='classico'){const e={};o.forEach(x=>Object.entries(x.st.ev).forEach(([k,v])=>e[k]=(e[k]||0)+v/n));console.log('por partida:',Object.entries(e).map(([k,v])=>k+' '+v.toFixed(1)).join(', '));const S=o[0].S;console.log('save KB',(JSON.stringify(S).length/1024).toFixed(0),'boost',JSON.stringify(S.bo),JSON.stringify(S.ex));console.log(G.hall(S).map(g=>g.n+' ('+g.who+') '+g.score).join(' | '))}}
+// saves antigos
+const old=JSON.parse(fs.readFileSync('/home/claude/teste/antigo.json'));const U=G.up(JSON.parse(JSON.stringify(old)));console.log('v1->',U.v,U.games.length,U.cash===old.cash);run(U,.5,900);console.log('segue',G.date(U));
+const dani={"at":1,"cands":null,"cash":11100,"dev":null,"fans":0,"flags":{},"games":[],"gas":100,"genres":["acao","aventura","esporte","puzzle"],"goal":0,"held":0,"id":"mxxhta205f1j","job":null,"known":{},"learn":{},"log":[[0,"Você abriu um estúdio na garagem dos seus pais."]],"office":0,"over":0,"pend":[],"rp":6.7,"sales":[],"staff":[{"g":3,"h":3,"j":3.6,"look":{"hc":"#1d1412","hs":0,"sh":"#d23a20","sk":"#d99a68"},"me":1,"n":"Você","pay":0,"s":2.4}],"studio":"Games Dani","techs":[],"themes":["varzea","folclore","caramelo","espaco","boteco","onibus"],"trend":null,"v":1,"week":7};
+const D=G.up(dani);run(D,.6,1920);console.log('Games Dani chega a',G.date(D),D.games.length,'jogos');
+const M=G.legacy(null,D),N=G.fresh('Neto','classico',JSON.parse(JSON.stringify(M)));console.log('legado',M.runs[0].pts,G.rank(M.runs[0].pts),JSON.stringify(N.gl).slice(0,120));run(N,.5,400);
 }

@@ -23,8 +23,9 @@ const A={
  mkb(x){const m=MK.find(m=>m.id===x);S.cash-=m.c;S.dev.spent+=m.c;S.dev.hype+=m.h;S.dev.mk.push(x);sfx('coin');upd();A.mk()},
  hire(x){const p=S.cands[x];S.cands[x]=null;S.cash-=p.pay;S.staff.push(p);G.unlock(S);G.news(S,`${p.n} entrou na equipe.`);G.goals(S);sfx('coin');store();paint();next()},
  fire(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tem certeza?';return}const p=S.staff.splice(x,1)[0];G.news(S,`${p.n} saiu da equipe.`);close();store();paint()},
- move(){S.office++;S.cash-=OF[S.office].c;S.gas=100;G.news(S,`Mudança: agora o estúdio ocupa ${['','uma sala em cima da padaria','um andar inteiro no centro','um prédio com o nome na fachada'][S.office]}.`);G.goals(S);sfx('award');store();paint();next()},
+ move(){if(!G.sedeOk(S))return;S.office++;S.cash-=OF[S.office].c;S.gas=100;G.news(S,`Mudança: agora o estúdio ocupa ${['','uma sala em cima da padaria','um andar inteiro no centro','um prédio com o nome na fachada','um campus com jardim e cúpula de vidro','uma estação em órbita, com a Terra na janela'][S.office]}.`);G.goals(S);sfx('award');store();paint();next()},
  res(x){const[t,k]=x.split(':'),c=t==='t'?TE.find(e=>e.id===k).c:TH[k].c;if(S.rp<c)return;S.rp-=c;(t==='t'?S.techs:S.themes).push(k);sfx('idea');store();paint()},
+ ler(x){const r=G.ler(S,x);if(!r)return;G.goals(S);sfx('idea');store();paint();toast(r.novo?`Tema novo: ${TH[r.b.t].n.toLowerCase()}.`:`${TH[r.b.t].n}: a equipe já sabe com quais gêneros combina.`);flush()},
  ...MAIS,...CHE,game(x){gameDlg(x)},hit(x){hitDlg(+x)},dec(x){dec=+x;panel.scrollTop=0;paint()},ports(x){portDlg(x)},portgo(x){const i=x.indexOf('|'),g=find(x.slice(i+1));G.port(S,g,x.slice(0,i));close();tab='studio';if(!spd)spd=1;store();paint()},
  whyrev(x){S.pend.shift();G.goals(S);store();gameDlg(x)},
  buy(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmar compra';return}G.buy(S,x);G.goals(S);sfx('award');store();paint();next()},
@@ -39,7 +40,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')A
 
 /* ---------- tempo: uma semana leva 2,2 s no 1x e 0,77 s no 3x ---------- */
 setInterval(()=>{if(document.hidden)return;draw();if(!S||T||S.over||!spd||dlg.open){if(S&&!T&&!dlg.open)next();return}acc+=110;if(acc<(spd===1?2200:770))return;acc=0;
- const key=()=>[S.sales.length,!!S.job,!!S.build,!!S.port,!!S.wish,!!S.prom,S.dev?.ready,S.done.length,S.ano?.ok.length,S.genres.length,S.cons.length,G.conNeed(S).length,S.log[0]?.[1]].join(),k0=key(),cn=S.cands,ev=G.tick(S);if(!still)for(const[i,k]of ev){const d=DESK[S.office][i];if(d&&parts.length<60)parts.push({x:d[0]+Math.random()*12|0,y:d[1]-32-Math.random()*6|0,n:k,l:26})}
+ const key=()=>[S.sales.length,!!S.job,!!S.build,!!S.port,!!S.wish,!!S.prom,S.dev?.ready,S.done.length,S.ano?.ok.length,S.genres.length,S.cons.length,G.conNeed(S).length,S.log[0]?.[1]].join(),k0=key(),cn=S.cands,ev=G.tick(S);if(!still)for(const[i,k]of ev){const d=cabeca(i);if(d&&parts.length<60)parts.push({x:d[0]-5+Math.random()*10,y:d[1]-1-Math.random()*5,n:k,l:26})}
  era();if((tab==='studio'||tab==='market')&&k0!==key()||tab==='team'&&cn!==S.cands)paint();else upd();if(S.week%4===0)store();next()},110);
 const pausa=()=>{store();AC?.suspend?.()},volta=()=>{if(O.mus||O.som)AC?.resume?.();musT=0};
 document.addEventListener('visibilitychange',()=>document.hidden?pausa():volta());
