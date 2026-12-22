@@ -36,6 +36,7 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/logic.js`: regras gerais, notas, rivais, prêmios e acontecimentos
 - `src/inicio.js`: menu inicial, criação da empresa e reinício
 - `src/sede.js`: símbolos, cores, temáticas e a sede vista de longe
+- `src/cola.js`, `src/cheater.js`: contas e telas do modo cheater
 - `src/capas.js`: símbolos dos temas e desenho das capas
 - `src/telas.js`, `src/telas2.js`, `src/acoes.js`, `src/head.html`: telas, botões e visual
 - `src/cena.js`, `src/tv.js`, `src/som.js`: desenho do estúdio, TV e som

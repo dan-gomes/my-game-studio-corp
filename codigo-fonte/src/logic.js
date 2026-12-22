@@ -270,7 +270,7 @@ function letters(S){if(S.week<60||S.week<(S.flags.let||0)||R()>.09)return;S.flag
 const finalScore=S=>Math.round((S.games.map(g=>g.score).sort((a,b)=>b-a).slice(0,12).reduce((a,b)=>a+b*60,0)+S.troph.reduce((a,t)=>a+({abacaxi:0,jogo:300,br:200,est:180,copa:150}[t.c]??90),0)+S.esp.length*20+S.rec.length*20+S.mes.length*15+Math.log10(S.games.reduce((a,g)=>a+g.units,0)+1)*500+Math.sqrt(S.fans)*4+Object.values(S.rv).filter(r=>r.owned).length*600+S.cons.length*500)*M0(S).m);
 const rank=p=>p>42000?'Lenda viva':p>31000?'Estúdio histórico':p>22000?'Queridinho do público':p>14000?'Veterano respeitado':p>7000?'Batalhador':'Sonhador';
 function legacy(M,S){M=M||{runs:[],gl:{},tl:{},known:{},learn:{}};for(const a of['gl','tl'])for(const[k,e]of Object.entries(S[a]))M[a][k]=Math.max(M[a][k]||0,e.l);Object.assign(M.known,S.known);for(const[k,v]of Object.entries(S.learn))M.learn[k]=Math.max(M.learn[k]||0,v);
- const b=S.games.slice().sort((a,b)=>b.score-a.score)[0],r={id:S.id,studio:S.studio,mode:S.mode||'classico',y:year(S),pts:finalScore(S),best:b?{n:b.name,s:b.score}:null,units:S.games.reduce((a,g)=>a+g.units,0),troph:S.troph.length,over:S.over};
+ const b=S.games.slice().sort((a,b)=>b.score-a.score)[0],r={id:S.id,studio:S.studio,mode:S.mode||'classico',y:year(S),pts:finalScore(S),best:b?{n:b.name,s:b.score}:null,units:S.games.reduce((a,g)=>a+g.units,0),troph:S.troph.length,over:S.over,cola:S.colou?1:0};
  if(S.games.length)M.runs=[r,...M.runs.filter(x=>x.id!==S.id)].sort((a,b)=>b.pts-a.pts).slice(0,12);return M}
 /* acontecimentos que não dependem de um jogo em produção */
 const GEV={
@@ -336,6 +336,7 @@ const LINE=[
  [2026,0,'Seu estúdio fez 40 anos.',S=>{S.gas=100;S.pend.push({t:'msg',h:'Quarenta anos de estúdio',d:'A garagem ainda está lá, com o mesmo portão. Falta um ano para fechar esta história, e o mundo inteiro espera um certo jogo em novembro.'})}]];
 LINE.forEach(l=>{l[3]=l[3]||null;l[4]=/^Seu estúdio/.test(l[2])?0:1});
 /*{{NOVIDADES}}*/
+/*{{COLA}}*/
 const fm=n=>{const a=Math.abs(n),s=n<0?'−':'';return s+'R$\u00a0'+(a>=1e6?(a/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':a>=1e5?Math.round(a/1e3)+' mil':Math.round(a).toLocaleString('pt-BR'))};
 const fn=n=>n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':n>=1e5?Math.round(n/1e3)+' mil':Math.round(n).toLocaleString('pt-BR');
 const monthly=S=>OF[S.office].m+S.staff.reduce((a,p)=>a+p.pay,0);
@@ -368,5 +369,5 @@ function tick(S){if(S.over)return[];S.week++;let out=[];const inv=S.flags.inv>S.
 function goals(S){for(const g of GO)if(!S.done.includes(g[0])&&g[2](S)){S.done.push(g[0]);S.rp+=g[3];S.pend.push({t:'toast',d:`Meta cumprida: “${g[1]}”. Mais ${g[3]} ideias.`})}}
 const JOB=['Sistema de caixa para a padaria','Cadastro de clientes da locadora','Folha de ponto da oficina','Controle de estoque da farmácia','Site da imobiliária'];
 const job=S=>({n:JOB[Math.floor(S.week/4)%(yf(S)<1997?4:5)],left:4,pay:Math.round((1500+S.staff.length*500)*sc(S)*.8*(1+(yf(S)-1986)*.05)/100)*100});
-return{ES,HYT,ST,RC,FA,CAT,ART,MO,ANO,OPS,TROF,FE,esp,estilos,rcPares,faseQ,fv,fase,ref$,valor,demanda,palpite,modos,custoEd,setPreco,custoCapa,nomes,ideia,PESQ,pesquisar,opsDe,op,entrevista,opsEnt,pergunta,responder,nivelImp,VE,recentes,copaJoga,festival,feira,DISP,val,doAno,bate,GM,gks,orig,capaBonus,HITS,linha,quem,forca,any:id=>!!(EV[id].x||GEV[id]||id==='pirata'),RV,rv,rst,rivals,MODE,buy,price,raid,raidCost,chart,hall,CATS,portTo,portCost,port,busy,finalScore,rank,legacy,netOf,low,gn,hk,HY,ideal,CR,CH,MD,FM,tc,can,sw,train,swap,unlock,topL,lvOf,learnt,seqs,parts,conCost,conQ,conNeed,conStart,up,sync,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,year,yf,date,base,plats,fit,mult,person,fresh,news,costOf,start,release,choose,tick,job,monthly,fm,fn,rate,MES,cl,pick,goals}
+return{melhorEst,melhorFase,melhorCor,preve,melhorOnde,melhores,completa,melhorPreco,ES,HYT,ST,RC,FA,CAT,ART,MO,ANO,OPS,TROF,FE,esp,estilos,rcPares,faseQ,fv,fase,ref$,valor,demanda,palpite,modos,custoEd,setPreco,custoCapa,nomes,ideia,PESQ,pesquisar,opsDe,op,entrevista,opsEnt,pergunta,responder,nivelImp,VE,recentes,copaJoga,festival,feira,DISP,val,doAno,bate,GM,gks,orig,capaBonus,HITS,linha,quem,forca,any:id=>!!(EV[id].x||GEV[id]||id==='pirata'),RV,rv,rst,rivals,MODE,buy,price,raid,raidCost,chart,hall,CATS,portTo,portCost,port,busy,finalScore,rank,legacy,netOf,low,gn,hk,HY,ideal,CR,CH,MD,FM,tc,can,sw,train,swap,unlock,topL,lvOf,learnt,seqs,parts,conCost,conQ,conNeed,conStart,up,sync,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,year,yf,date,base,plats,fit,mult,person,fresh,news,costOf,start,release,choose,tick,job,monthly,fm,fn,rate,MES,cl,pick,goals}
 })();

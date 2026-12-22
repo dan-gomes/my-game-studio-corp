@@ -25,7 +25,7 @@ const A={
  fire(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tem certeza?';return}const p=S.staff.splice(x,1)[0];G.news(S,`${p.n} saiu da equipe.`);close();store();paint()},
  move(){S.office++;S.cash-=OF[S.office].c;S.gas=100;G.news(S,`Mudança: agora o estúdio ocupa ${['','uma sala em cima da padaria','um andar inteiro no centro','um prédio com o nome na fachada'][S.office]}.`);G.goals(S);sfx('award');store();paint();next()},
  res(x){const[t,k]=x.split(':'),c=t==='t'?TE.find(e=>e.id===k).c:TH[k].c;if(S.rp<c)return;S.rp-=c;(t==='t'?S.techs:S.themes).push(k);sfx('idea');store();paint()},
- ...MAIS,game(x){gameDlg(x)},hit(x){hitDlg(+x)},dec(x){dec=+x;panel.scrollTop=0;paint()},ports(x){portDlg(x)},portgo(x){const i=x.indexOf('|'),g=find(x.slice(i+1));G.port(S,g,x.slice(0,i));close();tab='studio';if(!spd)spd=1;store();paint()},
+ ...MAIS,...CHE,game(x){gameDlg(x)},hit(x){hitDlg(+x)},dec(x){dec=+x;panel.scrollTop=0;paint()},ports(x){portDlg(x)},portgo(x){const i=x.indexOf('|'),g=find(x.slice(i+1));G.port(S,g,x.slice(0,i));close();tab='studio';if(!spd)spd=1;store();paint()},
  whyrev(x){S.pend.shift();G.goals(S);store();gameDlg(x)},
  buy(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmar compra';return}G.buy(S,x);G.goals(S);sfx('award');store();paint();next()},
  raid(x){const t=G.raid(S,x);if(t)toast(t);G.goals(S);sfx('coin');store();paint();next()},
