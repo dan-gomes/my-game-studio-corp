@@ -1,9 +1,9 @@
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const {low,gn,hk,HY,CR,CH,MD,FM,lvOf,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,RV,rv,MODE,busy,fm,fn}=G,VERSAO='2.0.0';
+const {low,gn,hk,HY,CR,CH,MD,FM,lvOf,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,RV,rv,MODE,busy,fm,fn}=G,VERSAO='3.0.0';
 const KEY='estudio-garagem-1',MKEY='estudio-garagem-legado',OKEY='estudio-garagem-opcoes',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ico=(h,c='')=>`<svg class="ic ${c}" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${h.match(/../g).map((b,y)=>[...parseInt(b,16).toString(2).padStart(8,'0')].map((v,x)=>v>0?`<path d="M${x} ${y}h1v1h-1z"/>`:'').join('')).join('')}</svg>`;
-const IC={g:'ff818d8db1f9ff00',j:'003c7edbffe7c300',h:'7effffff7e302000',s:'0e0a080838787830'},NAV=[['studio','Estúdio','183c7eff7e666666'],['team','Equipe','183c3c187effff66'],['lab','Pesquisa','3c7e7e7e3c183c18'],['games','Jogos','7e7e42427e7e5a5a'],['market','Mercado','03031b1bdbdbdbdb']];
-let S=null,W=null,C=null,L=null,alb='esp',T='titulo',B=null,pc=0,pv=0,fora=false,deJogo=false,M=null,tab='studio',seg={games:'meus',market:'paradas',lab:'tec'},spd=1,acc=0,locked=false,parts=[],ref=null,refM=null,remote=null,canSync=false,writing=false,studioName='',mode='classico',useM=true;
+const IC={g:'ff818d8db1f9ff00',j:'003c7edbffe7c300',h:'7effffff7e302000',s:'0e0a080838787830'},NAV=[['studio','Estúdio','183c7eff7e666666'],['team','Equipe','183c3c187effff66'],['lab','Pesquisa','3c7e7e7e3c183c18'],['games','Jogos','7e7e42427e7e5a5a'],['market','Mercado','03031b1bdbdbdbdb'],['grupo','Grupo','3c24ffffe7ffff00']];
+let S=null,W=null,C=null,L=null,alb='esp',T='titulo',B=null,pc=0,pv=0,fora=false,deJogo=false,M=null,tab='studio',seg={games:'meus',market:'paradas',lab:'tec',team:'gente',grupo:'visao'},spd=1,acc=0,locked=false,parts=[],ref=null,refM=null,remote=null,canSync=false,writing=false,studioName='',mode='classico',useM=true;
 let O={som:1,mus:1,era:'auto',vista:'cima'};
 const dlg=$('dlg'),panel=$('panel');
 const eraOf=y=>y<1992?0:y<1998?1:y<2006?2:y<2014?3:y<2030?4:y<2048?5:6;
@@ -13,11 +13,13 @@ const NAT=window.Nativo||null;
 const rd=k=>{try{return JSON.parse((NAT?NAT.ler(k):localStorage.getItem(k))||'null')}catch(e){return null}};
 const wr=(k,v)=>{try{const s=v===null?'':JSON.stringify(v);NAT?NAT.gravar(k,s):v===null?localStorage.removeItem(k):localStorage.setItem(k,s)}catch(e){}};
 const store=()=>{if(!S)return;S.at=Date.now();wr(KEY,S);push()};
-async function push(){if(!ref||!canSync||writing||!S)return;writing=true;try{await ref.set(JSON.parse(JSON.stringify(S)))}catch(e){}setTimeout(()=>writing=false,8000)}
+async function push(){if(!ref||!canSync||writing||!S)return;writing=true;try{await ref.set(await encolhe(S))}catch(e){}setTimeout(()=>writing=false,8000)}
+/* na conta, a partida vai compactada: uma história longa passa do tamanho que cabe em um registro */
+const encolhe=async s=>{const j=JSON.stringify(s);try{const z=new Response(new Blob([new TextEncoder().encode(j)]).stream().pipeThrough(new CompressionStream('gzip')));return{z:b64(new Uint8Array(await z.arrayBuffer())),id:s.id,at:s.at||0,week:s.week,studio:s.studio,v:s.v}}catch(e){return JSON.parse(j)}},estica=async d=>{if(!d?.z)return d;const t=await new Response(new Blob([u8(d.z)]).stream().pipeThrough(new DecompressionStream('gzip'))).text();return JSON.parse(t)};
 function keep(){if(!S||!S.games.length)return;M=G.legacy(M,S);wr(MKEY,M);if(refM)refM.set(JSON.parse(JSON.stringify(M))).catch(()=>{})}
 async function cloud(){try{const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;const c='data/users/'+id;
  const m=await d.doc(c+'/legado').get();if(!(m.metadata?.fromCache&&!m.exists)){refM=d.doc(c+'/legado');if(m.exists&&!M){M=JSON.parse(JSON.stringify(m.data()));wr(MKEY,M);if(!S)paint()}}
- ref=d.doc(c+'/save');const s=await ref.get();if(s.metadata?.fromCache&&!s.exists)return;remote=s.exists?JSON.parse(JSON.stringify(s.data())):null;
+ ref=d.doc(c+'/save');const s=await ref.get();if(s.metadata?.fromCache&&!s.exists)return;remote=s.exists?await estica(JSON.parse(JSON.stringify(s.data()))):null;
  if(!remote){canSync=true;return}
  if(!S){paint();return}
  if(remote.id===S.id){if((remote.at||0)>(S.at||0)+5000&&remote.week>S.week&&!dlg.open){S=G.up(remote);era(1);paint()}canSync=true;return}

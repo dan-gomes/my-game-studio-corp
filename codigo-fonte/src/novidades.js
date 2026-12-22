@@ -96,7 +96,7 @@ function responder(S,p,n){const o=opsEnt(S,p)[n],e=o[1],s=p.sum,d=S.dev;if(e.h&&
 /* ---------- competições do ano ---------- */
 const recentes=(S,n)=>S.games.filter(g=>S.week-g.wk<n&&g.cat);
 const DISP=[['g','visual'],['j','jogabilidade'],['h','história'],['s','trilha'],['score','conjunto da obra']],val=(g,k)=>k==='score'?g.score:g.cat[k];
-function copaAdv(S,ro){const r=pick([...rivals(S).filter(r=>!S.rv[r.id]?.owned).map(r=>r.n),...OUT]),t=pick(Object.keys(TH)),g=pick(gks(S)),d=pick(DISP);return{who:r,n:nomeRival(t,g),k:d[0],kn:d[1],v:+cl(5.7+ro*1.1+Math.min(1.2,(yf(S)-1986)*.045)+(M0(S).rv||0)+rnd(-.9,.9),2,9.7).toFixed(1)}}
+function copaAdv(S,ro){const r=pick([...rivals(S).filter(r=>!S.rv[r.id]?.owned).map(r=>r.n),...S.es.filter(e=>e.pt<.5).map(e=>e.n)]),t=pick(Object.keys(TH)),g=pick(gks(S)),d=pick(DISP);return{who:r,n:nomeRival(t,g),k:d[0],kn:d[1],v:+cl(5.7+ro*1.1+Math.min(1.2,(yf(S)-1986)*.045)+(M0(S).rv||0)-.08*nOng(S,'aula')-.1*nivelNeg(S,'arena')+rnd(-.9,.9),2,9.7).toFixed(1)}}
 function copa(S){S.pend.push({t:'copa',ro:0,us:[],adv:copaAdv(S,0),hi:[]})}
 function copaJoga(S,p,x){const g=recentes(S,290)[x];p.us.push(g.wk+'|'+g.name);const a=val(g,p.adv.k)+rnd(-.6,.6),b=p.adv.v+rnd(-.6,.6),win=a>=b;p.hi.push([g.name,p.adv.n,win]);
  if(win&&p.ro<2){p.ro++;if(p.ro===2)S.copaF++;p.re=`${g.name} ganhou de ${p.adv.n}. ${['','Vocês estão na semifinal.','Vocês estão na final!'][p.ro]}`;p.adv=copaAdv(S,p.ro);return 1}
@@ -122,7 +122,7 @@ function mesNovo(S,y,m){
  if(m===2&&S.week>40&&recentes(S,60).length)S.pend.push({t:'fest'});
  if(m===5&&y>=1995&&S.games.length)S.pend.push({t:'feira'});
  if(m===8&&S.week>90&&recentes(S,290).length>2)copa(S)}
-function semana(S){const c=chart(S)[0];if(c?.mine){const s=S.sales.find(s=>s.name===c.n),g=s&&S.games.find(g=>g.wk===s.wk&&g.name===s.name);if(g&&!g.top){g.top=1;S.topo++;S.rp+=4;news(S,`${g.name} chegou ao primeiro lugar das paradas.`);S.pend.push({t:'toast',d:`${g.name} é o jogo mais vendido do país. Mais 4 ideias.`})}}
+function semana(S){const c=chart(S)[0];if(c?.mine){const s=S.sales.find(s=>s.name===c.n),g=s&&S.games.find(g=>g.wk===s.wk&&g.name===s.name);if(g&&!g.top){g.top=1;{const p=S.staff.find(p=>p.m?.so==='grande');if(p)realiza(S,p,`viu ${g.name} chegar ao primeiro lugar das paradas`)}S.topo++;S.rp+=4;news(S,`${g.name} chegou ao primeiro lugar das paradas.`);S.pend.push({t:'toast',d:`${g.name} é o jogo mais vendido do país. Mais 4 ideias.`})}}
  if(S.tt&&S.week>=S.tt.z)S.tt=null;if(!S.tt&&S.week>50&&R()<.013){S.tt={t:pick(Object.keys(TH)),z:S.week+40};const t=`Assunto do momento: ${TH[S.tt.t].n.toLowerCase()}. Jogos com esse tema vendem mais.`;news(S,t);S.pend.push({t:'toast',d:t})}
  metasAno(S);
  const d=S.dev;if(d&&!d.ready&&!d.ent&&d.wk===Math.round(d.tot*.5)&&S.week>=(S.flags.ent||0)&&S.week>12&&R()<.5){d.ent=1;entrevista(S,'dev')}}

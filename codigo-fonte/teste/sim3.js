@@ -15,7 +15,7 @@ function run(S,sk,end){const st={ev:{},port:0,aw:0,seq:0,seq8:0,hyb:0,riv:0,raid
    for(const b of G.livrosDe(S))if(S.rp>b.c+15&&sk>0&&Math.random()<.3)G.ler(S,b.id);
    for(const p of S.staff)if(S.rp>30){const t=['prog','rote','arte','som','dir','prod','eng'].find(j=>j!==p.job&&G.can(p,j)&&!p.lv[j]);if(p.lv[p.job]>=(p.me?3:5)&&t)G.swap(S,p,t);else G.train(S,p)}
    const nx=G.sedeOk(S);if(nx&&S.cash>nx.c*(sk<0?1.02:1.6)){S.office++;S.cash-=nx.c}
-   while(S.staff.length<G.OF[S.office].cap&&S.cash>(sk<0?2500:G.monthly(S)*8+9000)){const p=G.person(S);S.cash-=p.pay;S.staff.push(p)}
+   while(S.staff.length<G.OF[S.office].cap&&S.cash>(sk<0?2500:G.monthly(S)*8+9000)){const p=(p=>(G.contrata(S,p),p))(G.candidatos(S)[0]);S.cash-=p.pay;S.staff.push(p)}
    if(sk>0){for(const r of G.rivals(S))if(!S.rv[r.id]?.owned&&S.cash>G.price(S,r.id)*3&&S.office>1){G.buy(S,r.id);if(S.rv[r.id].owned)st.riv++}
     const g=S.games.slice(0,4).find(g=>g.score>=7&&G.portTo(S,g).length&&!g.ports);if(g){const k=G.portTo(S,g).sort((a,b)=>G.base(b,G.yf(S))-G.base(a,G.yf(S)))[0];if(S.cash>G.portCost(S,g,k)*4){G.port(S,g,k);st.port++;continue}}}
    if(!G.conNeed(S).length){const l=a=>G.parts(S,a).pop().i,C={chip:l(G.CH),media:l(G.MD),form:0,name:'X'};if(S.cash>G.conCost(C)*1.6){G.conStart(S,C);continue}}

@@ -57,13 +57,13 @@ const look=()=>({sk:pick(['#f1c49c','#d99a68','#b06f42','#7d4a2b','#5e3620']),hc
 const person=S=>{const y=yf(S)-1986,p={n:pick(FN.filter(n=>!S.staff.some(s=>s.n===n))),look:look()},top=pick(K);
  for(const k of K)p[k]=+cl(rnd(1.2,3.4)+Math.min(y,40)*.13+(k===top?rnd(1.6,2.8):0),1,10).toFixed(1);
  p.pay=Math.round((400+(p.g+p.j+p.h+p.s)*90)*(1+Math.min(y,40)*.16+Math.max(0,y-40)*.3)/50)*50;const j={g:'arte',j:'prog',h:'rote',s:'som'}[top];p.job=j;p.lv={[j]:cl(1+Math.floor(Math.min(y,34)/9+R()*1.6),1,4)};return p};
-const NEW=()=>({rv:{},rg:[],hr:[],bo:{},ex:{},troph:[],wish:null,prom:null,port:null,off:[],...NOVO()});
-const fresh=(name,mode='classico',M=null)=>{const S={v:7,mode,marca:null,...NEW(),gl:{},tl:{},hyb:[],series:{},cons:[],build:null,done:[],id:Date.now().toString(36)+Math.floor(R()*1e6).toString(36),studio:name||'Pixel de Quintal',week:0,cash:12000,fans:0,rp:6,gas:100,office:0,staff:[{n:'Você',me:1,job:'prog',lv:{prog:1},g:3,j:3.6,h:3,s:2.4,pay:0,look:{sk:'#d99a68',hc:'#1d1412',hs:0,sh:'#d23a20'}}],themes:Object.keys(TH).filter(k=>!TH[k].c),genres:GK.filter(k=>!GE[k].u),techs:[],known:{},learn:{},dev:null,job:null,sales:[],games:[],log:[],pend:[],flags:{},held:0,trend:null,cands:null,over:0};
+const NEW=()=>({rv:{},rg:[],hr:[],bo:{},ex:{},troph:[],wish:null,prom:null,port:null,off:[],...NOVO(),...NOVO8()});
+const fresh=(name,mode='classico',M=null)=>{const S={v:8,mode,marca:null,...NEW(),gl:{},tl:{},hyb:[],series:{},cons:[],build:null,done:[],id:Date.now().toString(36)+Math.floor(R()*1e6).toString(36),studio:name||'Pixel de Quintal',week:0,cash:12000,fans:0,rp:6,gas:100,office:0,staff:[{n:'Você',me:1,job:'prog',lv:{prog:1},g:3,j:3.6,h:3,s:2.4,pay:0,look:{sk:'#d99a68',hc:'#1d1412',hs:0,sh:'#d23a20'}}],themes:Object.keys(TH).filter(k=>!TH[k].c),genres:GK.filter(k=>!GE[k].u),techs:[],known:{},learn:{},dev:null,job:null,sales:[],games:[],log:[],pend:[],flags:{},held:0,trend:null,cands:null,over:0};
  if(M){for(const a of['gl','tl'])for(const[k,l]of Object.entries(M[a]||{})){const n=Math.max(1,Math.ceil(l/2));if(n>1)S[a][k]={l:n,x:XP[n-1]}}Object.assign(S.known,M.known);Object.assign(S.learn,M.learn);S.legado=1}
  if(mode==='aperto')S.cash=3000;
  if(mode==='mono')S.themes=[pick(Object.keys(TH).filter(k=>!TH[k].liv))];
  if(mode==='noventa'){Object.assign(S,{week:48*9,cash:95000,office:1,rp:25,fans:1500});S.techs=TE.filter(t=>t.y<=1993).map(t=>t.id);S.staff[0].lv.prog=3;for(const k of K)S.staff[0][k]+=1.5;S.staff.push(person(S),person(S));unlock(S);S.pend=[]}
- news(S,mode==='noventa'?'Você abriu um estúdio em cima da padaria.':'Você abriu um estúdio na garagem dos seus pais.');S.off=Object.keys(PL).filter(k=>PL[k].z<=yf(S));sync(S);semear(S);novoAno(S);return S};
+ news(S,mode==='noventa'?'Você abriu um estúdio em cima da padaria.':'Você abriu um estúdio na garagem dos seus pais.');S.off=Object.keys(PL).filter(k=>PL[k].z<=yf(S));sync(S);semear(S);novoAno(S);povoa(S);return S};
 // consoles do jogador entram na lista de plataformas; saves antigos ganham os campos novos
 function sync(S){for(const k of Object.keys(PL)){if(PL[k].own)delete PL[k];else{PL[k].bo=S?.bo?.[k]||1;PL[k].ex=S?.ex?.[k]||0}}for(const c of S?.cons||[])PL[c.id]={n:c.name,d:'seu console',a:c.a,z:c.z,p:c.p,l:0,f:c.f,own:1};return S}
 function up(S){if(!S)return S;if(!(S.v>=2)){S.gl={};S.tl={};S.hyb=[];S.series={};S.cons=[];S.build=null;S.done=OLDGO.slice(0,S.goal||0);
@@ -78,6 +78,7 @@ function up(S){if(!S)return S;if(!(S.v>=2)){S.gl={};S.tl={};S.hyb=[];S.series={}
   for(const g of S.games){const e=esp(g.theme,g.genre,g.genre2);if(e&&!S.esp.includes(e))S.esp.push(e)}novoAno(S);S.v=5}
  if(S.v<6){S.marca=S.marca||null;S.v=6}
  if(S.v<7){S.livros=S.livros||[];S.insp=S.insp||{};S.v=7}
+ if(S.v<8){for(const[k,v]of Object.entries(NOVO8()))if(S[k]===undefined)S[k]=v;sync(S);povoa(S);S.pend.push({t:'novo3'});S.v=8}
  return sync(S)}
 const XP=[0,3,7,13,21];
 // todo janeiro: quem abre e quem fecha as portas
@@ -94,7 +95,7 @@ const seqs=S=>Object.entries(S.series).filter(([,e])=>!e.ended).map(([n,e])=>({n
 /* console próprio */
 const parts=(S,l)=>l.map((x,i)=>({...x,i})).filter(x=>!x.a||x.a<=yf(S));
 const conCost=C=>CH[C.chip].c+MD[C.media].c+FM[C.form].c;
-const conQ=(S,C)=>{const a=parts(S,CH).length,b=parts(S,MD).length,e=S.staff.reduce((t,p)=>t+(p.job==='eng'?p.lv.eng:0),0),f=15000*Math.exp(.1*(yE(yf(S))-1990));return cl(.3*((C.chip+1)/a)**1.5+.12*(C.media+1)/b+.33*Math.min(1,e/6)+.25*Math.min(1,S.fans/f),0,1)};
+const conQ=(S,C)=>{const a=parts(S,CH).length,b=parts(S,MD).length,e=S.staff.reduce((t,p)=>t+(p.job==='eng'?p.lv.eng:0),0),f=15000*Math.exp(.1*(yE(yf(S))-1990));return cl(.3*((C.chip+1)/a)**1.5+.12*(C.media+1)/b+.33*Math.min(1,e/6)+.25*Math.min(1,S.fans/f)+.03*nivelNeg(S,'fabrica'),0,1)};
 const conNeed=S=>{const n=[];if(yf(S)<1990)n.push('esperar os chips de 1990');if(S.office<2)n.push('ocupar o andar inteiro no centro');if(!topL(S,'eng',1))n.push('ter alguém trabalhando em engenharia');if(S.cons.some(c=>c.z>yf(S)))n.push('esperar o console atual sair de linha');return n};
 function conStart(S,C){S.cash-=conCost(C);S.build={...C,wk:0,tot:30}}
 function conLaunch(S){const b=S.build,q=conQ(S,b),y=yf(S),ct={};for(const g of S.games)for(const k of [g.genre,g.genre2])if(k)ct[k]=(ct[k]||0)+1;
@@ -108,7 +109,8 @@ const power=S=>.6+.4*S.gas/100;
 function work(S){const d=S.dev,out=[];
  if(d.ready){const f=.9+S.staff.length*.55;d.bugs=Math.max(0,d.bugs-f*power(S));S.gas=cl(S.gas-.3,0,100);return out}
  const c=d.crunch?1.45:1;
- S.staff.forEach((p,i)=>K.forEach((k,n)=>{const v=p[k]*d.focus[n]/10*mult(S,k)*(1+(CR[p.job].b[k]||0)*p.lv[p.job])*power(S)*c;d.pts[n]+=v;if(v>.15&&R()<.4+v*.1)out.push([i,n])}));
+ if(d.crunch)d.virou=(d.virou||0)+1;
+ S.staff.forEach((p,i)=>{const pa=paixao(S,p);K.forEach((k,n)=>{const v=p[k]*d.focus[n]/10*mult(S,k)*(1+(CR[p.job].b[k]||0)*p.lv[p.job])*power(S)*c*pa;d.pts[n]+=v;if(v>.15&&R()<.4+v*.1)out.push([i,n])})});
  d.wk++;d.bugs+=(.22+d.size*.28)*(d.crunch?2.2:1)*rnd(.6,1.5)*(1+(100-S.gas)/120);
  S.gas=cl(S.gas-(d.crunch?3.6:.9),0,100);S.rp+=.2*S.staff.length+.12;
  if(d.wk>=d.tot){d.ready=true;d.crunch=false;S.pend.push({t:'ready'})}
@@ -147,7 +149,7 @@ function release(S,L={}){const d=S.dev,r=rate(S,d),e=d.ser&&S.series[d.ser],id=i
  const extra=[],mul=[],m=(l,v)=>{if(Math.abs(v-1)>.005)mul.push([l,+v.toFixed(2)]);return v},pl=PL[d.plat],own=pl.own,tr=S.trend&&gs.includes(S.trend.g),fv=gs.some(g=>pl.f.includes(g));
  let k=m('Tamanho do jogo',SZ[d.size].m)*m('Expectativa',1+Math.min(d.hype,90+d.hype*.2)/125)*m(`Público do ${pl.n}`,fv?1.25:1)*m('Gênero na moda',tr?1.35:1)*m('Plano Real',yy>=1994.5&&yy<1995.5?1.2:1)*m('Todo mundo em casa',S.flags.casa>S.week?1.25:1)*m('Nível do gênero e do tema',1+.07*Math.max(0,lvOf(S.gl,d.genre)-1)+.07*Math.max(0,lvOf(S.tl,d.theme)-1))*m('Mistura de gêneros',d.genre2&&r.f?(HYT[hk(d.genre,d.genre2)]?1.25:1.12):1)*m('Nome da série',e?1.25:1);
  const es=esp(d.theme,d.genre,d.genre2),pi=d.pub?TH[d.theme].p.indexOf(d.pub):1,cb=capaBonus(d.capa,d),mod=L.mod&&modos(S,d).includes(L.mod)?L.mod:'cheio',pr=mod==='gratis'?1:cl(L.r||1,.4,2),va=valor(S,score,d),D=mod==='gratis'?1:demanda(pr,va);
- k*=m(es?ES[es].n:'',es?1.15:1)*m(['Público acertado em cheio','Público certo','Público errado'][pi],[1.12,1,.82][pi])*m('Tema na moda',S.tt?.t===d.theme?1.2:1)*m('Capa que chama atenção',1+cb*.03)*m('Demonstração grátis',mod==='demo'?(score>=7?1.2:score<5.5?.8:1.03):1);
+ k*=m(es?ES[es].n:'',es?1.15:1)*m(['Público acertado em cheio','Público certo','Público errado'][pi],[1.12,1,.82][pi])*m('Tema na moda',S.tt?.t===d.theme?1.2:1)*m('Capa que chama atenção',1+cb*.03)*m('Demonstração grátis',mod==='demo'?(score>=7?1.2:score<5.5?.8:1.03):1);for(const[l,v]of forcaGrupo(S,d))k*=m(l,v);
  const cp=S.rg.filter(g=>g.i<10&&gs.includes(g.genre)).sort((a,b)=>b.score-a.score)[0];if(cp){if(cp.score>score+.3){k*=m(`Disputa com ${cp.n}`,.8);extra.push(`${cp.n} (${quem(cp.o)}) disputou o mesmo público.`)}else{cp.tot*=.75;k*=m(`Ganhou de ${cp.n}`,1.08);extra.push(`Você tirou público de ${cp.n} (${quem(cp.o)}).`)}}
  if(S.wish&&S.wish.theme===d.theme&&gs.includes(S.wish.genre)){if(score>=6){k*=m('Pedido dos fãs',1.2);S.fans+=Math.round(S.fans*.05+200);S.rp+=10;extra.push(`${S.wish.fan}, escreveu de novo. Só tinha a palavra "OBRIGADO", em letras enormes.`)}else extra.push(`${S.wish.fan}, disse que o irmão estava certo.`);S.wish=null}
  const total=(base(d.plat,yy)*1000*(.0014+.031*q**3.3)*k+vf(S)*q*.33+(e?Math.min(e.fans||0,3e6)*q*.4:0))*rnd(.9,1.12)*m('Preço',D)*(mod==='gratis'?m('Grátis',5):1);
@@ -159,6 +161,7 @@ function release(S,L={}){const d=S.dev,r=rate(S,d),e=d.ser&&S.series[d.ser],id=i
  for(const x of gs)S.known[d.theme+'|'+x]=fit(d.theme,x);const lk=lkey(d.genre,d.genre2);S.learn[lk]=Math.min(4,learnt(S,d.genre,d.genre2)+1);
  S.rp+=SZ[d.size].r+Math.round(score/2);S.gas=cl(S.gas+18,0,100);
  for(const p of S.staff)K.forEach((c,n)=>{p[c]=+cl(p[c]+d.focus[n]/10*(.3+d.size*.28)*(p[c]>8?.4:1),0,12).toFixed(2)});
+ aposLancar(S,g,d);
  if(tr)extra.push(`${GE[S.trend.g].n} está na moda: vendas maiores.`);
  if(d.genre2){const h=hk(d.genre,d.genre2);if(HY[h]&&!S.hyb.includes(h)){S.hyb.push(h);S.rp+=5;extra.push(`Mistura descoberta: ${HY[h]}. Mais 5 ideias.`)}}
  if(es&&!S.esp.includes(es)){S.esp.push(es);S.rp+=5;extra.push(`Combinação especial: ${ES[es].n}. Mais 5 ideias.`)}
@@ -202,7 +205,7 @@ const RF=[n=>'Super '+n,n=>'Mega '+n,n=>'Ultra '+n,n=>n+' Total',n=>n+' Zero',n=
 const rv=id=>RV.find(r=>r.id===id),rst=(S,id)=>S.rv[id]=S.rv[id]||{next:S.week+Math.round(rnd(4,20)),up:0,hits:0,games:0,cd:0};
 const rivals=S=>{const y=yf(S);return RV.filter(r=>r.a<=y&&(!(r.z<=y)||S.rv[r.id]?.owned))};
 const OUT=['Doze Bits','Pão de Pixel','Norma Jogos','Trem das Onze Soft','Quintal Digital','Ilha 8','Estúdio Marimbondo','Vento Sul'];
-const quem=o=>o[0]==='@'?o.slice(1):rv(o).n;
+const quem=o=>o[0]==='@'?o.slice(1):o[0]==='#'?o.split('|')[1]:rv(o).n;
 const M0=S=>MODE[S.mode]||MODE.classico;
 const MODE={classico:{n:'Clássico',d:'A história completa, do começo.',m:1},relax:{n:'Tranquilo',d:'Críticos mais gentis. Bom para conhecer o jogo.',bar:.86,m:.6},aperto:{n:'No aperto',d:'Você começa com só R$ 3 mil no caixa.',m:1.3},cruel:{n:'Mercado cruel',d:'Rivais melhores e críticos mais duros.',bar:1.1,rv:.8,m:1.5},mono:{n:'Um tema só',d:'Um tema sorteado, a vida inteira com ele.',m:1.4},noventa:{n:'Começo em 1995',d:'Já com sala, equipe e concorrência pesada.',m:1.1}};
 
@@ -239,18 +242,19 @@ function raid(S,id){const c=raidCost(S),st=rst(S,id);if(S.cash<c||S.week<st.cd||
  if(R()<.3){S.cash-=Math.round(c*.2);return'Ela quase aceitou. Você gastou só com os almoços.'}
  S.cash-=c;const p=person(S);for(const k of K)p[k]=+cl(p[k]+1.3,1,11).toFixed(1);p.lv[p.job]=Math.min(5,p.lv[p.job]+1);p.pay=Math.round(p.pay*1.25/50)*50;S.staff.push(p);st.up-=.25;unlock(S);news(S,`${p.n} saiu da ${rv(id).n} para trabalhar com você.`);return`${p.n} trocou a ${rv(id).n} por você. Eles não gostaram.`}
 /* parada de sucessos da semana */
-const chart=S=>[...S.sales.map(s=>({n:s.name,who:S.studio,u:s.hist[s.hist.length-1]||0,mine:1,p:s.hist[s.hist.length-2]})),...S.rg.filter(g=>g.i<22&&g.w).map(g=>({n:g.n,who:quem(g.o),u:g.w,sub:S.rv[g.o]?.owned,wk:g.wk,mundo:g.o[0]==='@'}))].filter(x=>x.u>0).sort((a,b)=>b.u-a.u);
+const chart=S=>[...S.sales.map(s=>({n:s.name,who:S.studio,u:s.hist[s.hist.length-1]||0,mine:1,p:s.hist[s.hist.length-2]})),...S.rg.filter(g=>g.i<22&&g.w).map(g=>({n:g.n,who:quem(g.o),u:g.w,sub:S.rv[g.o]?.owned||g.o[0]==='#'&&est(S,g.o.split('|')[0])?.pt>=.5,wk:g.wk,mundo:g.o[0]==='@'}))].filter(x=>x.u>0).sort((a,b)=>b.u-a.u);
 /* hall da fama */
 const hp=g=>g.score*10+Math.log10((g.units||0)+1)*8;
 const hall=S=>[...S.games.map(g=>({n:g.name,who:S.studio,mine:1,score:g.score,units:g.units,wk:g.wk,genre:g.genre,genre2:g.genre2,theme:g.theme})),...S.rg,...S.hr].map(g=>({...g,n:g.n||g.name,who:g.who||quem(g.o),h:hp(g)})).sort((a,b)=>b.h-a.h).slice(0,15);
 const CATS=[['jogo','Jogo do ano no mundo',g=>g.score*10+Math.log10(g.units+1)],['br','Melhor jogo brasileiro',g=>g.score*10+Math.log10(g.units+1),g=>g.br],['g','Melhor design',g=>g.cat.g],['j','Melhor jogabilidade',g=>g.cat.j],['h','Melhor história',g=>g.cat.h],['s','Melhor trilha',g=>g.cat.s],['sq','Melhor continuação',g=>g.score,g=>g.pt>1],['ino','Ideia mais original',g=>g.orig],['pub','Voto do público',g=>g.voto],['est','Estúdio brasileiro do ano',g=>g.est,g=>g.est],['abacaxi','Abacaxi de Ouro',g=>-g.score,g=>!g.mundo&&!g.est]],TROF={...Object.fromEntries(CATS.map(c=>[c[0],c[1]])),copa:'Copa dos Estúdios',fest:'Festival Primeiro Play',ano:'Ano perfeito'};
-function awards(S){const y=year(S),mine=S.games.filter(g=>g.cat&&1986+Math.floor(g.wk/48)===y).map(g=>({n:g.name,score:g.score,units:g.units,cat:g.cat,who:S.studio,mine:1,br:1,pt:g.part,orig:orig(S,g)})),all=[...mine,...S.rg.filter(g=>1986+Math.floor(g.wk/48)===y).map(g=>({n:g.n,score:g.score,units:g.units,cat:g.cat,who:quem(g.o),pt:/ (\d{1,2}|I{2,3}|IV|V|VI|VII)\b/.test(g.n)||/:/.test(g.n)&&g.o[0]==='@'?2:1,orig:+cl(g.score*.7+rnd(-.5,2.6),1,9.6).toFixed(1),mundo:g.o[0]==='@',br:g.o[0]!=='@'&&!rv(g.o).ex}))];
+function awards(S){const y=year(S),mine=S.games.filter(g=>g.cat&&1986+Math.floor(g.wk/48)===y).map(g=>({n:g.name,score:g.score,units:g.units,cat:g.cat,who:S.studio,mine:1,br:1,pt:g.part,orig:orig(S,g)})),all=[...mine,...S.rg.filter(g=>1986+Math.floor(g.wk/48)===y).map(g=>({n:g.n,score:g.score,units:g.units,cat:g.cat,who:quem(g.o),pt:/ (\d{1,2}|I{2,3}|IV|V|VI|VII)\b/.test(g.n)||/:/.test(g.n)&&g.o[0]==='@'?2:1,orig:+cl(g.score*.7+rnd(-.5,2.6),1,9.6).toFixed(1),mundo:g.o[0]==='@',br:g.o[0]!=='@'&&!rv(g.o)?.ex}))];
  // estúdios menores completam a lista, para nenhum ano ser fácil
  for(let i=0,n=Math.max(7+(y>1994)*2+(y>2004)*2,12-all.filter(g=>g.br).length);i<n;i++){const v=()=>+cl(rnd(4.6,9.5),1,9.8).toFixed(1),t=pick(Object.keys(TH)),a=v();all.push({n:nomeRival(t,pick(gks(S))),orig:v(),pt:rnd(1,2)>1.8?2:1,score:a,units:rnd(2e3,8e4)*Math.exp(.06*(yE(y)-1986)),cat:{g:v(),j:v(),h:v(),s:v()},who:pick(OUT),br:1})}
  for(const g of all)g.voto=g.score*4+Math.log10(g.units+1)*6+(g.mine?Math.log10(S.fans+1)*2+S.imp*.05:rnd(0,9));
  const es={};for(const g of all)if(g.br)(es[g.who]=es[g.who]||[]).push(g.score);const lista=Object.entries(es).map(([w,a])=>{a.sort((x,y)=>y-x);return{n:w,who:`${a.length} ${a.length>1?'jogos':'jogo'} no ano`,mine:w===S.studio,est:a[0]+(a[1]||3)*.5,br:0}});
  const res=CATS.map(([c,label,f,q])=>{const o=(c==='est'?lista:all).filter(q||(()=>1)).sort((a,b)=>f(b)-f(a));return{c,label,noms:o.slice(0,3).map(g=>({n:g.n,who:g.who,mine:g.mine}))}}).filter(r=>r.noms.length),won=res.filter(r=>r.noms[0].mine);let cash=0,rp=0,fans=0;
  for(const r of won){S.troph.push({y,c:r.c,n:r.noms[0].n});if(r.c==='jogo'){cash+=40000*sc(S);rp+=60;fans+=Math.round(S.fans*.05+800)}else if(r.c==='br'){cash+=10000*sc(S);rp+=25;fans+=Math.round(S.fans*.02+250)}else if(r.c==='abacaxi'){rp+=8;fans+=Math.round(S.fans*.01+60)}else if(r.c==='est'){cash+=8000*sc(S);rp+=20;fans+=Math.round(S.fans*.01+150)}else{rp+=8;fans+=Math.round(S.fans*.005+90)}}
+ if(won.some(r=>r.c!=='abacaxi')){const p=S.staff.find(p=>p.m?.so==='premio');if(p)realiza(S,p,`subiu ao palco do Troféu Fliperama de ${y} e esqueceu o discurso`);for(const p of S.staff)enche(p,2,22)}
  S.cash+=cash;S.rp+=rp;S.fans+=fans;news(S,`Troféu Fliperama ${y}: ${res[0].noms[0].n} foi o jogo do ano no mundo, e ${res[1].noms[0].n}, o melhor do Brasil.`);
  if(mine.length){S.pend.push({t:'aw',y,res,cash,rp,fans});if(won.some(r=>r.c!=='abacaxi')&&R()<.6)entrevista(S,'premio')}else S.pend.push({t:'toast',d:`Troféu Fliperama: ${res[0].noms[0].n} foi o jogo do ano.`})}
 /* outras plataformas */
@@ -270,8 +274,8 @@ function letters(S){if(S.week<60||S.week<(S.flags.let||0)||R()>.09)return;S.flag
  if(q.length&&!S.prom&&R()<.55)return S.pend.push({t:'ev',id:'cartaSerie',serie:pick(q).n,fan:pick(FAN),v:Math.floor(R()*LS.length)});
  if(!S.wish){const g=pick(S.genres),t=pick(S.themes.filter(t=>fit(t,g)>0));if(t)S.pend.push({t:'ev',id:'cartaPedido',theme:t,genre:g,fan:pick(FAN),v:Math.floor(R()*LP.length)})}}
 /* pontuação e legado */
-const finalScore=S=>Math.round((S.games.map(g=>g.score).sort((a,b)=>b-a).slice(0,12).reduce((a,b)=>a+b*60,0)+S.troph.reduce((a,t)=>a+({abacaxi:0,jogo:300,br:200,est:180,copa:150}[t.c]??90),0)+S.esp.length*20+S.rec.length*20+S.mes.length*15+Math.log10(S.games.reduce((a,g)=>a+g.units,0)+1)*500+Math.sqrt(S.fans)*4+Object.values(S.rv).filter(r=>r.owned).length*600+S.cons.length*500)*M0(S).m);
-const rank=(p,y=2026)=>(p/=1+cl((y-2026)/40,0,1)*.35)>42000?'Lenda viva':p>31000?'Estúdio histórico':p>22000?'Queridinho do público':p>14000?'Veterano respeitado':p>7000?'Batalhador':'Sonhador';
+const finalScore=S=>Math.round((S.games.map(g=>g.score).sort((a,b)=>b-a).slice(0,12).reduce((a,b)=>a+b*60,0)+S.troph.reduce((a,t)=>a+({abacaxi:0,jogo:300,br:200,est:180,copa:150}[t.c]??90),0)+S.esp.length*20+S.rec.length*20+S.mes.length*15+Math.log10(S.games.reduce((a,g)=>a+g.units,0)+1)*500+Math.sqrt(S.fans)*4+Object.values(S.rv).filter(r=>r.owned).length*600+S.cons.length*500+S.revs.reduce((a,r)=>a+r.cr*8,0)+(S.esc?S.esc.fm*12+S.esc.l*150:0)+Object.values(S.ong?.c||{}).reduce((a,o)=>a+o.l*110,0)+Object.values(S.neg||{}).reduce((a,n)=>a+n.l*130,0)+pontosCid(S))*M0(S).m);
+const rank=(p,y=2026)=>(p/=1+cl((y-2026)/40,0,1)*.5)>55000?'Criador de mundos':p>42000?'Lenda viva':p>32000?'Estúdio histórico':p>22000?'Queridinho do público':p>14000?'Veterano respeitado':p>7000?'Batalhador':'Sonhador';
 function legacy(M,S){M=M||{runs:[],gl:{},tl:{},known:{},learn:{}};for(const a of['gl','tl'])for(const[k,e]of Object.entries(S[a]))M[a][k]=Math.max(M[a][k]||0,e.l);Object.assign(M.known,S.known);for(const[k,v]of Object.entries(S.learn))M.learn[k]=Math.max(M.learn[k]||0,v);
  const b=S.games.slice().sort((a,b)=>b.score-a.score)[0],r={id:S.id,studio:S.studio,mode:S.mode||'classico',y:year(S),pts:finalScore(S),best:b?{n:b.name,s:b.score}:null,units:S.games.reduce((a,g)=>a+g.units,0),troph:S.troph.length,over:S.over,cola:S.colou?1:0};
  if(S.games.length)M.runs=[r,...M.runs.filter(x=>x.id!==S.id)].sort((a,b)=>b.pts-a.pts).slice(0,12);return M}
@@ -320,7 +324,7 @@ Object.assign(EV,GEV,{
  cartaPedido:{t:'Carta de fã',d:(S,p)=>`“${(LP[p.v]||LP[0])(low(p.genre),TH[p.theme].n.toLowerCase())}” ${p.fan}.`,x:1,o:[['Colar a carta no quadro','Se vocês fizerem em até 2 anos, vende mais',(S,d,p)=>{S.wish={theme:p.theme,genre:p.genre,until:S.week+96,fan:p.fan}}],['Mandar um pôster autografado','Uns fãs a mais',S=>{S.fans+=50*sc(S)}]]},
  excl:{t:(S,p)=>'Querem exclusividade',d:(S,p)=>`A fabricante do ${PL[S.dev.plat].n} oferece ${fm(exclPay(S))} para o jogo não sair em nenhum outro lugar.`,if:(S,d)=>d&&!d.excl&&d.size>0&&PL[d.plat].d==='console'&&!PL[d.plat].own,o:[['Assinar','Dinheiro agora e mais expectativa, sem outras plataformas depois',(S,d)=>{S.cash+=exclPay(S);d.excl=1;d.hype+=10}],['Manter o jogo livre','Pode levar para outros aparelhos depois',S=>{S.rp+=4}]]}});
 const exclPay=S=>S.dev&&PL[S.dev.plat]?Math.round(base(S.dev.plat,yf(S))*1000*.05*SZ[S.dev.size].m*(1+Math.min(1,S.fans/2e5))/1000)*1000:0;
-function leave(S,p){const i=S.staff.findIndex(s=>s.n===p.staff);if(i>0){S.staff.splice(i,1);rst(S,p.who).up+=.2;news(S,`${p.staff} foi para a ${rv(p.who).n}.`)}}
+function leave(S,p){const i=S.staff.findIndex(s=>s.n===p.staff);if(i>0){if(S.staff[i].id===S.dir)S.dir=null;S.staff.splice(i,1);rst(S,p.who).up+=.2;news(S,`${p.staff} foi para a ${rv(p.who).n}.`)}}
 function life(S){if(S.week<20||S.pend.some(p=>p.t==='ev')||S.week<(S.flags.vida||0)||R()>.06)return;const used=S.flags.gev=S.flags.gev||[],o=Object.keys(GEV).filter(k=>!used.includes(k)&&(!GEV[k].if||GEV[k].if(S)));if(!o.length){S.flags.gev=used.slice(-12);return}const e=pick(o);used.push(e);S.flags.vida=S.week+15;S.pend.push({t:'ev',id:e})}
 function choose(S,id,n,p){const r=EV[id].o[n][2](S,S.dev||{pts:[],focus:[0],hype:0,bugs:0,wk:1,tot:2},p);S.fans=Math.round(S.fans);S.gas=cl(S.gas,0,100);if(S.dev)S.dev.hype=Math.max(0,S.dev.hype);return r}
 const LINE=[
@@ -341,19 +345,25 @@ const LINE=[
 /*{{FUTURO}}*/
 /*{{EVENTOS}}*/
 LINE.forEach(l=>{l[3]=l[3]||null;l[4]=/^Seu estúdio/.test(l[2])?0:1});
+/*{{MENTE}}*/
+/*{{ESTUDIOS}}*/
+/*{{REVISTA}}*/
+/*{{ESCOLA}}*/
+/*{{CIDADE}}*/
 /*{{COLA}}*/
 const fm=n=>{const a=Math.abs(n),s=n<0?'−':'';return s+'R$\u00a0'+(a>=1e9?(a/1e9).toLocaleString('pt-BR',{maximumFractionDigits:2})+' bi':a>=1e6?(a/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':a>=1e5?Math.round(a/1e3)+' mil':Math.round(a).toLocaleString('pt-BR'))};
 const fn=n=>n>=1e9?(n/1e9).toLocaleString('pt-BR',{maximumFractionDigits:2})+' bi':n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':n>=1e5?Math.round(n/1e3)+' mil':Math.round(n).toLocaleString('pt-BR');
-const monthly=S=>OF[S.office].m+S.staff.reduce((a,p)=>a+p.pay,0);
+const monthly=S=>Math.round((OF[S.office].m+S.staff.reduce((a,p)=>a+p.pay,0))*(1-.02*nOng(S,'verde')));
+const custoTe=(S,t)=>Math.round(t.c*(1-.08*nivelNeg(S,'lab')));
 const CUP=[];for(let y=1986;y<2067;y+=4)CUP.push(y);
 function tick(S){if(S.over)return[];S.week++;let out=[];const inv=S.flags.inv>S.week?.9:1;
  for(const s of S.sales){const u=s.plan[s.i++]||0,g=S.games.find(g=>g.wk===s.wk&&g.name===s.name),m=u*s.net*inv;s.hist.push(u);S.cash+=m;if(g){g.units+=u;g.money+=m;S.fans+=Math.round(u*(s.gr?.2:1)*Math.max(-.02,(g.score/10-.42)*.14*(s.ff||1)));const e=S.series[g.root||g.name];if(e)e.fans=Math.round((e.fans||0)+u*.06)}}
- S.fans=Math.max(0,Math.round(S.fans*(1-.0016*Math.min(3,S.fans/(25e5+Math.max(0,yf(S)-2026)*3e5)))));S.sales=S.sales.filter(s=>s.i<s.plan.length);rivalWeek(S);semana(S);
+ S.fans=Math.max(0,Math.round(S.fans*(1-.0016*(1-.12*nivelNeg(S,'parque'))*Math.min(3,S.fans/(25e5+Math.max(0,yf(S)-2026)*3e5)))));S.sales=S.sales.filter(s=>s.i<s.plan.length);rivalWeek(S);semanaEst(S);semana(S);vidaEquipe(S);semanaCid(S);if(S.prop&&S.week>S.prop.until)S.prop=null;
  if(S.week%4===0){S.cash-=monthly(S);const y=year(S),m=month(S),Y=yf(S);for(const[a,b,t,f]of LINE)if(a===y&&b===m){news(S,t);f?f(S):S.pend.push({t:'toast',d:t})}
   for(const[k,p]of Object.entries(PL))if(!p.own&&!S.off.includes(k)&&Y>=p.z+(p.ex||0)){S.off.push(k);news(S,`Os estúdios pararam de fazer jogos para ${p.n}.`);S.pend.push({t:'toast',d:`Os estúdios pararam de fazer jogos para ${p.n}.`})}
   for(const e of Object.values(S.series))if(S.week-e.last>200)e.fans=Math.round((e.fans||0)*.97);
   if(m===(y===2022?10:5)&&CUP.includes(y)&&S.week>4){S.trend={g:'esporte',z:S.week+16};const t='Ano de Copa: jogos de esporte estão na moda até setembro.';news(S,t);S.pend.push({t:'toast',d:t})}
-  mundoMes(S,y,m);mesNovo(S,y,m);if(m===11)awards(S);if(y===2026&&m===11&&!S.flags.fim)S.flags.fim=1,S.pend.push({t:'marco'});if(y===2066&&m===11&&!S.flags.fim2){S.flags.fim2=1;S.pend.push({t:'end'})}if(m===0)portas(S,y)}
+  mundoMes(S,y,m);mesNovo(S,y,m);mesGrupo(S,y,m);if(S.cid)mesCid(S,y,m);if(m===11)awards(S);if(y===2026&&m===11&&!S.flags.fim)S.flags.fim=1,S.pend.push({t:'marco'});if(y===2066&&m===11&&!S.flags.fim2){S.flags.fim2=1;S.pend.push({t:'end'})}if(m===0)portas(S,y)}
  if(S.week%12===0)S.cands=null;
  if(S.trend&&S.week>=S.trend.z)S.trend=null;
  if(!S.trend&&S.week>40&&R()<.012){S.trend={g:pick(gks(S)),z:S.week+44};const t=`Moda nova: agora todo mundo quer jogo de ${low(S.trend.g)}.`;news(S,t);S.pend.push({t:'toast',d:t})}
@@ -366,13 +376,13 @@ function tick(S){if(S.over)return[];S.week++;let out=[];const inv=S.flags.inv>S.
  unlock(S);if(S.dev&&S.dev.hype>0)S.dev.hype=Math.max(0,S.dev.hype-.6);
  if(S.wish&&S.week>S.wish.until)S.wish=null;
  if(S.prom&&S.week>S.prom.until){S.fans=Math.round(S.fans*.94);S.pend.push({t:'toast',d:`Você prometeu ${S.prom.n} e não cumpriu. Parte dos fãs foi embora.`});S.prom=null}
- letters(S);life(S);
+ letters(S);life(S);dirige(S);
  const p=S.flags.pir;if(p&&S.week>=p.at){delete S.flags.pir;const l=S.sales[S.sales.length-1];if(l&&l.wk===p.wk)S.pend.push({t:'ev',id:'pirata',name:p.name})}
  goals(S);
- if(S.cash<-4000*sc(S)){if(!S.flags.tio){S.flags.tio=1;const v=12000*sc(S);S.cash+=v;S.pend.push({t:'msg',h:'O caixa zerou',d:`Seu tio emprestou ${fm(v)} e pediu para você tomar jeito. Ele não vai emprestar de novo.`})}else{S.over=1;S.pend.push({t:'over'})}}
+ if(!S.cid&&S.cash<-4000*sc(S)){if(!S.flags.tio){S.flags.tio=1;const v=12000*sc(S);S.cash+=v;S.pend.push({t:'msg',h:'O caixa zerou',d:`Seu tio emprestou ${fm(v)} e pediu para você tomar jeito. Ele não vai emprestar de novo.`})}else{S.over=1;S.pend.push({t:'over'})}}
  return out}
 function goals(S){for(const g of GO)if(!S.done.includes(g[0])&&g[2](S)){S.done.push(g[0]);S.rp+=g[3];S.pend.push({t:'toast',d:`Meta cumprida: “${g[1]}”. Mais ${g[3]} ideias.`})}}
 const JOB=['Sistema de caixa para a padaria','Cadastro de clientes da locadora','Folha de ponto da oficina','Controle de estoque da farmácia','Site da imobiliária'];
 const job=S=>({n:JOB[Math.floor(S.week/4)%(yf(S)<1997?4:5)],left:4,pay:Math.round((1500+S.staff.length*500)*sc(S)*.8*(1+(yf(S)-1986)*.05)/100)*100});
-return{LIV,ler,livrosDe,visao,lic,sc,sedeOk,melhorEst,melhorFase,melhorCor,preve,melhorOnde,melhores,completa,melhorPreco,ES,HYT,ST,RC,FA,CAT,ART,MO,ANO,OPS,TROF,FE,esp,estilos,rcPares,faseQ,fv,fase,ref$,valor,demanda,palpite,modos,custoEd,setPreco,custoCapa,nomes,ideia,PESQ,pesquisar,opsDe,op,entrevista,opsEnt,pergunta,responder,nivelImp,VE,recentes,copaJoga,festival,feira,DISP,val,doAno,bate,GM,gks,orig,capaBonus,HITS,linha,quem,forca,any:id=>!!(EV[id].x||GEV[id]||id==='pirata'),RV,rv,rst,rivals,MODE,buy,price,raid,raidCost,chart,hall,CATS,portTo,portCost,port,busy,finalScore,rank,legacy,netOf,low,gn,hk,HY,ideal,CR,CH,MD,FM,tc,can,sw,train,swap,unlock,topL,lvOf,learnt,seqs,parts,conCost,conQ,conNeed,conStart,up,sync,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,year,yf,date,base,plats,fit,mult,person,fresh,news,costOf,start,release,choose,tick,job,monthly,fm,fn,rate,MES,cl,pick,goals}
+return{ritmo,limiteB,GR,TER,rua,chaoT,BT,ERC,RCI,rci,custoCid,fund,convida,fundaCid,poe,podeB,custoB,constroi,amplia,derruba,vagasM,empregos,talento,indice,posto,lugar,TAX,OBR,contas,noP,mor,FAMP,POD,podeP,usaP,jeito,JEI,tetoI,DIP,custoDip,podeDip,dip,DIS,joga_,PROP,vota,CE,cM,pontosCid,NQ,TR,SO,animo,idade,nomeC,deQuem,candidatos,contrata,enche,lembra,gosta,est,valorEst,custoEst,investe,vendeP,sugere,trocaDono,novoEstudio,PLN,NEG,custoNeg,nivelNeg,diretores,abreNeg,cresceNeg,trocaDir,vendeNeg,DEL,propostas,aprova,direcao,ME,LI,TOM,ELO,DEF,PIS,verdade,alcance,custoRev,melhorMe,fundaRev,donoDe,nomeO,jogaHora,parecer,notaDe,pesoRev,subirMe,criticos,EN,DI,totProf,fundaEsc,sobeEsc,ONG,APN,XPO,custoAp,apoia,nOng,custoTe,montaEd,fechaEd,escala,LIV,ler,livrosDe,visao,lic,sc,sedeOk,melhorEst,melhorFase,melhorCor,preve,melhorOnde,melhores,completa,melhorPreco,ES,HYT,ST,RC,FA,CAT,ART,MO,ANO,OPS,TROF,FE,esp,estilos,rcPares,faseQ,fv,fase,ref$,valor,demanda,palpite,modos,custoEd,setPreco,custoCapa,nomes,ideia,PESQ,pesquisar,opsDe,op,entrevista,opsEnt,pergunta,responder,nivelImp,VE,recentes,copaJoga,festival,feira,DISP,val,doAno,bate,GM,gks,orig,capaBonus,HITS,linha,quem,forca,any:id=>!!(EV[id].x||GEV[id]||id==='pirata'),RV,rv,rst,rivals,MODE,buy,price,raid,raidCost,chart,hall,CATS,portTo,portCost,port,busy,finalScore,rank,legacy,netOf,low,gn,hk,HY,ideal,CR,CH,MD,FM,tc,can,sw,train,swap,unlock,topL,lvOf,learnt,seqs,parts,conCost,conQ,conNeed,conStart,up,sync,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,year,yf,date,base,plats,fit,mult,person,fresh,news,costOf,start,release,choose,tick,job,monthly,fm,fn,rate,MES,cl,pick,goals}
 })();

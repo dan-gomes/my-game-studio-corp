@@ -29,10 +29,10 @@ const opcoes=()=>open(`<h2>Opções</h2>${S?colaBtn():''}${opts()}<button class=
 function arquivar(){keep();if(feitos())wr(BKEY,aberta())}
 // se a conta tem outra empresa salva, a pessoa decide antes qual fica
 const duas=()=>{const i=S?S.pend.findIndex(p=>p.t==='conflict'):-1;if(i<0)return false;S.pend.unshift(S.pend.splice(i,1)[0]);A.jogar();return true};
-function abrir(nome,modo,marca){arquivar();S=G.fresh(nome,modo,useM&&M?.runs?.length?M:null);S.marca={...marca,ok:1};remote=null;canSync=!!ref;T=null;B=null;fora=false;tab='studio';spd=1;tq=[];parts=[];bugsV=[];bulbs=[];era(1);bgKey='';close();skin();store();panel.scrollTop=0;paint();toast('Crie seu primeiro jogo. O tempo passa sozinho.')}
+function abrir(nome,modo,marca){arquivar();S=G.fresh(nome,modo,useM&&M?.runs?.length?M:null);S.marca={...marca,ok:1};remote=null;canSync=!!ref;T=null;B=null;fora=false;onde='estudio';mira=null;tab='studio';spd=1;tq=[];parts=[];bugsV=[];bulbs=[];era(1);bgKey='';close();skin();store();panel.scrollTop=0;paint();toast('Crie seu primeiro jogo. O tempo passa sozinho.')}
 const ir=t=>{T=t;fora=false;panel.scrollTop=0;bgKey='';eraP=-1;era(1);paint()};
 const INI={
- titulo(){store();B=null;close();ir('titulo')},jogar(){if(!S){if(!remote)return;S=G.up(remote);canSync=true}T=null;tab='studio';spd=S.over?0:1;bgKey='';eraP=-1;era(1);panel.scrollTop=0;store();paint();next()},
+ titulo(){store();B=null;close();ir('titulo')},jogar(){if(!S){if(!remote)return;S=G.up(remote);canSync=true}T=null;tab='studio';mira=null;if(!S.cid)onde='estudio';spd=S.over?0:1;bgKey='';eraP=-1;era(1);panel.scrollTop=0;store();paint();next()},
  nova(){if(duas())return;B={...MARCA0,s:pick2(MSI)[0],f:Math.floor(Math.random()*4),c:Math.floor(Math.random()*8)};studioName='';mode='classico';pc=0;pv=0;ir('criar')},
  leg(){useM=!useM;dlg.open?again(A.reiniciar):again2()},psegue(){lerMarca();pc++;if(T==='criar'&&pc===2)pv=0;panel.scrollTop=0;paint()},
  pvolta(){lerMarca();if(pc){pc--;panel.scrollTop=0;paint();return}B=null;if(T==='marca'&&deJogo){T=null;bgKey='';paint();next()}else ir('titulo')},

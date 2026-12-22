@@ -143,7 +143,7 @@ function cima(c,bg2){const o=S.office,yr=G.year(S),p=Math.floor(S.week/12)%4,mes
  c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=true;c.drawImage(bg2,0,0);c.setTransform(AL,0,0,AL,0,0);
  let n=0;for(const cl of s.cl){const[x,y,a,b]=cl,i0=n,ord=[];for(let i=0;i<Math.max(a,b);i++){if(i<a)ord.push([x+i*2,0,n++]);if(i<b)ord.push([x+i*2,1,n++])}
   // uma mesa inteira é um grupo: quem está atrás, a mesa, quem está na frente
-  L.push([x+y+(Math.max(a,b)-1),c=>{for(const[u,f,q]of ord)if(!f&&S.staff[q])pessoa(c,u,y-1.2,0,S.staff[q].look,busy?an+q:0,cad);else if(!f)vazia(c,u,y-1.2,0,cad);mesa2(c,cl,n,o,yr,cad);for(const f of[0,1])for(const[u,g,q]of ord)if(g===f&&S.staff[q])computador2(c,u,y+(b?(f?.12:-.12):0),f,yr,an+q*7,busy,C[2]);for(const[u,f,q]of ord)if(f){S.staff[q]?pessoa(c,u,y+1.2,1,S.staff[q].look,busy?an+q:0,cad):vazia(c,u,y+1.2,1,cad)}}])}
+  L.push([x+y+(Math.max(a,b)-1),c=>{for(const[u,f,q]of ord)if(!f&&S.staff[q])pessoa(c,u,y-1.2,0,olhar(S.staff[q]),busy?an+q:0,cad);else if(!f)vazia(c,u,y-1.2,0,cad);mesa2(c,cl,n,o,yr,cad);for(const f of[0,1])for(const[u,g,q]of ord)if(g===f&&S.staff[q])computador2(c,u,y+(b?(f?.12:-.12):0),f,yr,an+q*7,busy,C[2]);for(const[u,f,q]of ord)if(f){S.staff[q]?pessoa(c,u,y+1.2,1,olhar(S.staff[q]),busy?an+q:0,cad):vazia(c,u,y+1.2,1,cad)}}])}
  const d=passeio(o,still?20:fr,0);[cao.x,cao.y]=P(d.x,d.y);L.push([d.x+d.y,c=>cao2(c,d.x,d.y,d.anda?an:0,d.dir,d.dorme,o>4)]);
  if(S.flags.gato){const[x,y,z]=[[6.35,4.3,.55],[8.2,3.2,.36],[2.1,7.9,.46],[5.6,10.4,.46],[14.6,9.7,.46],[9.4,11.4,.46]][o];L.push([x+y+1.4,c=>gato2(c,x,y,z,an)])}
  if(yr>=2036){const r=passeio(o,still?60:fr*1.1,1.4);L.push([r.x+r.y,c=>robo2(c,r.x,r.y,an,cad)])}

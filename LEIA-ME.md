@@ -34,6 +34,13 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/futuro.js`: aparelhos, jogos, rivais, técnicas e notícias de 2027 a 2066, todos inventados, e a estante de livros de ficção científica
 - `src/eventos.js`: acontecimentos aleatórios de cada época e datas marcadas do futuro
 - `src/planta.js`: o estúdio visto de cima
+- `src/mente.js`: a mente dos bots: necessidades, manias, sonhos, amizades, memória e como cada um decide
+- `src/estudios.js`: estúdios de bots, sociedade, negócios do grupo e direção do estúdio
+- `src/revista.js`: revistas de análise
+- `src/escola.js`: escola de devs e ONGs
+- `src/cidade.js`: a Cidade dos Jogos: moradores, construções, poderes, narrador, cidades rivais, disputas e assembleias
+- `src/vila.js`: o desenho da cidade e o toque no mapa
+- `src/grupo_ui.js`, `src/cidade_ui.js`: telas do grupo e da cidade
 - `src/acervo.js`: gêneros, temas, misturas, combinações especiais, estilos e receitas. É aqui que se criam combinações novas
 - `src/novidades.js`: preço, fases, nomes, entrevistas e competições
 - `src/logic.js`: regras gerais, notas, rivais, prêmios e acontecimentos
@@ -43,7 +50,8 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/capas.js`: símbolos dos temas e desenho das capas
 - `src/telas.js`, `src/telas2.js`, `src/acoes.js`, `src/head.html`: telas, botões e visual
 - `src/cena.js`, `src/tv.js`, `src/som.js`: desenho do estúdio, TV e som
-- `teste/sim3.js`: robô que joga partidas inteiras para medir o equilíbrio
+- `teste/sim3.js`, `teste/grupo.js`, `teste/cidade.js`: robôs que jogam partidas inteiras para medir o equilíbrio
+- `teste/textos.js`: joga 70 anos e procura textos quebrados
 
 Para montar, com Python e Node: `python3 src/montar.py` dentro de `codigo-fonte`. O resultado sai em `web/index.html`. Copie esse arquivo para `app/src/main/assets/index.html` e aumente o `versionCode` em `app/build.gradle.kts`.
 
