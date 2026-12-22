@@ -1,14 +1,13 @@
 /* ---------- ações ---------- */
 const A={
- mode(x){mode=x;again2()},leg(){useM=!useM;again2()},
- begin(){studioName=$('nm').value.trim();S=G.fresh(studioName,mode,useM&&M?.runs?.length?M:null);if(remote||ref)canSync=true;tab='studio';spd=1;era(1);bgKey='';store();paint();toast('Crie seu primeiro jogo. O tempo passa sozinho.')},
- cont(){S=G.up(remote);canSync=true;S.pend=S.pend.filter(p=>p.t!=='conflict');close();era(1);store();paint();next()},
+ mode(x){mode=x;again2()},...INI,
+ cont(){T=null;S=G.up(remote);canSync=true;S.pend=S.pend.filter(p=>p.t!=='conflict');close();era(1);store();paint();next()},
  mine(){S.pend.shift();canSync=true;close();store()},
  tab(x){tab=x;panel.scrollTop=0;paint()},spd(x){spd=+x;upd()},seg(x){dec=null;const[a,b]=x.split(':');seg[a]=b;panel.scrollTop=0;paint()},
- menu(){menu()},opt(k){O[k]=O[k]?0:1;wr(OKEY,O);if(k==='mus'&&O.mus){audio();musT=0}again(menu)},optera(){O.era=O.era==='novo'?'auto':'novo';wr(OKEY,O);skin();again(menu)},
+ menu(){menu()},opt(k){O[k]=O[k]?0:1;wr(OKEY,O);if(k==='mus'&&O.mus){audio();musT=0}again(T?opcoes:menu)},optera(){O.era=O.era==='novo'?'auto':'novo';wr(OKEY,O);skin();again(T?opcoes:menu)},
  exp(){exportar()},imp(){importar()},async copy(b){const t=$('cod');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();try{document.execCommand('copy')}catch(e){}}document.querySelector('[data-a=copy]').textContent='Copiado'},
  file(){NAT.exportar('estudio-'+S.studio.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,24)+'.txt',$('cod').value)},filein(){NAT.importar()},
- async impgo(){const e=$('cerr');try{const o=await unpack($('cod').value);if(S&&S.id!==o.s.id)keep();S=G.up(o.s);if(o.m)for(const r of o.m.runs||[]){M=M||{runs:[],gl:{},tl:{},known:{},learn:{}};if(!M.runs.some(x=>x.id===r.id))M.runs.push(r)}if(o.m){for(const a of['gl','tl','learn'])for(const[k,v]of Object.entries(o.m[a]||{}))M[a][k]=Math.max(M[a][k]||0,v);Object.assign(M.known,o.m.known);M.runs.sort((a,b)=>b.pts-a.pts);wr(MKEY,M)}canSync=!!ref;close();tab='studio';bgKey='';era(1);store();paint();toast(`${S.studio} chegou. Boas-vindas de volta.`);next()}catch(x){e.textContent='Esse código está incompleto ou não é deste jogo. Copie de novo, inteiro.'}},
+ async impgo(){const e=$('cerr');try{const o=await unpack($('cod').value);if(S&&S.id!==o.s.id)arquivar();S=G.up(o.s);T=null;B=null;if(o.m)for(const r of o.m.runs||[]){M=M||{runs:[],gl:{},tl:{},known:{},learn:{}};if(!M.runs.some(x=>x.id===r.id))M.runs.push(r)}if(o.m){for(const a of['gl','tl','learn'])for(const[k,v]of Object.entries(o.m[a]||{}))M[a][k]=Math.max(M[a][k]||0,v);Object.assign(M.known,o.m.known);M.runs.sort((a,b)=>b.pts-a.pts);wr(MKEY,M)}canSync=!!ref;close();tab='studio';bgKey='';era(1);store();paint();toast(`${S.studio} chegou. Boas-vindas de volta.`);next()}catch(x){e.textContent='Esse código está incompleto ou não é deste jogo. Copie de novo, inteiro.'}},
  new(){if(busy(S))return;W={step:0,theme:null,genre:null,genre2:null,ser:null,plat:null,size:0,focus:[3,3,2,2],name:'',pub:null,est:{},capa:null,cat:'',sug:[],abre:1};wiz()},
  x(){W=C=null;close();paint();next()},wt(x){W.theme=x;W.abre=0;W.sug=[];wiz()},wg(x){W.genre=x;W.genre2=null;W.sug=[];wiz(1)},wh(x){W.genre2=W.genre2===x?null:x;W.sug=[];wiz(1)},
  wser(x){const e=S.series[x];Object.assign(W,{ser:x,theme:e.theme,genre:e.genre,pub:S.games.find(g=>(g.root||g.name)===x)?.pub||TH[e.theme].p[0],genre2:e.genre2||null,name:x+' '+(e.part+1),step:1});wiz()},seq(x){if(busy(S))return;A.new();A.wser(x)},
@@ -32,22 +31,21 @@ const A={
  raid(x){const t=G.raid(S,x);if(t)toast(t);G.goals(S);sfx('coin');store();paint();next()},
  ev(x){const p=S.pend.shift(),r=G.choose(S,p.id,+x,p);close();if(r)toast(r);store();paint();next()},
  ok(){const p=S.pend.shift();close();store();paint();next()},
- reset(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.firstChild.textContent='Toque de novo para confirmar';return}A.wipe()},
- wipe(){keep();close();S=null;remote=null;wr(KEY,null);canSync=!!ref;parts=[];bugsV=[];bulbs=[];tq=[];mode='classico';bgKey='';skin();paint()}};
+ wipe(){keep();close();S=null;remote=null;wr(KEY,null);canSync=!!ref;parts=[];bugsV=[];bulbs=[];tq=[];ir('titulo')}};
 let tcapa=0;const again2=()=>{studioName=$('nm')?.value||studioName;const y=panel.scrollTop;paint();panel.scrollTop=y};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;audio();if(AC?.state==='suspended')AC.resume();if(!['begin','rel'].includes(b.dataset.a))sfx('tap');A[b.dataset.a]?.(b.dataset.x,b)});
-document.addEventListener('input',e=>{if(e.target.id==='gn'&&W){W.name=e.target.value;clearTimeout(tcapa);tcapa=setTimeout(prevCapa,250)}if(e.target.id==='pr'&&L){L.r=+e.target.value;precoUpd()}if(e.target.id==='cn'&&C)C.name=e.target.value;if(e.target.id==='nm')studioName=e.target.value});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')A.begin();if(e.key===' '&&S&&!dlg.open&&!e.target.closest('button,input,textarea')){e.preventDefault();spd=spd?0:1;upd()}});
+document.addEventListener('input',e=>{if(e.target.id==='gn'&&W){W.name=e.target.value;clearTimeout(tcapa);tcapa=setTimeout(prevCapa,250)}if(e.target.id==='pr'&&L){L.r=+e.target.value;precoUpd()}if(e.target.id==='cn'&&C)C.name=e.target.value;if(e.target.id==='nm')studioName=e.target.value;if(e.target.id==='lema'&&B)B.l=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')A.psegue();if(e.key===' '&&S&&!T&&!dlg.open&&!e.target.closest('button,input,textarea')){e.preventDefault();spd=spd?0:1;upd()}});
 
 /* ---------- tempo: uma semana leva 2,2 s no 1x e 0,77 s no 3x ---------- */
-setInterval(()=>{if(document.hidden)return;draw();if(!S||S.over||!spd||dlg.open){if(S&&!dlg.open)next();return}acc+=110;if(acc<(spd===1?2200:770))return;acc=0;
+setInterval(()=>{if(document.hidden)return;draw();if(!S||T||S.over||!spd||dlg.open){if(S&&!T&&!dlg.open)next();return}acc+=110;if(acc<(spd===1?2200:770))return;acc=0;
  const key=()=>[S.sales.length,!!S.job,!!S.build,!!S.port,!!S.wish,!!S.prom,S.dev?.ready,S.done.length,S.ano?.ok.length,S.genres.length,S.cons.length,G.conNeed(S).length,S.log[0]?.[1]].join(),k0=key(),cn=S.cands,ev=G.tick(S);if(!still)for(const[i,k]of ev){const d=DESK[S.office][i];if(d&&parts.length<60)parts.push({x:d[0]+Math.random()*12|0,y:d[1]-32-Math.random()*6|0,n:k,l:26})}
  era();if((tab==='studio'||tab==='market')&&k0!==key()||tab==='team'&&cn!==S.cands)paint();else upd();if(S.week%4===0)store();next()},110);
 const pausa=()=>{store();AC?.suspend?.()},volta=()=>{if(O.mus||O.som)AC?.resume?.();musT=0};
 document.addEventListener('visibilitychange',()=>document.hidden?pausa():volta());
 /* ganchos que o app Android chama */
 window.pausar=pausa;window.voltarAoJogo=volta;window.receberArquivo=t=>importar(t);
-window.voltar=()=>{if(dlg.open){if(!locked)A.x();return true}if(S&&tab!=='studio'){A.tab('studio');return true}return false};
-const boot=d=>{O={...O,...(rd(OKEY)||{})};M=rd(MKEY);try{S=G.up(d?.S||rd(KEY)||null)}catch(e){S=null}if(d?.tab)tab=d.tab;if(d?.seg)seg=d.seg;if(d?.spd!==undefined)spd=d.spd;if(d?.nm)studioName=d.nm;skin();if(S&&S.flags.era===undefined)era(1);paint();if(S&&d?.W){W=d.W;wiz()}else next();if(window.claude?.use)cloud()};
-window.claude?.hot?.snapshot(()=>({S,W,tab,seg,spd,nm:studioName}));
+window.voltar=()=>{if(dlg.open){if(!locked)A.x();return true}if(T==='criar'||T==='marca'){A.pvolta();return true}if(T)return false;if(fora){A.fora();return true}if(S&&tab!=='studio'){A.tab('studio');return true}if(S){A.titulo();return true}return false};
+const boot=d=>{O={...O,...(rd(OKEY)||{})};M=rd(MKEY);try{S=G.up(d?.S||rd(KEY)||null)}catch(e){S=null}if(d?.tab)tab=d.tab;if(d?.seg)seg=d.seg;if(d?.spd!==undefined)spd=d.spd;if(d?.nm)studioName=d.nm;if(d&&'T'in d){T=d.T;B=d.B||null;pc=d.pc||0;pv=d.pv||0;fora=!!d.fora}if(!B&&(T==='criar'||T==='marca'))T='titulo';if(!S&&!T)T='titulo';skin();if(S&&S.flags.era===undefined)era(1);paint();if(S&&d?.W){W=d.W;wiz()}else next();if(window.claude?.use)cloud()};
+window.claude?.hot?.snapshot(()=>({S,W,tab,seg,spd,nm:studioName,T,B,pc,pv,fora}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});

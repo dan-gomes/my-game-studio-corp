@@ -114,6 +114,8 @@ function metasAno(S){const A=S.ano;if(!A||A.y!==year(S))return;for(const k of A.
 /* o que acontece todo mês e toda semana */
 function mesNovo(S,y,m){
  if(m===0)novoAno(S);
+ // a temática da sede dá uma ajuda pequena por mês
+ const te=S.marca?.t||'classica';if(te==='classica')S.cash+=Math.round(monthly(S)*.05);else if(te==='futuro')S.rp+=1+S.office;else if(te==='natureza')S.gas=Math.min(100,S.gas+4);else if(te==='praia')S.fans+=Math.round(5*sc(S)+S.fans*.0015);else if(te==='castelo'){if(S.dev)S.dev.hype+=2}else if(te==='industrial'&&S.dev)S.dev.bugs*=.92;
  const l=[...S.games.filter(g=>g.wk<S.week&&g.wk>=S.week-4).map(g=>({n:g.name,s:g.score,me:1})),...S.rg.filter(g=>g.wk<S.week&&g.wk>=S.week-4).map(g=>({n:g.n,s:g.score}))].sort((a,b)=>b.s-a.s)[0];
  if(l?.me&&l.s>=7){S.mes.push([S.week,l.n]);S.rp+=3;S.fans+=Math.round(25*sc(S)+S.fans*.005);news(S,`${l.n} foi eleito o jogo do mês.`);S.pend.push({t:'toast',d:`${l.n} é o jogo do mês. Mais 3 ideias.`})}
  if(S.nocomp)return;

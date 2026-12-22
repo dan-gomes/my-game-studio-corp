@@ -1,0 +1,49 @@
+/* ---------- menu inicial, criação da empresa e mudança de visual ---------- */
+const BKEY='estudio-garagem-anterior',aberta=()=>S||remote,feitos=()=>{const x=aberta();return x&&(x.week>0||x.games.length)&&!x.over};
+const resumo=x=>`${G.MES[Math.floor(x.week%48/4)]} ${1986+Math.floor(x.week/48)}, ${x.games.length} ${x.games.length===1?'jogo':'jogos'}, ${fm(x.cash)}`;
+const legBtn=()=>M?.runs?.length||S?.games.length?`<button class="b ${useM?'on':'q'} op" data-a="leg" aria-pressed="${useM}">Legado: ${useM?'sim':'não'}<small>${useM?'Parte dos níveis e as combinações que você já descobriu vêm junto.':'Tudo do zero, como na primeira vez.'}</small></button>`:'';
+const nomeAtual=()=>T==='criar'?studioName||'Pixel de Quintal':T==='marca'?studioName||S.studio:(S||remote)?.studio||'Pixel de Quintal';
+const OFN=['Garagem','Padaria','Andar','Prédio'];
+V.titulo=()=>{const x=S||remote,ant=rd(BKEY),nr=M?.runs?.length;return`<div class="stack">${x?`<div class="li" style="padding:0;border:0">${mTag(marcaDe(x),x.studio,'gd',64)}<div><h2>${esc(x.studio)}</h2><small>${x.marca?.l?esc(x.marca.l)+'<br>':''}${resumo(x)}</small></div></div>
+ <button class="b" data-a="jogar">${x.over?'Ver o resultado final':'Continuar'}</button>
+ <div class="row"><button class="b q" data-a="nova">Nova empresa</button><button class="b q" data-a="reiniciar" ${S?'':'disabled'}>Reiniciar esta</button></div>${S?'<button class="b q" data-a="marca">Símbolo e sede</button>':''}`
+ :`<p>É 1986. Você tem um computador, um sonho e a garagem dos seus pais. Lá fora, Nintendo, Sega e Sony vão mudar o mundo. Dá para entrar nessa história?</p><button class="b" data-a="nova">Criar minha empresa</button>`}
+ ${ant&&ant.id!==S?.id?`<button class="b q op" data-a="desfazer">Voltar para ${esc(ant.studio)}<small>Empresa anterior, ${resumo(ant)}.${S?' Troca de lugar com a atual.':''}</small></button>`:''}
+ ${nr?`<button class="b q" data-a="antigas">Empresas que você já teve: ${nr}</button>`:''}<div class="row"><button class="b q" data-a="opcoes">Opções</button><button class="b q" data-a="imp">Trazer de outro aparelho</button></div><small>O progresso é salvo sozinho. Versão ${VERSAO}.</small></div>`};
+const passo3=(n,t)=>`<div class="passo" style="grid-template-columns:repeat(${t},1fr)" role="img" aria-label="Passo ${n+1} de ${t}">${Array.from({length:t},(_,i)=>`<i class="${i<=n?'f':''}"></i>`).join('')}</div>`;
+const telaSimbolo=()=>`<div class="row"><h2>Símbolo da empresa</h2><button class="b q fx" style="width:auto" data-a="msort">Sortear</button></div>
+ ${T==='marca'?`<label for="nm"><b>Nome da empresa</b></label><input type="text" id="nm" maxlength="24" value="${esc(studioName)}" autocomplete="off">`:''}
+ <div class="sims">${MSI.map(([k,n])=>`<button data-a="mm" data-x="s:${k}" aria-pressed="${B.s===k}" aria-label="${n}">${mTag({...B,s:k},nomeAtual(),'',32)}</button>`).join('')}</div>
+ <h3>Forma</h3><div class="sims cinco">${MFO.map(([n],i)=>`<button data-a="mm" data-x="f:${i}" aria-pressed="${B.f===i}" aria-label="${n}">${mTag({...B,f:i},nomeAtual(),'',32)}</button>`).join('')}</div>
+ <h3>Cores: ${MCO[B.c][0].toLowerCase()}</h3><div class="pal cinco">${MCO.map((p,i)=>`<button data-a="mm" data-x="c:${i}" aria-pressed="${B.c===i}" aria-label="${p[0]}" style="background:linear-gradient(135deg,${p[1]} 50%,${p[2]} 50%)"></button>`).join('')}</div>
+ <label for="lema"><b>Lema</b> <small>opcional</small></label><input type="text" id="lema" maxlength="40" value="${esc(B.l)}" placeholder="Feito com café e teimosia" autocomplete="off">`;
+const custoObra=()=>T==='marca'&&S.marca&&S.marca.ok&&S.marca.t!==B.t?800*OF[S.office].s:0;
+const telaSede=()=>`<h2>Temática da sede</h2><div class="seg" role="group" aria-label="Tamanho da empresa na imagem">${OFN.map((n,i)=>`<button data-a="mpv" data-x="${i}" aria-pressed="${pv===i}">${n}</button>`).join('')}</div><small>Toque para ver de longe como ela fica em cada fase da empresa.</small>
+ <div class="chips">${Object.entries(TEMA).map(([k,t])=>`<button data-a="mm" data-x="t:${k}" aria-pressed="${B.t===k}">${fTag(pv,{...B,t:k},nomeAtual(),1990,'Sede no estilo '+t.n)}${t.n}<small>${t.fx}</small></button>`).join('')}</div><div class="card"><h3>${TEMA[B.t].n}</h3><small>${TEMA[B.t].d}</small></div>`;
+V.criar=()=>`<div class="stack">${passo3(pc,3)}${pc===0?`<h2>Nova empresa</h2><label for="nm"><b>Nome da empresa</b></label><input type="text" id="nm" maxlength="24" value="${esc(studioName)}" placeholder="Pixel de Quintal" autocomplete="off">
+ <h3>Modo de jogo</h3><div class="chips">${Object.entries(MODE).map(([k,m])=>`<button data-a="mode" data-x="${k}" aria-pressed="${mode===k}">${m.n}<small>${m.d}</small></button>`).join('')}</div>${legBtn()}`:pc===1?telaSimbolo():telaSede()}
+ <div class="row"><button class="b q" data-a="pvolta">Voltar</button><button class="b" data-a="${pc<2?'psegue':'begin'}">${pc<2?'Continuar':'Abrir a empresa'}</button></div></div>`;
+V.marca=()=>{const c=custoObra();return`<div class="stack">${passo3(pc,2)}${pc===0?telaSimbolo():telaSede()}${pc&&c?`<p class="${c>S.cash?'lo-t':''}">A reforma da temática custa ${fm(c)}.${c>S.cash?` Você tem ${fm(S.cash)}.`:''}</p>`:''}<div class="row"><button class="b q" data-a="pvolta">${pc?'Voltar':'Cancelar'}</button><button class="b" data-a="${pc?'msalva':'psegue'}" ${pc&&c>S.cash?'disabled':''}>${pc?'Salvar':'Continuar'}</button></div></div>`};
+const opts=()=>{const sw=(k,n)=>`<button class="b ${O[k]?'on':'q'}" data-a="opt" data-x="${k}" aria-pressed="${!!O[k]}">${n}: ${O[k]?'ligado':'desligado'}</button>`;return`<div class="row">${sw('som','Efeitos')}${sw('mus','Música')}</div><button class="b q op" data-a="optera">Visual: ${O.era==='novo'?'sempre moderno':'muda com a época'}<small>${O.era==='novo'?'Letras e botões atuais, em qualquer ano.':'Começa em 8 bits e evolui até hoje.'}</small></button>`};
+const opcoes=()=>open(`<h2>Opções</h2>${opts()}<button class="b" data-a="x">Fechar</button>`);
+function arquivar(){keep();if(feitos())wr(BKEY,aberta())}
+// se a conta tem outra empresa salva, a pessoa decide antes qual fica
+const duas=()=>{const i=S?S.pend.findIndex(p=>p.t==='conflict'):-1;if(i<0)return false;S.pend.unshift(S.pend.splice(i,1)[0]);A.jogar();return true};
+function abrir(nome,modo,marca){arquivar();S=G.fresh(nome,modo,useM&&M?.runs?.length?M:null);S.marca={...marca,ok:1};remote=null;canSync=!!ref;T=null;B=null;fora=false;tab='studio';spd=1;tq=[];parts=[];bugsV=[];bulbs=[];era(1);bgKey='';close();skin();store();panel.scrollTop=0;paint();toast('Crie seu primeiro jogo. O tempo passa sozinho.')}
+const ir=t=>{T=t;fora=false;panel.scrollTop=0;bgKey='';eraP=-1;era(1);paint()};
+const INI={
+ titulo(){store();B=null;close();ir('titulo')},jogar(){if(!S){if(!remote)return;S=G.up(remote);canSync=true}T=null;tab='studio';spd=S.over?0:1;bgKey='';eraP=-1;era(1);panel.scrollTop=0;store();paint();next()},
+ nova(){if(duas())return;B={...MARCA0,s:pick2(MSI)[0],f:Math.floor(Math.random()*4),c:Math.floor(Math.random()*8)};studioName='';mode='classico';pc=0;pv=0;ir('criar')},
+ leg(){useM=!useM;dlg.open?again(A.reiniciar):again2()},psegue(){lerMarca();pc++;if(T==='criar'&&pc===2)pv=0;panel.scrollTop=0;paint()},
+ pvolta(){lerMarca();if(pc){pc--;panel.scrollTop=0;paint();return}B=null;if(T==='marca'&&deJogo){T=null;bgKey='';paint();next()}else ir('titulo')},
+ mm(x){lerMarca();const i=x.indexOf(':'),k=x.slice(0,i),v=x.slice(i+1);B[k]=k==='s'||k==='t'?v:+v;again2()},msort(){lerMarca();Object.assign(B,{s:pick2(MSI)[0],f:Math.floor(Math.random()*5),c:Math.floor(Math.random()*MCO.length)});again2()},mpv(x){pv=+x;again2()},
+ marca(){close();deJogo=!T;B=marcaDe(S);studioName=S.studio;pc=0;pv=S.office;fora=false;T='marca';bgKey='';panel.scrollTop=0;paint()},
+ msalva(){const c=custoObra();if(c>S.cash)return;S.cash-=c;S.studio=studioName.trim()||S.studio;S.marca={...B,l:B.l.trim(),ok:1};B=null;if(c)G.news(S,'Obra pronta: a sede ganhou cara nova.');sfx('award');bgKey='';store();if(deJogo){T=null;fora=true;tab='studio';paint();toast(c?'Obra pronta. Olha a sede nova.':'Símbolo novo na fachada.');next()}else ir('titulo')},
+ begin(){lerMarca();if(feitos()){const n=esc(aberta().studio);open(`<h2>Encerrar a ${n}?</h2><p>Só uma empresa fica aberta por vez. A ${n} entra na lista de empresas que você já teve e deixa um legado.</p><p>Se mudar de ideia, dá para voltar para ela no menu inicial, até você abrir outra.</p><button class="b" data-a="begin2">Abrir a ${esc(studioName.trim()||'Pixel de Quintal')}</button><button class="b q" data-a="x">Cancelar</button>`)}else A.begin2()},
+ begin2(){sfx('award');abrir(studioName.trim(),mode,{...B,l:B.l.trim()})},
+ reiniciar(){if(!S||T&&duas())return;const n=esc(S.studio);open(`<h2>Reiniciar a ${n}?</h2><p>A empresa volta ao começo, no modo ${MODE[S.mode]?.n.toLowerCase()||'clássico'}, com o mesmo nome, símbolo e temática. Dinheiro, equipe e jogos recomeçam.</p><p>A partida atual fica guardada no menu inicial, caso você queira voltar para ela.</p>${legBtn()}<button class="b" data-a="reinicia2">Reiniciar</button><button class="b q" data-a="x">Cancelar</button>`)},
+ reinicia2(){sfx('award');abrir(S.studio,S.mode||'classico',marcaDe(S))},
+ desfazer(){if(duas())return;const a=rd(BKEY);if(!a)return;const b=feitos()?S:null;keep();S=G.up(a);wr(BKEY,b);remote=null;canSync=!!ref;store();ir('titulo');toast(`${S.studio} está de volta.`)},
+ antigas(){open(`<h2>Empresas que você já teve</h2><div>${M.runs.map((r,i)=>`<div class="li"><b class="pos num">${i+1}</b><div><h3>${esc(r.studio)}</h3><small>${MODE[r.mode]?.n||'Clássico'}, até ${r.y}. ${r.best?`Melhor jogo: ${esc(r.best.n)}, ${d1(r.best.s)}`:''}</small></div><b class="fx num">${r.pts.toLocaleString('pt-BR')}</b></div>`).join('')}</div><button class="b" data-a="x">Fechar</button>`)},
+ opcoes(){opcoes()},fora(){fora=!fora;bgKey='';paint()}};
+const pick2=a=>a[Math.floor(Math.random()*a.length)],lerMarca=()=>{if($('nm'))studioName=$('nm').value;if($('lema')&&B)B.l=$('lema').value};

@@ -58,7 +58,7 @@ const person=S=>{const y=yf(S)-1986,p={n:pick(FN.filter(n=>!S.staff.some(s=>s.n=
  for(const k of K)p[k]=+cl(rnd(1.2,3.4)+y*.13+(k===top?rnd(1.6,2.8):0),1,10).toFixed(1);
  p.pay=Math.round((400+(p.g+p.j+p.h+p.s)*90)*(1+y*.16)/50)*50;const j={g:'arte',j:'prog',h:'rote',s:'som'}[top];p.job=j;p.lv={[j]:cl(1+Math.floor(y/9+R()*1.6),1,4)};return p};
 const NEW=()=>({rv:{},rg:[],hr:[],bo:{},ex:{},troph:[],wish:null,prom:null,port:null,off:[],...NOVO()});
-const fresh=(name,mode='classico',M=null)=>{const S={v:5,mode,...NEW(),gl:{},tl:{},hyb:[],series:{},cons:[],build:null,done:[],id:Date.now().toString(36)+Math.floor(R()*1e6).toString(36),studio:name||'Pixel de Quintal',week:0,cash:12000,fans:0,rp:6,gas:100,office:0,staff:[{n:'Você',me:1,job:'prog',lv:{prog:1},g:3,j:3.6,h:3,s:2.4,pay:0,look:{sk:'#d99a68',hc:'#1d1412',hs:0,sh:'#d23a20'}}],themes:Object.keys(TH).filter(k=>!TH[k].c),genres:GK.filter(k=>!GE[k].u),techs:[],known:{},learn:{},dev:null,job:null,sales:[],games:[],log:[],pend:[],flags:{},held:0,trend:null,cands:null,over:0};
+const fresh=(name,mode='classico',M=null)=>{const S={v:6,mode,marca:null,...NEW(),gl:{},tl:{},hyb:[],series:{},cons:[],build:null,done:[],id:Date.now().toString(36)+Math.floor(R()*1e6).toString(36),studio:name||'Pixel de Quintal',week:0,cash:12000,fans:0,rp:6,gas:100,office:0,staff:[{n:'Você',me:1,job:'prog',lv:{prog:1},g:3,j:3.6,h:3,s:2.4,pay:0,look:{sk:'#d99a68',hc:'#1d1412',hs:0,sh:'#d23a20'}}],themes:Object.keys(TH).filter(k=>!TH[k].c),genres:GK.filter(k=>!GE[k].u),techs:[],known:{},learn:{},dev:null,job:null,sales:[],games:[],log:[],pend:[],flags:{},held:0,trend:null,cands:null,over:0};
  if(M){for(const a of['gl','tl'])for(const[k,l]of Object.entries(M[a]||{})){const n=Math.max(1,Math.ceil(l/2));if(n>1)S[a][k]={l:n,x:XP[n-1]}}Object.assign(S.known,M.known);Object.assign(S.learn,M.learn);S.legado=1}
  if(mode==='aperto')S.cash=3000;
  if(mode==='mono')S.themes=[pick(Object.keys(TH))];
@@ -76,6 +76,7 @@ function up(S){if(!S)return S;if(!(S.v>=2)){S.gl={};S.tl={};S.hyb=[];S.series={}
   S.log=S.log.map(([w,x])=>[w,Object.entries(NOMES_ANTIGOS).sort((a,b)=>b[0].length-a[0].length).reduce((q,[a,b])=>q.replaceAll(a,b),x)]);S.bo={};S.ex={};S.off=Object.keys(PL).filter(k=>PL[k].z<=yf(S));sync(S);semear(S);S.v=4}
  if(S.v<5){for(const[k,v]of Object.entries(NOVO()))if(S[k]===undefined)S[k]=v;if(S.mode!=='mono')for(const k in TH)if(!TH[k].c&&!S.themes.includes(k))S.themes.push(k);for(const k of GK)if(!GE[k].u&&!S.genres.includes(k))S.genres.push(k);
   for(const g of S.games){const e=esp(g.theme,g.genre,g.genre2);if(e&&!S.esp.includes(e))S.esp.push(e)}novoAno(S);S.v=5}
+ if(S.v<6){S.marca=S.marca||null;S.v=6}
  return sync(S)}
 const XP=[0,3,7,13,21];
 function xp(o,k,size,score){const e=o[k]=o[k]||{l:1,x:0};e.x+=1+size+(score>=7?1:0);if(e.l<5&&e.x>=XP[e.l]){e.l++;return e.l}return 0}

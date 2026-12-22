@@ -1,9 +1,9 @@
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const {low,gn,hk,HY,CR,CH,MD,FM,lvOf,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,RV,rv,MODE,busy,fm,fn}=G,VERSAO='1.2.0';
+const {low,gn,hk,HY,CR,CH,MD,FM,lvOf,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,RV,rv,MODE,busy,fm,fn}=G,VERSAO='1.3.0';
 const KEY='estudio-garagem-1',MKEY='estudio-garagem-legado',OKEY='estudio-garagem-opcoes',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ico=(h,c='')=>`<svg class="ic ${c}" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${h.match(/../g).map((b,y)=>[...parseInt(b,16).toString(2).padStart(8,'0')].map((v,x)=>v>0?`<path d="M${x} ${y}h1v1h-1z"/>`:'').join('')).join('')}</svg>`;
 const IC={g:'ff818d8db1f9ff00',j:'003c7edbffe7c300',h:'7effffff7e302000',s:'0e0a080838787830'},NAV=[['studio','Estúdio','183c7eff7e666666'],['team','Equipe','183c3c187effff66'],['lab','Pesquisa','3c7e7e7e3c183c18'],['games','Jogos','7e7e42427e7e5a5a'],['market','Mercado','03031b1bdbdbdbdb']];
-let S=null,W=null,C=null,L=null,alb='esp',M=null,tab='studio',seg={games:'meus',market:'paradas'},spd=1,acc=0,locked=false,parts=[],ref=null,refM=null,remote=null,canSync=false,writing=false,studioName='',mode='classico',useM=true;
+let S=null,W=null,C=null,L=null,alb='esp',T='titulo',B=null,pc=0,pv=0,fora=false,deJogo=false,M=null,tab='studio',seg={games:'meus',market:'paradas'},spd=1,acc=0,locked=false,parts=[],ref=null,refM=null,remote=null,canSync=false,writing=false,studioName='',mode='classico',useM=true;
 let O={som:1,mus:1,era:'auto'};
 const dlg=$('dlg'),panel=$('panel');
 const eraOf=y=>y<1992?0:y<1998?1:y<2006?2:y<2014?3:4;
