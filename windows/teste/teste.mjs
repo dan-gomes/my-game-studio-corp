@@ -38,6 +38,7 @@ console.log('tela', ps(`Add-Type -AssemblyName System.Windows.Forms;[System.Wind
 let j = await abre(), g = j.g;
 await g.reload(); await g.waitForSelector('#panel button'); await espera(500);
 console.log('motor', await g.evaluate(() => navigator.userAgent), await g.evaluate(() => innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio));
+ok('o jogo foi carregado uma vez só', await g.evaluate(() => document.querySelectorAll('#logic').length === 1 && document.scripts.length === 3));
 ok('sem partida, mostra o começo', /1986/.test(await g.innerText('#panel')));
 ok('nada de internet é carregado', await g.evaluate(() => fetch('https://example.com/').then(() => false, () => true)));
 tela('1-inicio.png');

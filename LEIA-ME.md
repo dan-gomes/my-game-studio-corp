@@ -69,7 +69,7 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `teste/sim3.js`, `teste/grupo.js`, `teste/cidade.js`: robôs que jogam partidas inteiras para medir o equilíbrio
 - `teste/textos.js`: joga 70 anos e procura textos quebrados
 
-Para montar, com Python e Node: `python3 src/montar.py` dentro de `codigo-fonte`. O resultado sai em `web/index.html`. Copie esse arquivo para `app/src/main/assets/index.html` e aumente o `versionCode` em `app/build.gradle.kts` e a `Version` em `windows/MyGameStudioCorp.csproj`.
+Para montar, com Python e Node: `python3 src/montar.py` dentro de `codigo-fonte`. A página sai em `web/index.html`, e a versão dos apps vai sozinha para `app/src/main/assets/index.html`. As duas são um pouco diferentes: não copie uma por cima da outra. Depois, aumente o `versionCode` em `app/build.gradle.kts` e a `Version` em `windows/MyGameStudioCorp.csproj`.
 
 ## Fontes de letra
 

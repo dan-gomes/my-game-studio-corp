@@ -28,8 +28,8 @@ open('web/index.html','w',encoding='utf8').write(h+'\n<script id="logic">\n'+log
 print('index.html',os.path.getsize('web/index.html')//1024,'KB')
 
 # versão do app: a mesma página, sem o que só serve para a web
-APP='android/app/src/main/assets/'
-if os.path.isdir('android'):
+APP='../app/src/main/assets/' if os.path.isfile('../LEIA-ME.md') else 'android/app/src/main/assets/'
+if os.path.isdir(APP):
     os.makedirs(APP+'licencas',exist_ok=True);import re
     a=re.sub(r'<meta name="claude:search"[^>]*>\n','',open('web/index.html',encoding='utf8').read())
     aviso='<script>try{new Function("a?.b??1")}catch(e){document.body.innerHTML=\'<p style="padding:32px;color:#fff;font-size:18px">Atualize o app Android System WebView na Play Store para jogar.</p>\'}</script>'
