@@ -18,6 +18,7 @@ function vida(S,ate,auto){while(S.week<ate&&!S.over){
    if(p.t==='plano'){S.pend.shift();const h=G.anfitrioes(S),o=G.oradores(S,S.esc.tu[0]);if(!o.length)throw Error('sem orador');const l=G.lugaresF(S).filter(k=>G.custoLu(S,k)<S.cash);G.planeja_(S,{lu:pick(l)||'patio',te:pick(Object.keys(G.TEF)),pa:pick(h).k,or:pick(o)[0].id});continue}
    if(p.t==='forma'){S.pend.shift();noite(S);continue}
    if(p.t==='ev'){const e=G.EV[p.id];if(!e.x&&!S.dev&&!G.any(p.id)){S.pend.shift();continue}if(p.id==='excl'&&!S.dev){S.pend.shift();continue}const f=v=>typeof v==='function'?v(S,p):v;if(/^(es_|ex_|desiste)/.test(p.id)){cont.ev[p.id]=(cont.ev[p.id]||0)+1;ver(p.id+'.t',f(e.t));ver(p.id+'.d',f(e.d));for(const o of e.o){ver(p.id+'.o',f(o[0]));ver(p.id+'.s',f(o[1]))}}S.pend.shift();const r=G.choose(S,p.id,R()*e.o.length|0,p);if(r!=null&&/^(es_|ex_|desiste)/.test(p.id))ver(p.id+'.r',r);continue}
+   if(p.t[0]==='v'&&p.t!=='vitoria'){S.pend.shift();if(p.t==='vfim')return;continue}
    if(['end','over','marco','conflict','fase','ent','fest','feira','copa','ready','rev','aw','msg','era','edicao','premioRev','novo3','disputa','assembleia','ranking','eraC','vitoria','cfim'].includes(p.t)){S.pend.shift();if(p.t==='over')return;continue}
    throw Error('pend '+p.t)}
   if(S.esc){const e=S.esc,t=e.tu[0];if(t&&e.ac>0&&R()<.3){const a=pick(t.al),k=pick(Object.keys(G.AGI));if(a&&G.podeAg(S,a,k)){const r=G.agirAl(S,a.id,k);ver('agir.'+k,r)}}

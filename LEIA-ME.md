@@ -54,6 +54,8 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/hist_a.js`, `src/hist_b.js`, `src/hist_c.js`: os acontecimentos de gente grande, em texto simples. É aqui que se escrevem histórias novas
 - `src/hist_i.js`, `src/infancia.js`, `src/infancia_ui.js`: a infância jogável, com regras, textos e cenários
 - `src/titulos.js`: títulos de vida e conquistas
+- `src/cenario.js`, `src/cenario2.js`: quem aparece, onde e com que objeto em cada pergunta da vida e do trabalho, e o rosto fixo de cada nome
+- `src/cenario_ui.js`: o desenho animado dessas cenas: lugares, objetos, poses e a reação depois da escolha
 - `src/escola.js`: escola de devs, acontecimentos da turma, vida de quem se formou e ONGs
 - `src/formatura.js`, `src/formatura_ui.js`: a noite da formatura, o álbum e os desenhos das cenas
 - `src/cidade.js`: a Cidade dos Jogos: moradores, construções, poderes, narrador, cidades rivais, disputas e assembleias
@@ -72,6 +74,7 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/cena.js`, `src/tv.js`, `src/som.js`: desenho do estúdio, TV e som
 - `teste/sim3.js`, `teste/grupo.js`, `teste/cidade.js`: robôs que jogam partidas inteiras para medir o equilíbrio
 - `teste/textos.js`: joga 70 anos e procura textos quebrados
+- `teste/cenasE.py`, `teste/cenasW.py`, `teste/casa.py`, `teste/expr.py`, `teste/idades.py`: fotografam cenas, casa, expressões e idades
 
 Para montar, com Python e Node: `python3 src/montar.py` dentro de `codigo-fonte`. A página sai em `web/index.html`, e a versão dos apps vai sozinha para `app/src/main/assets/index.html`. As duas são um pouco diferentes: não copie uma por cima da outra. Depois, aumente o `versionCode` em `app/build.gradle.kts` e a `Version` em `windows/MyGameStudioCorp.csproj`.
 
