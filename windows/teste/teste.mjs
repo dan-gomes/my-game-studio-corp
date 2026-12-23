@@ -59,9 +59,19 @@ let s = salvo('estudio-garagem-1'); ok('progresso no disco', !!s?.studio, `${s?.
 // 2. abre de novo: continua de onde parou, e a segunda janela não duplica
 j = await abre(9223); g = j.g; const t = await g.innerText('#panel'); ok('lembra da empresa', t.includes(s.studio) && /Continuar/.test(t), t.slice(0, 60).replace(/\n/g, ' | '));
 const seg = spawn(EXE, []); const cs = await Promise.race([new Promise(q => seg.on('exit', q)), espera(6000).then(() => 'ficou aberta')]); ok('não abre duas vezes', cs === 0 && abertos() === 1, `${cs}, abertos ${abertos()}`);
-ps(`Add-Type 'using System;using System.Runtime.InteropServices;public class W{[DllImport("user32.dll")]public static extern bool ShowWindow(IntPtr h,int c);}';[W]::ShowWindow((Get-Process '${NOME}').MainWindowHandle,6)`); await espera(900);
-ok('minimizado, o jogo pausa', await g.evaluate(() => document.hidden)); spawn(EXE, []); await espera(2000); ok('abrir de novo traz a janela de volta', !(await g.evaluate(() => document.hidden)));
 r = await fecha(j); ok('fecha de novo', r[0] === 0);
+
+// 2b. minimizar e voltar, visto sem o robô, que deixaria a página sempre "visível"
+{
+  const p = spawn(EXE, [], { env: { ...process.env, MGSC_PORTA_TESTE: '9230' } }), fim = new Promise(q => p.on('exit', q)); let alvo; for (let i = 0; i < 40 && !alvo; i++) { await espera(400); try { alvo = (await (await fetch('http://127.0.0.1:9230/json/list')).json()).find(t => t.url.startsWith('https://jogo.invalid')); } catch { } }
+  const ws = new WebSocket(alvo.webSocketDebuggerUrl); await new Promise(q => ws.onopen = q); let n = 0;
+  const ve = e => new Promise(q => { const id = ++n, f = m => { const d = JSON.parse(m.data); if (d.id === id) { ws.removeEventListener('message', f); q(d.result?.result?.value); } }; ws.addEventListener('message', f); ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression: e } })); });
+  await espera(1500); const a = await ve("document.hidden+' '+innerWidth+'x'+innerHeight"), m0 = fs.statSync(path.join(JOGO, 'estudio-garagem-1.json')).mtimeMs; await ve("document.querySelector('.start [data-a=jogar]').click()");
+  ps(`Add-Type 'using System;using System.Runtime.InteropServices;public class W{[DllImport("user32.dll")]public static extern bool ShowWindow(IntPtr h,int c);}';[W]::ShowWindow((Get-Process '${NOME}').MainWindowHandle,6)`); await espera(1200);
+  ok('minimizado, o jogo pausa', await ve('document.hidden') === true); ok('minimizado, o jogo salva', fs.statSync(path.join(JOGO, 'estudio-garagem-1.json')).mtimeMs > m0);
+  spawn(EXE, []); await espera(2500); const b = await ve("document.hidden+' '+innerWidth+'x'+innerHeight"); ok('abrir de novo traz a janela, do mesmo tamanho', a === b && b.startsWith('false'), `${a} e ${b}`); ws.close();
+  ps(`(Get-Process '${NOME}').CloseMainWindow()`); ok('fecha limpo', await Promise.race([fim, espera(8000)]) === 0); await espera(800);
+}
 
 // 3. arquivo principal estragado: vale a cópia anterior
 const arq = path.join(JOGO, 'estudio-garagem-1.json'); ok('existe cópia anterior', fs.existsSync(arq + '.anterior')); fs.writeFileSync(arq, Buffer.alloc(5000));
@@ -71,7 +81,7 @@ j = await abre(9224); ok('recupera um arquivo estragado', (await j.g.innerText('
 fs.writeFileSync(arq, gunzipSync(fs.readFileSync(new URL('cidade-2060.json.gz', import.meta.url))));
 j = await abre(9225); g = j.g; await g.click('.start [data-a=jogar]'); await espera(400);
 for (let i = 0; i < 4; i++) await g.evaluate(() => document.querySelector('dialog[open] [data-a=ok]')?.click());
-await g.keyboard.press('c'); await espera(1500); ok('a tecla C abre a cidade', await g.isVisible('#cc')); tela('5-cidade.png');
+await g.keyboard.press('c'); await espera(1500); ok('a tecla C abre a cidade', await g.isVisible('#cc')); for (let i = 0; i < 6; i++) { await g.evaluate(() => document.querySelector('dialog[open]')?.querySelector('[data-a=ok],[data-a=ev],[data-a=disp],[data-a=vot],[data-a=prok],[data-a=fs],[data-a=x]')?.click()); await espera(150); } await g.keyboard.press('Space'); await espera(400); tela('5-cidade.png');
 await g.keyboard.down('ArrowRight'); await espera(500); await g.keyboard.up('ArrowRight'); await g.mouse.move(300, 300); await g.mouse.wheel(0, -500); await espera(700); await g.screenshot({ path: path.join(FOTOS, '6-cidade-perto.png') });
 const q = await g.evaluate(() => new Promise(z => { let n = 0; const a = performance.now(), f = () => { n++; performance.now() - a < 3000 ? requestAnimationFrame(f) : z(Math.round(n / 3)) }; requestAnimationFrame(f) })); console.log('quadros por segundo livres na cidade, sem placa de vídeo:', q);
 await g.keyboard.press('3'); for (let i = 0; i < 24; i++) { await espera(400); await g.evaluate(() => { let k = 0; while (document.querySelector('dialog[open]') && k++ < 9) document.querySelector('dialog[open]').querySelector('[data-a=ok],[data-a=ev],[data-a=disp],[data-a=vot],[data-a=prok],[data-a=fs],[data-a=x]')?.click(); }); }
@@ -80,6 +90,8 @@ await g.evaluate(() => document.querySelector('[data-a=menu]').click()); await e
 await g.click('[data-a=exp]'); await g.waitForSelector('#cod'); const cod = await g.inputValue('#cod'); ok('gera o código para levar', cod.startsWith('MGZ'), cod.length + ' letras');
 await g.click('[data-a=file]'); await espera(1800); tela('8-salvar-arquivo.png'); const saida = path.join(process.env.TEMP, 'estudio-teste.txt'); fs.rmSync(saida, { force: true });
 ps(`Add-Type -AssemblyName System.Windows.Forms;[System.Windows.Forms.SendKeys]::SendWait('${saida.replace(/([+^%~(){}\[\]])/g, '{$1}')}{ENTER}')`); await espera(1500); ok('salva o estúdio em um arquivo', fs.existsSync(saida) && fs.readFileSync(saida, 'utf8') === cod);
+await g.evaluate(() => { document.querySelector('dialog[open] [data-a=x]').click(); document.querySelector('[data-a=menu]').click(); document.querySelector('[data-a=imp]').click(); }); await espera(300); await g.click('[data-a=filein]'); await espera(1800);
+ps(`Add-Type -AssemblyName System.Windows.Forms;[System.Windows.Forms.SendKeys]::SendWait('${saida.replace(/([+^%~(){}\[\]])/g, '{$1}')}{ENTER}')`); await espera(1500); ok('abre o estúdio de um arquivo', (await g.inputValue('#cod')) === cod); await g.click('[data-a=impgo]'); await espera(900); ok('estúdio trazido', !(await g.locator('#cerr').isVisible().catch(() => false)));
 r = await fecha(j); s = salvo('estudio-garagem-1'); ok('a cidade continuou e foi salva', s?.week > w0 && !!s.cid, `semana ${w0} para ${s?.week}, fechou em ${r[1]} ms`);
 ok('lugar da janela guardado', fs.existsSync(path.join(RAIZ, 'janela.txt')), fs.readFileSync(path.join(RAIZ, 'janela.txt'), 'utf8'));
 ok('nenhum processo sobrou', abertos() === 0);

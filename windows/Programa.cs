@@ -77,6 +77,7 @@ namespace MyGameStudioCorp
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int RegisterWindowMessage(string nome);
         [DllImport("user32.dll")] internal static extern bool PostMessage(IntPtr janela, int msg, IntPtr w, IntPtr l);
         [DllImport("user32.dll")] internal static extern bool AllowSetForegroundWindow(int processo);
+        [DllImport("user32.dll")] internal static extern bool ShowWindow(IntPtr janela, int modo);
         [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(IntPtr janela, int atributo, ref int valor, int tamanho);
 
         /// <summary>Pinta a barra de título. Só o Windows 11 tem cor; no 10, ela fica escura.</summary>
@@ -330,9 +331,11 @@ addEventListener('keydown',e=>{if(e.key==='F11'||e.altKey&&e.key==='Enter'){e.pr
 
         /* ---------- arquivos escolhidos pelo jogador ---------- */
 
+        private static string Documentos => Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+
         private void Exportar(string nome, string texto)
         {
-            using (var d = new SaveFileDialog { FileName = nome, Filter = "Código do estúdio (*.txt)|*.txt", Title = "Salvar o estúdio em um arquivo" })
+            using (var d = new SaveFileDialog { FileName = nome, Filter = "Código do estúdio (*.txt)|*.txt", Title = "Salvar o estúdio em um arquivo", InitialDirectory = Documentos })
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return;
                 try { File.WriteAllText(d.FileName, texto, new UTF8Encoding(false)); }
@@ -342,7 +345,7 @@ addEventListener('keydown',e=>{if(e.key==='F11'||e.altKey&&e.key==='Enter'){e.pr
 
         private void Importar()
         {
-            using (var d = new OpenFileDialog { Filter = "Código do estúdio (*.txt)|*.txt|Todos os arquivos|*.*", Title = "Abrir um estúdio salvo" })
+            using (var d = new OpenFileDialog { Filter = "Código do estúdio (*.txt)|*.txt|Todos os arquivos|*.*", Title = "Abrir um estúdio salvo", InitialDirectory = Documentos })
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return;
                 try
@@ -413,7 +416,8 @@ addEventListener('keydown',e=>{if(e.key==='F11'||e.altKey&&e.key==='Enter'){e.pr
         {
             if (m.Msg == Nativo.Mostrar)
             {
-                if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
+                // Volta do jeito que estava: maximizada ou no tamanho escolhido.
+                if (WindowState == FormWindowState.Minimized) Nativo.ShowWindow(Handle, 9);
                 Activate();
             }
             base.WndProc(ref m);
