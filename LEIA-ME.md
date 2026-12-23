@@ -48,7 +48,8 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/mente.js`: a mente dos bots: necessidades, manias, sonhos, amizades, memória e como cada um decide
 - `src/estudios.js`: estúdios de bots, sociedade, negócios do grupo e direção do estúdio
 - `src/revista.js`: revistas de análise
-- `src/escola.js`: escola de devs e ONGs
+- `src/escola.js`: escola de devs, acontecimentos da turma, vida de quem se formou e ONGs
+- `src/formatura.js`, `src/formatura_ui.js`: a noite da formatura, o álbum e os desenhos das cenas
 - `src/cidade.js`: a Cidade dos Jogos: moradores, construções, poderes, narrador, cidades rivais, disputas e assembleias
 - `src/vila.js`: o desenho da cidade e o toque no mapa
 - `src/grupo_ui.js`, `src/cidade_ui.js`: telas do grupo e da cidade
@@ -58,6 +59,7 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/inicio.js`: menu inicial, criação da empresa e reinício
 - `src/sede.js`: símbolos, cores, temáticas e a sede vista de longe
 - `src/cola.js`, `src/cheater.js`: contas e telas do modo cheater
+- `src/auto.js`: respostas automáticas do modo cheater
 - `src/capas.js`: símbolos dos temas e desenho das capas
 - `src/telas.js`, `src/telas2.js`, `src/acoes.js`, `src/head.html`: telas, botões e visual
 - `src/cena.js`, `src/tv.js`, `src/som.js`: desenho do estúdio, TV e som
