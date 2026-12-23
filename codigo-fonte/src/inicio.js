@@ -1,6 +1,6 @@
 /* ---------- menu inicial, criação da empresa e mudança de visual ---------- */
 const BKEY='estudio-garagem-anterior',aberta=()=>S||remote,feitos=()=>{const x=aberta();return x&&(x.week>0||x.games.length)&&!x.over};
-const resumo=x=>`${G.MES[Math.floor(x.week%48/4)]} ${1986+Math.floor(x.week/48)}, ${x.games.length} ${x.games.length===1?'jogo':'jogos'}, ${fm(x.cash)}`;
+const resumo=x=>`${G.MES[Math.floor(x.week%48/4)]} ${1986+Math.floor(x.week/48)}, ${x.sem&&x.vi?(x.vi.pri?'na cadeia':x.vi.tr?CAR[x.vi.tr.k].c[x.vi.tr.n].toLowerCase():x.vi.apo?'na aposentadoria':x.games.length||x.vi.nest?'sem estúdio':'antes do estúdio')+', '+fm(x.vi.c):`${x.games.length} ${x.games.length===1?'jogo':'jogos'}, ${fm(x.cash)}`}`;
 const legBtn=()=>M?.runs?.length||S?.games.length?`<button class="b ${useM?'on':'q'} op" data-a="leg" aria-pressed="${useM}">Legado: ${useM?'sim':'não'}<small>${useM?'Parte dos níveis e as combinações que você já descobriu vêm junto.':'Tudo do zero, como na primeira vez.'}</small></button>`:'';
 const nomeAtual=()=>T==='criar'?studioName||'Pixel de Quintal':T==='marca'?studioName||S.studio:(S||remote)?.studio||'Pixel de Quintal';
 const OFN=['Garagem','Padaria','Andar','Prédio','Campus','Órbita'];

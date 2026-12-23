@@ -56,6 +56,11 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/titulos.js`: títulos de vida e conquistas
 - `src/cenario.js`, `src/cenario2.js`: quem aparece, onde e com que objeto em cada pergunta da vida e do trabalho, e o rosto fixo de cada nome
 - `src/cenario_ui.js`: o desenho animado dessas cenas: lugares, objetos, poses e a reação depois da escolha
+- `src/rumo.js`: a vida sem estúdio: 15 profissões, vagas, entrevistas, promoção, demissão, faculdade, aposentadoria, e abrir, comprar ou vender o estúdio em qualquer idade
+- `src/crime.js`: o que sai da linha, polícia, julgamento, cadeia, fuga e vida depois
+- `src/paises.js`: os 12 países, vistos, língua, saudade e o que muda para o estúdio
+- `src/hist_d.js`, `src/hist_e.js`, `src/hist_f.js`: os acontecimentos do trabalho, da cadeia e de quem mora fora
+- `src/cenario3.js`, `src/rumo_cena.js`, `src/rumo_ui.js`: as cenas, os lugares e as telas desses caminhos
 - `src/escola.js`: escola de devs, acontecimentos da turma, vida de quem se formou e ONGs
 - `src/formatura.js`, `src/formatura_ui.js`: a noite da formatura, o álbum e os desenhos das cenas
 - `src/cidade.js`: a Cidade dos Jogos: moradores, construções, poderes, narrador, cidades rivais, disputas e assembleias
@@ -74,6 +79,8 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/cena.js`, `src/tv.js`, `src/som.js`: desenho do estúdio, TV e som
 - `teste/sim3.js`, `teste/grupo.js`, `teste/cidade.js`: robôs que jogam partidas inteiras para medir o equilíbrio
 - `teste/textos.js`: joga 70 anos e procura textos quebrados
+- `teste/rumo.js`, `teste/tarde.js`, `teste/rumo.py`: vidas inteiras por outros caminhos, estúdio aberto tarde e as telas novas
+- `teste/macaco.py`: aperta tudo ao acaso, procurando erro e texto quebrado
 - `teste/cenasE.py`, `teste/cenasW.py`, `teste/casa.py`, `teste/expr.py`, `teste/idades.py`: fotografam cenas, casa, expressões e idades
 
 Para montar, com Python e Node: `python3 src/montar.py` dentro de `codigo-fonte`. A página sai em `web/index.html`, e a versão dos apps vai sozinha para `app/src/main/assets/index.html`. As duas são um pouco diferentes: não copie uma por cima da outra. Depois, aumente o `versionCode` em `app/build.gradle.kts` e a `Version` em `windows/MyGameStudioCorp.csproj`.

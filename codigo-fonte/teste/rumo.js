@@ -1,0 +1,24 @@
+// vidas inteiras por outros caminhos: emprego, crime, cadeia, outro país e estúdio tardio
+const{vive,checa,ver,G}=require('./vida.js');const{run}=require('./sim3.js');const R=Math.random,pick=a=>a[R()*a.length|0];
+const st={};const mais=(k,n=1)=>st[k]=(st[k]||0)+n;const ruim=(t,w)=>{if(typeof t!=='string'||!t.trim()||/undefined|NaN|null|\[object|  |[{}|]|\.\.(?!\.)|—|\bde os? |\bde as? sua|\bem a |\bem o |^[a-zà-ú]/.test(t.replace('...','')))throw Error('texto em '+w+': '+JSON.stringify(t))};
+const inv=S=>{checa(S);const v=S.vi;for(const x of[S.cash,S.fans,S.rp,S.gas,v.c,v.sd||0,v.pol||0,v.pri?.co||0,v.tr?.d||0,v.tr?.ch||0])if(!Number.isFinite(x))throw Error('número '+G.date(S)+JSON.stringify([S.cash,S.fans,S.rp,v.c,v.tr,v.pri]));if(S.sem&&S.staff.length!==1)throw Error('equipe sem estúdio');if(v.pri&&v.tr)throw Error('empregado na cadeia');if(v.lar!=='pais'&&v.lar!=='alug'&&!v.be.some(b=>b.k===v.lar))throw Error('mora onde não tem casa '+v.lar);if(v.lar==='pais'&&G.foraV_(v))throw Error('mora com os pais fora')};
+function responde(S,modo){let g=0;while(S.pend.some(p=>p.t==='ev'&&/^vd_/.test(p.id))&&g++<30){const i=S.pend.findIndex(p=>p.t==='ev'&&/^vd_/.test(p.id)),p=S.pend.splice(i,1)[0],e=G.EV[p.id],f=v=>typeof v==='function'?v(S,p):v;mais('ev');st.vt=st.vt||{};st.vt[p.id]=(st.vt[p.id]||0)+1;ruim(f(e.t),p.id+'.t');ruim(f(e.d),p.id+'.d');const pd=e.o[0][3]?G.podeEv(S,p):null;for(const o of e.o){ruim(f(o[0]),p.id+'.o');ruim(f(o[1]),p.id+'.s')}let k;do k=R()*e.o.length|0;while(pd&&pd[k]!=='');const r=G.choose(S,p.id,k,p);if(r!=null&&r!=='')ruim(r,p.id+'.r'+k);inv(S)}
+ S.pend=S.pend.filter(p=>{if(p.t==='vnova')return false;if(p.t==='vfim')return true;if(S.sem)return false;return!/^v/.test(p.t)})}
+function mes(S,o){const v=S.vi;if(v.fim)return;if(v.pri){mais('meses preso');while(v.ho>0){const r=G.fazPr(S,o.foge&&R()<.6?'tunel':pick(Object.keys(G.PRA)));if(!r)break;ruim(r,'pra')}return}
+ if(S.sem&&!v.tr&&!v.apo){const l=G.vagasT(S);if(l.length&&v.ho>0){v.ho--;const x=l.sort((a,b)=>G.CAR[b.k].p[b.n]-G.CAR[a.k].p[a.n])[R()<.7?0:R()*l.length|0];if(!v.c||1)S.pend.push(G.evP(S,'vd_entrev',x));mais('entrevistas')}}
+ if(v.tr)while(v.tr&&v.tr.ac>0){const r=G.fazT(S,pick(Object.keys(G.AT_T)));if(r)ruim(r,'at_t')}
+ if(!v.fac&&o.estuda&&R()<.05){const k=pick(Object.keys(G.FAC)),pu=R()<.5;if(!G.temDip(v,k)&&(pu||v.c>G.custoFac(S,k)*14)){const r=G.entraFac(S,k,pu);if(r)ruim(r,'fac')}}
+ if(o.crime&&v.ho>0&&R()<o.crime){const l=Object.keys(G.CRI).filter(k=>!G.faltaCr(S,k)&&v.c>=G.custoCr(S,k));if(l.length){const r=G.cometeC(S,pick(l));mais('crimes');if(r?.t)ruim(r.t,'crime');if(r?.pego)mais('pego')}}
+ if(o.fora&&!v.vst&&R()<.02){const k=pick(G.PAK),t=pick(Object.keys(G.VISTO));if(!G.VISTO[t].q(S,v)&&v.c>=G.custoVs(S,t,k)&&k!==v.ps){const r=G.pedeV(S,k,t);if(r){ruim(r,'visto');mais('vistos')}}}
+ if(G.foraV_(v)&&R()<.03&&v.c>G.visitaBr(S)*2)ruim(G.vaiBr(S)||'Ok','vai');if(G.foraV_(v)&&R()<.004)ruim(G.mudaPais(S,'br','',1),'volta');
+ if(S.sem&&R()<.3){const r=G.hobJ(S);if(r)ruim(r,'hob')}vive(S,1)}
+module.exports={responde,mes,inv,st};
+if(require.main===module){const N=+process.argv[2]||6,res=[];
+ for(let q=0;q<N;q++){const o={estuda:q%2,crime:[0,.12,.3,0][q%4],fora:q%3===1,foge:q%5===2,abre:[24,33,52,999][q%4],como:['gar','sala','comp'][q%3]};const S=G.fresh('Teste');S.pend=[];G.criaVida(S,{a:18,f:0,o:q%3,n:'Dani'});let r=G.choose(S,'vd_rumo',1+q%2,{t:'ev',id:'vd_rumo'});ruim(r,'rumo');let ab=0,notas=[],sal=[],niv=0;
+  while(S.week<48*82&&!S.over){responde(S);if(S.vi.fim){const f=S.vi.fim;S.pend=S.pend.filter(p=>p.t!=='vfim');mais('titulo '+f.k);res.push([f.a,f.k,'crimes '+(S.vi.ct.crime||0)+' fichas '+(S.vi.fic||[]).map(x=>x.k+x.m).join('/'),ab||'-',S.games.length,JSON.stringify(f.cv||0),f.mp||0,(f.pv||[]).join()]);G.herda(S,0);inv(S);break}
+   if(S.week%4===1){mes(S,o);inv(S);if(S.vi.tr){niv=Math.max(niv,S.vi.tr.n);sal.push(G.salT(S)/G.zv(S))}
+    if(S.sem&&!S.vi.pri&&G.idadeV(S)>=o.abre&&!ab){const e=G.vendeSe(S)[0],k=o.como==='comp'&&!e?'gar':o.como,c=G.custoAb(S,k,e);if(S.vi.c>=c){const a=G.abreEst(S,k,e?.id);if(!a)throw Error('não abriu');ab=k+' '+a+' '+G.year(S);mais('abriu '+k)}}}
+   const w=S.week;if(S.sem)G.tick(S);else run(S,.7,S.week+1);if(S.week===w)break;if(S.over&&S.vi&&!S.vi.fim){mais('faliu');G.fechaEst(S,1);S.over=0;ab=0;o.abre=999;inv(S)}
+   if(S.week%960===0){const i=JSON.parse(JSON.stringify(S));for(const k in S)delete S[k];Object.assign(S,i)}}
+  console.log(q,JSON.stringify(res.at(-1)),'nível',niv,'salário médio',(sal.reduce((a,b)=>a+b,0)/sal.length|0),'patr',(G.patri(S.vi)/G.zv(S)/1e3|0)+'k','notas',S.games.slice(-6).map(g=>g.score).join(' '))}
+ const vt=st.vt;delete st.vt;console.log(JSON.stringify(st));console.log('nunca vistas:',G.HIA.filter(h=>h.k.nov&&!vt['vd_'+h.id]).map(h=>h.id).join(' '));console.log(Object.entries(vt).filter(([k])=>!G.HI[k.slice(3)]).map(([k,n])=>k.slice(3)+':'+n).join(' '));console.log('TUDO CERTO')}
