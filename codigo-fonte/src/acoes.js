@@ -30,7 +30,7 @@ const A={
  whyrev(x){S.pend.shift();G.goals(S);store();gameDlg(x)},
  buy(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmar compra';return}G.buy(S,x);G.goals(S);sfx('award');store();paint();next()},
  raid(x){const t=G.raid(S,x);if(t)toast(t);G.goals(S);sfx('coin');store();paint();next()},
- ev(x){const p=S.pend.shift(),cs=/^(es_|ex_|desiste|vd_)/.test(p.id),a=cs&&foto_(p),h=cs&&txt(EV[p.id].t,p),r=G.choose(S,p.id,+x,p);close();if(cs){const l=mudou(p,a);if(r||l.length)S.pend.unshift({t:'conta',h,d:r||'Feito. O tempo vai dizer.',l,pid:p.pid,look:p.look||p.vid&&G.peV(S.vi,p.vid)?.look})}else if(r)toast(r);store();paint();next()},
+ ev(x){const p=S.pend.shift(),cs=/^(es_|ex_|desiste|vd_)/.test(p.id),a=cs&&foto_(p),h=cs&&txt(EV[p.id].t,p),r=G.choose(S,p.id,+x,p);close();if(cs){const l=mudou(p,a);if(r||l.length)S.pend.unshift({t:'conta',h,d:r||'Feito. O tempo vai dizer.',l,pid:p.pid,look:p.look||p.vid&&G.peV(S.vi,p.vid)?.look||(/^vd_/.test(p.id)&&S.vi?euL():undefined)})}else if(r)toast(r);store();paint();next()},
  ok(){const p=S.pend.shift();close();store();paint();next()},
  wipe(){onde='estudio';mira=null;keep();close();S=null;remote=null;wr(KEY,null);canSync=!!ref;parts=[];bugsV=[];bulbs=[];tq=[];ir('titulo')}};
 let tcapa=0;const again2=()=>{studioName=$('nm')?.value||studioName;const y=panel.scrollTop;paint();panel.scrollTop=y};

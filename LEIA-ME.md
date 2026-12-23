@@ -50,6 +50,10 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/revista.js`: revistas de análise
 - `src/vida.js`: a sua vida: salário, bens, tempo livre, família, saúde, acontecimentos e herdeiros
 - `src/casa.js`, `src/vida_ui.js`: o desenho da sua casa e as telas da vida
+- `src/historias.js`: o motor dos acontecimentos da vida: condições, efeitos, continuações, ritmo, habilidades, saúde e redes
+- `src/hist_a.js`, `src/hist_b.js`, `src/hist_c.js`: os acontecimentos de gente grande, em texto simples. É aqui que se escrevem histórias novas
+- `src/hist_i.js`, `src/infancia.js`, `src/infancia_ui.js`: a infância jogável, com regras, textos e cenários
+- `src/titulos.js`: títulos de vida e conquistas
 - `src/escola.js`: escola de devs, acontecimentos da turma, vida de quem se formou e ONGs
 - `src/formatura.js`, `src/formatura_ui.js`: a noite da formatura, o álbum e os desenhos das cenas
 - `src/cidade.js`: a Cidade dos Jogos: moradores, construções, poderes, narrador, cidades rivais, disputas e assembleias

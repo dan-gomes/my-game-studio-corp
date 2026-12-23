@@ -6,7 +6,7 @@ const ch=$('ch'),hx=ch.getContext('2d'),naV=()=>onde==='vida'&&!!S?.vi&&!T;
 const lookV=p=>{const a=p.nw!==undefined?G.idV(S,p):p.a||30;return a<54?p.look:{...p.look,hc:mixc(p.look.hc,'#e2e2e6',a>66?.88:.5)}},caraV=p=>p.k==='pet'?`<canvas class="bic" data-bi="${p.id}" width="104" height="120"></canvas>`:cara({look:lookV(p)});
 const euL=()=>{const v=S.vi;return lookV({look:voceL(),nw:v.nw})};
 const LARD={pais:['#ead7ae','#a8703c','rua','#d9c08c'],kit:['#dfe5ea','#9f978c','predios','#cfd7de'],apto:['#f2dcc2','#b07a48','varanda','#e6c9a7'],casa:['#f5e6c6','#a06a38','quintal','#ead3a5'],praia:['#f2f7f6','#dfc598','mar','#dcebe9'],cob:['#e4deea','#7d5c48','alto','#d3cade'],cid:['#f3e2cd','#a57247','praca','#e5cba9'],man:['#efe5d3','#cfc8ba','jardim','#dccfb4'],ilha:['#fbf2e0','#d5b483','ilha','#eddcb9'],lua:['#dde4f0','#7f8aa3','lua','#c8d2e4']};
-const rdV=(i,m)=>((i*7919+m*104729)%997)/997;
+const rdV=(i,m)=>{const x=Math.sin(i*127.1+m*311.7+1)*43758.5453;return x-Math.floor(x)};
 /* o que se vê pela janela */
 function foraV(c,x,y,w,h,k,no,v,t){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const S_=(a,b)=>{const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(x,y,w,h)},es=k==='lua';
  no===2||es?S_('#0a1030','#26356a'):no===1?S_('#4a4f8f','#f7a765'):S_('#7cc4ea','#d9f1f6');

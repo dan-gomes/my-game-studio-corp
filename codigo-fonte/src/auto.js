@@ -18,7 +18,7 @@ const maior=l=>l.reduce((a,v,i)=>v>l[a]?i:a,0);
 /* qual a melhor resposta para a primeira mensagem da fila */
 let moC={k:'',v:0};
 function melhorOpcao(S){const p=S.pend[0];if(!p)return 0;const k=[S.id,S.week,S.pend.length,p.t,p.id,p.k,p.n].join();if(moC.k===k)return moC.v;let v=0;
- if(p.t==='ev')v=maior(vezes(S,EV[p.id].o.length,(C,i)=>{const q=C.pend.shift();choose(C,q.id,i,q)}));
+ if(p.t==='ev'){const g=EV[p.id].o[0][3]?podeEv(S,p):null;v=maior(vezes(S,EV[p.id].o.length,(C,i)=>{const q=C.pend.shift();choose(C,q.id,i,q)}).map((x,i)=>g&&g[i]!==''?-1e6:x))}
  else if(p.t==='disputa'){const al=S.cid.riv.some(r=>r.al&&!r.sua),o=al?[0,1,2,3]:[0,1,2];v=o[maior(vezes(S,o.length,(C,i)=>{const q=C.pend.shift();joga_(C,q.k,o[i])},200))]}
  else if(p.t==='assembleia')v=['a','b',null][maior(vezes(S,3,(C,i)=>{const q=C.pend.shift();vota(C,q,['a','b',null][i])},200))];
  else if(p.t==='premioRev')v=maior(p.l.map(x=>x.v+(x.me?-.4:0)));
