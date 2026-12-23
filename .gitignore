@@ -13,3 +13,12 @@ chave.properties
 # resultado da montagem do jogo
 codigo-fonte/web/
 __pycache__/
+
+# montagem do Windows
+windows/bin/
+windows/obj/
+windows/teste/node_modules/
+saida/
+pronto/
+fotos/
+teste.txt

@@ -1,0 +1,56 @@
+name: Montar para Windows
+
+on:
+  push:
+    branches: [main, windows]
+    paths: ['windows/**', 'app/src/main/assets/index.html', '.github/workflows/windows.yml']
+  workflow_dispatch:
+
+# escrita só para guardar o programa pronto no ramo "instalador-windows"
+permissions:
+  contents: write
+
+jobs:
+  montar:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Montar o programa
+        run: |
+          dotnet build windows/MyGameStudioCorp.csproj -c Release -o saida --nologo
+          mkdir pronto | Out-Null
+          Copy-Item saida/My-Game-Studio-Corp.exe pronto/
+          Get-Item pronto/My-Game-Studio-Corp.exe | Format-List Length, @{n='Versao';e={$_.VersionInfo.FileVersion}}, @{n='Produto';e={$_.VersionInfo.ProductName}}
+          Get-FileHash pronto/My-Game-Studio-Corp.exe
+
+      - name: Abrir e jogar no Windows
+        id: teste
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix windows/teste playwright-core@1.49.1
+          node windows/teste/teste.mjs pronto/My-Game-Studio-Corp.exe 2>&1 | Tee-Object -FilePath teste.txt
+          exit $LASTEXITCODE
+
+      - name: Guardar o programa no ramo "instalador-windows"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D="$RUNNER_TEMP/ramo"; mkdir -p "$D/teste"
+          cp pronto/My-Game-Studio-Corp.exe "$D/"
+          cp teste.txt "$D/teste/" || true
+          cp fotos/*.png "$D/teste/" || true
+          cd "$D"
+          git init -q -b instalador-windows
+          git config core.autocrlf false
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Programa da montagem $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" instalador-windows
+
+      - name: Resultado do teste
+        if: steps.teste.outcome != 'success'
+        run: exit 1
