@@ -18,8 +18,8 @@ const erros = [];
 async function abre(porta = 9222) {
   const t0 = Date.now(), p = spawn(EXE, [], { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${porta}` } });
   p.fim = new Promise(r => p.on('exit', c => r(c)));
-  let b; for (let i = 0; i < 60 && !b; i++) { await espera(500); try { b = await chromium.connectOverCDP(`http://127.0.0.1:${porta}`); } catch { } }
-  if (!b) { tela('sem-janela.png'); throw Error('a janela não abriu'); }
+  let b, ult; for (let i = 0; i < 50 && !b; i++) { await espera(500); try { b = await chromium.connectOverCDP(`http://127.0.0.1:${porta}`); } catch (e) { ult = e; } }
+  if (!b) { tela('sem-janela.png'); console.log(String(ult).slice(0, 900)); console.log(ps(`Get-CimInstance Win32_Process -Filter "name='msedgewebview2.exe'" | Select-Object -First 1 -ExpandProperty CommandLine`)); throw Error('não consegui inspecionar a janela'); }
   let g; for (let i = 0; i < 40 && !g; i++) { g = b.contexts()[0].pages().find(x => x.url().startsWith('https://jogo.invalid/')); if (!g) await espera(250); }
   g.setDefaultTimeout(8000); g.on('pageerror', e => erros.push(String(e))); g.on('console', m => m.type() === 'error' && erros.push(m.text()));
   await g.waitForSelector('#panel button'); console.log('abriu em', Date.now() - t0, 'ms'); await espera(600);

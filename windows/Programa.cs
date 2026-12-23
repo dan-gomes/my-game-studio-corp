@@ -280,8 +280,9 @@ namespace MyGameStudioCorp
         {
             if (endereco != Origem) return ambiente.CreateWebResourceResponse(null, 404, "Nada aqui", "");
             string jogo = Encoding.UTF8.GetString(Programa.Recurso("index.html"));
-            int i = jogo.IndexOf("<script", StringComparison.Ordinal);
-            jogo = jogo.Substring(0, i) + "<script>" + Ponte.Replace("/*DADOS*/", cofre.ComoScript()) + "</script>\n" + jogo.Substring(i);
+            // O primeiro script só confere a versão do Android. Aqui, a ponte entra no lugar dele.
+            int i = jogo.IndexOf("<script>", StringComparison.Ordinal), j = jogo.IndexOf("<script id=\"logic\">", StringComparison.Ordinal);
+            jogo = jogo.Substring(0, i) + "<script>" + Ponte.Replace("/*DADOS*/", cofre.ComoScript()) + "</script>\n" + jogo.Substring(j);
             return ambiente.CreateWebResourceResponse(new MemoryStream(Encoding.UTF8.GetBytes(jogo)), 200, "OK",
                 "Content-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\nContent-Security-Policy: " + Regras);
         }

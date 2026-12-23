@@ -28,10 +28,11 @@ jobs:
       - name: Abrir e jogar no Windows
         id: teste
         continue-on-error: true
+        shell: bash
         run: |
-          npm install --no-save --no-audit --no-fund --prefix windows/teste playwright-core@1.49.1
-          node windows/teste/teste.mjs pronto/My-Game-Studio-Corp.exe 2>&1 | Tee-Object -FilePath teste.txt
-          exit $LASTEXITCODE
+          npm install --no-save --no-audit --no-fund --prefix windows/teste playwright-core
+          set -o pipefail
+          node windows/teste/teste.mjs pronto/My-Game-Studio-Corp.exe 2>&1 | tee teste.txt
 
       - name: Guardar o programa no ramo "instalador-windows"
         shell: bash
