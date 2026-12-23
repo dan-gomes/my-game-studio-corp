@@ -13,7 +13,7 @@
     <AssemblyName>My-Game-Studio-Corp</AssemblyName>
     <ApplicationIcon>jogo.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>3.2.0</Version>
+    <Version>3.3.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <AssemblyTitle>My Game Studio Corp</AssemblyTitle>
     <Product>My Game Studio Corp</Product>

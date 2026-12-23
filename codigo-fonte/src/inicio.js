@@ -29,7 +29,7 @@ const opcoes=()=>open(`<h2>Opções</h2>${S?colaBtn():''}${opts()}<button class=
 function arquivar(){keep();if(feitos())wr(BKEY,aberta())}
 // se a conta tem outra empresa salva, a pessoa decide antes qual fica
 const duas=()=>{const i=S?S.pend.findIndex(p=>p.t==='conflict'):-1;if(i<0)return false;S.pend.unshift(S.pend.splice(i,1)[0]);A.jogar();return true};
-function abrir(nome,modo,marca){arquivar();S=G.fresh(nome,modo,useM&&M?.runs?.length?M:null);S.marca={...marca,ok:1};remote=null;canSync=!!ref;T=null;B=null;fora=false;onde='estudio';mira=null;tab='studio';spd=1;tq=[];parts=[];bugsV=[];bulbs=[];era(1);bgKey='';close();skin();store();panel.scrollTop=0;paint();toast('Crie seu primeiro jogo. O tempo passa sozinho.')}
+function abrir(nome,modo,marca){arquivar();S=G.fresh(nome,modo,useM&&M?.runs?.length?M:null);S.marca={...marca,ok:1};G.vidaNova(S);remote=null;canSync=!!ref;T=null;B=null;fora=false;onde='estudio';mira=null;tab='studio';spd=1;tq=[];parts=[];bugsV=[];bulbs=[];era(1);bgKey='';close();skin();store();panel.scrollTop=0;paint();next()}
 const ir=t=>{T=t;fora=false;panel.scrollTop=0;bgKey='';eraP=-1;era(1);paint()};
 const INI={
  titulo(){store();B=null;close();ir('titulo')},jogar(){if(!S){if(!remote)return;S=G.up(remote);canSync=true}T=null;tab='studio';mira=null;if(!S.cid)onde='estudio';spd=S.over?0:1;bgKey='';eraP=-1;era(1);panel.scrollTop=0;store();paint();next()},

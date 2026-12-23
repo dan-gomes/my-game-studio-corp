@@ -41,7 +41,7 @@ const umSonho=S=>pick(Object.keys(SO).filter(k=>k!=='espaco'||yf(S)>2035));
 function mente(S,p,a){S.nid=(S.nid||0)+1;p.id=S.nid;p.na=year(S)-(a||Math.round(rnd(19,33)));const t=[];while(t.length<(R()<.4?3:2)){const x=pick(Object.keys(TR));if(!t.includes(x)&&!NAOJ.some(([a,b])=>a===x&&t.includes(b)||b===x&&t.includes(a)))t.push(x)}
  p.m={t,q:NQ.map(()=>Math.round(rnd(48,90))),g:[pick(gks(S)),pick(Object.keys(TH))],so:umSonho(S),am:{},me:[],v:0};return p}
 // alguém novo, com nome e sobrenome e talento próprio
-function gente(S,o={}){const p=person(S);p.n=o.n||pick(FN);p.u=pick(SOBRE);mente(S,p,o.a);if(o.f)for(const k of K)p[k]=+cl(p[k]*o.f,1,11).toFixed(1);return p}
+function gente(S,o={}){const p=person(S);p.n=o.n||pick(FN);semBarba(p);p.u=pick(SOBRE);mente(S,p,o.a);if(o.f)for(const k of K)p[k]=+cl(p[k]*o.f,1,11).toFixed(1);return p}
 const nomeC=p=>p.u&&!p.n.includes(' ')?p.n+' '+p.u:p.n;
 const animo=p=>p.m?Math.round(.6*p.m.q.reduce((a,b)=>a+b,0)/6+.4*Math.min(...p.m.q)):60;
 const enche=(p,i,v)=>{if(p.m)p.m.q[i]=Math.round(cl(p.m.q[i]+v,0,100))};

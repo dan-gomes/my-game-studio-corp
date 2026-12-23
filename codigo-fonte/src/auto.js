@@ -12,7 +12,7 @@ function util(S){const z=escala(S),b=monthly(S)*4+6e3*z,md=(l,f)=>l.length?l.red
  const e=S.esc;if(e){u+=e.fm*.26+(e.masc?1.5:0);const t=e.tu[0];if(t?.al.length)u+=t.al.length*.7+md(t.al,a=>animo(a)*.14+a.m.v*.1+(a.no||50)*.06+(a.po||50)*.03+mediaH(a)*2)}
  if(S.ong){u+=S.ong.cf*.16;for(const o of Object.values(S.ong.c))u+=o.x*.16}for(const n of Object.values(S.neg||{}))u+=n.sa*.07;
  const k=S.cid;if(k)u+=k.fe*.34+k.fa*.36+k.cu*.26+k.te*.26+k.i*.05+9*Math.log(k.pop+50)-(k.ten||0)*.06+md(k.mo,p=>animo(p)*.1+p.m.v*.08)+k.mo.length*.5+k.riv.reduce((a,r)=>a+(r.v||0)*.012+(r.al?1.2:0),0);
- return u}
+ return u+utilV(S)}
 const vezes=(S,n,f,ms=140)=>{const js=JSON.stringify(S),so=Array(n).fill(0),t0=Date.now();let k=0;while(k<6&&(k<2||Date.now()-t0<ms)){k++;for(let i=0;i<n;i++){const C=JSON.parse(js);let v;try{f(C,i);v=util(C)}catch(e){v=-1e4}so[i]+=Number.isFinite(v)?v:-1e4}}return so.map(v=>v/k)};
 const maior=l=>l.reduce((a,v,i)=>v>l[a]?i:a,0);
 /* qual a melhor resposta para a primeira mensagem da fila */
@@ -42,6 +42,9 @@ function autoResp(S,nv){const p=S.pend[0];if(!p||!nv)return;const fim=(t,r,x)=>{
  if(p.t==='edicao'){const r=S.revs[p.i],h=r?.hi[0];return fim(r?`${r.n} nº ${h?.ed||r.ed}`:'Revista','Edição nas bancas',h?`Resultado do mês: ${h.luc<0?'−':'+'}${fm(Math.abs(h.luc))}`:'')}
  if(p.t==='ranking')return fim(`As cidades de ${p.y}`,`${p.po}º lugar`);
  if(nv<2)return;
+ if(p.t==='vnasce'){const f=S.vi&&peV(S.vi,p.id);return f?fim('Família maior',`Chegou ${f.n}`):(S.pend.shift(),[])}
+ if(p.t==='vluto'){const f=S.vi&&peV(S.vi,p.id);if(S.vi)bV(S.vi,'hu',7);return f?fim(`Adeus, ${f.n}`,'Reunimos a família'):(S.pend.shift(),[])}
+ if(p.t==='vfim'){if(!S.vi?.fim){S.pend.shift();return[]}const f=S.vi.fim,n=herda(S,melhorH(S));return fim(`${f.n}, ${f.y0} a ${f.y1}`,`${n.n} continua a história`)}
  if(p.t==='plano'){if(!S.esc?.tu[0]?.al.length){S.pend.shift();return[]}const pl=melhorPlano(S);planeja_(S,pl);return fim('Planejar a formatura',`${LUF[pl.lu].n}, com ${TEF[pl.te].n.toLowerCase()}`)}
  if(p.t==='forma'){if(p.l||!S.esc?.fo){S.pend.shift();return[]}const y=S.esc.fo.y,r=autoForma(S);return fim(`Formatura de ${y}`,r?.ti||'Entreguei os diplomas','A foto está no álbum da escola')}
  if(p.t==='rev')return fim(`Análises de ${p.name}`,`Nota ${n1(p.score)}`,p.extra?.[0]||'');

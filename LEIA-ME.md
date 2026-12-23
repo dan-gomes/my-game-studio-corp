@@ -28,7 +28,7 @@ O programa fica pronto no ramo `instalador-windows`: abra **My-Game-Studio-Corp.
 - O programa não tem assinatura digital paga. Na primeira vez, o Windows pode mostrar **O Windows protegeu o computador**: escolha **Mais informações** e **Executar assim mesmo**.
 - O progresso fica em `%LOCALAPPDATA%\My Game Studio Corp\jogo`, com uma cópia anterior de cada arquivo. Trocar o `.exe` por uma versão nova não apaga nada.
 - O código está em `windows/`. O fluxo **Montar para Windows** monta o programa, abre em um Windows de verdade, joga sozinho e só guarda o arquivo se tudo passar. As fotos do teste ficam no ramo quando a montagem não é do `main`.
-- Atalhos: Espaço pausa, 1 e 3 mudam o tempo, Q e E trocam de aba, C vai para a cidade, setas ou WASD andam no mapa, F11 é tela cheia. A lista está no menu do jogo.
+- Atalhos: Espaço pausa, 1 e 3 mudam o tempo, Q e E trocam de aba, V vai para a sua vida, C vai para a cidade, setas ou WASD andam no mapa, F11 é tela cheia. A lista está no menu do jogo.
 
 ## Levar o seu estúdio da página para o app
 
@@ -48,6 +48,8 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/mente.js`: a mente dos bots: necessidades, manias, sonhos, amizades, memória e como cada um decide
 - `src/estudios.js`: estúdios de bots, sociedade, negócios do grupo e direção do estúdio
 - `src/revista.js`: revistas de análise
+- `src/vida.js`: a sua vida: salário, bens, tempo livre, família, saúde, acontecimentos e herdeiros
+- `src/casa.js`, `src/vida_ui.js`: o desenho da sua casa e as telas da vida
 - `src/escola.js`: escola de devs, acontecimentos da turma, vida de quem se formou e ONGs
 - `src/formatura.js`, `src/formatura_ui.js`: a noite da formatura, o álbum e os desenhos das cenas
 - `src/cidade.js`: a Cidade dos Jogos: moradores, construções, poderes, narrador, cidades rivais, disputas e assembleias
