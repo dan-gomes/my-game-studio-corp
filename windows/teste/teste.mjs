@@ -13,7 +13,8 @@ const ok = (n, v, x = '') => { console.log(v ? 'OK   ' : 'FALHA', n, x); if (!v)
 const ps = c => execFileSync('powershell', ['-NoProfile', '-Command', c], { encoding: 'utf8' }).trim();
 const tela = n => ps(`Add-Type -AssemblyName System.Windows.Forms,System.Drawing;$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds;$i=New-Object System.Drawing.Bitmap $b.Width,$b.Height;$g=[System.Drawing.Graphics]::FromImage($i);$g.CopyFromScreen(0,0,0,0,$i.Size);$i.Save('${path.join(FOTOS, n)}')`);
 const abertos = () => +ps(`@(Get-Process '${NOME}' -ErrorAction SilentlyContinue).Count`);
-const erros = [];
+const erros = [], T0 = Date.now();
+const ok0 = ok;
 
 async function abre(porta = 9222) {
   const t0 = Date.now(), p = spawn(EXE, [], { env: { ...process.env, MGSC_PORTA_TESTE: String(porta) } });
@@ -21,7 +22,7 @@ async function abre(porta = 9222) {
   let b, ult; for (let i = 0; i < 50 && !b; i++) { await espera(500); try { b = await chromium.connectOverCDP(`http://127.0.0.1:${porta}`); } catch (e) { ult = e; } }
   if (!b) { tela('sem-janela.png'); console.log(String(ult).slice(0, 900)); console.log(ps(`Get-CimInstance Win32_Process -Filter "name='msedgewebview2.exe'" | Select-Object -First 1 -ExpandProperty CommandLine`)); throw Error('não consegui inspecionar a janela'); }
   let g; for (let i = 0; i < 40 && !g; i++) { g = b.contexts()[0].pages().find(x => x.url().startsWith('https://jogo.invalid/')); if (!g) await espera(250); }
-  g.setDefaultTimeout(8000); g.on('pageerror', e => erros.push(String(e))); g.on('console', m => m.type() === 'error' && erros.push(m.text()));
+  g.setDefaultTimeout(8000); g.on('pageerror', async e => { const o = { t: Date.now() - T0, u: g.url(), e: String(e), p: String(e.stack).slice(0, 300) }; erros.push(o.e); try { o.s = await g.evaluate(() => [document.scripts.length, document.querySelectorAll('#logic').length, document.querySelectorAll('#dlg').length, performance.getEntriesByType('navigation')[0]?.type, Math.round(performance.now()), typeof G]); } catch (x) { o.s = String(x); } console.log('ERRO DE PÁGINA', JSON.stringify(o)); }); g.on('framenavigated', f => console.log('navegou', Date.now() - T0, f.url())); g.on('console', m => m.type() === 'error' && erros.push(m.text()));
   await g.waitForSelector('#panel button'); console.log('abriu em', Date.now() - t0, 'ms'); await espera(600);
   return { p, b, g };
 }
@@ -35,8 +36,9 @@ fs.rmSync(RAIZ, { recursive: true, force: true });
 console.log('tela', ps(`Add-Type -AssemblyName System.Windows.Forms;[System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Size`));
 
 // 1. primeira vez: cria a empresa, joga um pouco e fecha
+for (let v = 0; v < 8; v++) { console.log('--- volta', v, Date.now() - T0); const q = await abre(9240 + v); if (v % 2) { await q.g.reload(); await q.g.waitForSelector('#panel button'); await espera(500); } await fecha(q); }
 let j = await abre(), g = j.g;
-await g.reload(); await g.waitForSelector('#panel button'); await espera(500);
+console.log('recarrega', Date.now() - T0); await g.reload(); await g.waitForSelector('#panel button'); await espera(500);
 console.log('motor', await g.evaluate(() => navigator.userAgent), await g.evaluate(() => innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio));
 ok('sem partida, mostra o começo', /1986/.test(await g.innerText('#panel')));
 ok('nada de internet é carregado', await g.evaluate(() => fetch('https://example.com/').then(() => false, () => true)));
