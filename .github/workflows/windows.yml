@@ -34,15 +34,17 @@ jobs:
           set -o pipefail
           node windows/teste/teste.mjs pronto/My-Game-Studio-Corp.exe 2>&1 | tee teste.txt
 
+      # no ramo principal, só é guardado um programa que passou no teste
       - name: Guardar o programa no ramo "instalador-windows"
+        if: steps.teste.outcome == 'success' || github.ref_name != 'main'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           D="$RUNNER_TEMP/ramo"; mkdir -p "$D/teste"
           cp pronto/My-Game-Studio-Corp.exe "$D/"
-          cp teste.txt "$D/teste/" || true
-          cp fotos/*.png "$D/teste/" || true
+          sha256sum "$D/My-Game-Studio-Corp.exe"
+          if [ "$GITHUB_REF_NAME" != main ]; then cp teste.txt "$D/teste/" || true; cp fotos/*.png "$D/teste/" || true; fi
           cd "$D"
           git init -q -b instalador-windows
           git config core.autocrlf false

@@ -1,4 +1,4 @@
-# My Game Studio Corp para Android
+# My Game Studio Corp para Android e Windows
 
 > **Versão de validação, com nomes reais.** Esta versão cita empresas, consoles e jogos de verdade, só em texto. Instale direto no celular ou use com o seu grupo de teste, e não envie para a Play Store aberta ao público: a loja não aceita marcas de outras empresas sem autorização. Se um dia for publicar, troque os nomes em `codigo-fonte/src/mercado_mundial.js` e monte de novo.
 
@@ -21,7 +21,18 @@ O jogo inteiro está em `app/src/main/assets/index.html`. O resto é o app que a
 3. No fim, troque o ramo de `main` para `instalador` na página do repositório, abra **My-Game-Studio-Corp.apk** e baixe. Toque no arquivo para instalar.
 4. Para atualizar, instale a versão nova por cima da antiga, sem desinstalar. O progresso continua.
 
+## Windows
+
+O programa fica pronto no ramo `instalador-windows`: abra **My-Game-Studio-Corp.exe**, baixe e dê dois cliques. É um arquivo só, sem instalação e sem senha de administrador. Funciona no Windows 10 e no 11, sem internet.
+
+- O programa não tem assinatura digital paga. Na primeira vez, o Windows pode mostrar **O Windows protegeu o computador**: escolha **Mais informações** e **Executar assim mesmo**.
+- O progresso fica em `%LOCALAPPDATA%\My Game Studio Corp\jogo`, com uma cópia anterior de cada arquivo. Trocar o `.exe` por uma versão nova não apaga nada.
+- O código está em `windows/`. O fluxo **Montar para Windows** monta o programa, abre em um Windows de verdade, joga sozinho e só guarda o arquivo se tudo passar. As fotos do teste ficam no ramo quando a montagem não é do `main`.
+- Atalhos: Espaço pausa, 1 e 3 mudam o tempo, Q e E trocam de aba, C vai para a cidade, setas ou WASD andam no mapa, F11 é tela cheia. A lista está no menu do jogo.
+
 ## Levar o seu estúdio da página para o app
+
+Vale para o celular e para o Windows.
 
 1. Na página do jogo: botão de menu, **Levar para outro aparelho**, **Copiar o código**.
 2. No app: **Trazer um estúdio de outro aparelho**, cole e confirme.
@@ -53,7 +64,7 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `teste/sim3.js`, `teste/grupo.js`, `teste/cidade.js`: robôs que jogam partidas inteiras para medir o equilíbrio
 - `teste/textos.js`: joga 70 anos e procura textos quebrados
 
-Para montar, com Python e Node: `python3 src/montar.py` dentro de `codigo-fonte`. O resultado sai em `web/index.html`. Copie esse arquivo para `app/src/main/assets/index.html` e aumente o `versionCode` em `app/build.gradle.kts`.
+Para montar, com Python e Node: `python3 src/montar.py` dentro de `codigo-fonte`. O resultado sai em `web/index.html`. Copie esse arquivo para `app/src/main/assets/index.html` e aumente o `versionCode` em `app/build.gradle.kts` e a `Version` em `windows/MyGameStudioCorp.csproj`.
 
 ## Fontes de letra
 

@@ -1,5 +1,7 @@
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const {low,gn,hk,HY,CR,CH,MD,FM,lvOf,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,RV,rv,MODE,busy,fm,fn}=G,VERSAO='3.0.0';
+const {low,gn,hk,HY,CR,CH,MD,FM,lvOf,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,RV,rv,MODE,busy,fm,fn}=G,VERSAO='3.1.0';
+// no computador, com mouse, os textos falam em clicar
+const PC=matchMedia('(hover:hover) and (pointer:fine)').matches,TQ=PC?'Clique':'Toque',tqm=PC?'clique':'toque';
 const KEY='estudio-garagem-1',MKEY='estudio-garagem-legado',OKEY='estudio-garagem-opcoes',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ico=(h,c='')=>`<svg class="ic ${c}" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${h.match(/../g).map((b,y)=>[...parseInt(b,16).toString(2).padStart(8,'0')].map((v,x)=>v>0?`<path d="M${x} ${y}h1v1h-1z"/>`:'').join('')).join('')}</svg>`;
 const IC={g:'ff818d8db1f9ff00',j:'003c7edbffe7c300',h:'7effffff7e302000',s:'0e0a080838787830'},NAV=[['studio','Estúdio','183c7eff7e666666'],['team','Equipe','183c3c187effff66'],['lab','Pesquisa','3c7e7e7e3c183c18'],['games','Jogos','7e7e42427e7e5a5a'],['market','Mercado','03031b1bdbdbdbdb'],['grupo','Grupo','3c24ffffe7ffff00']];
