@@ -62,6 +62,7 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/sede.js`: símbolos, cores, temáticas e a sede vista de longe
 - `src/cola.js`, `src/cheater.js`: contas e telas do modo cheater
 - `src/auto.js`: respostas automáticas do modo cheater
+- `src/trapaca.js`: o painel do cheater: dicas, respostas e trapaças de cada área, cada uma com a sua chave
 - `src/capas.js`: símbolos dos temas e desenho das capas
 - `src/telas.js`, `src/telas2.js`, `src/acoes.js`, `src/head.html`: telas, botões e visual
 - `src/cena.js`, `src/tv.js`, `src/som.js`: desenho do estúdio, TV e som

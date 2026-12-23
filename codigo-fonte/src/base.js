@@ -1,5 +1,5 @@
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const {low,gn,hk,HY,CR,CH,MD,FM,lvOf,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,RV,rv,MODE,busy,fm,fn}=G,VERSAO='3.3.0';
+const {low,gn,hk,HY,CR,CH,MD,FM,lvOf,K,KN,GE,GK,TH,PL,SZ,TE,OF,MK,GO,EV,RV,rv,MODE,busy,fm,fn}=G,VERSAO='3.4.0';
 // no computador, com mouse, os textos falam em clicar
 const PC=matchMedia('(hover:hover) and (pointer:fine)').matches,TQ=PC?'Clique':'Toque',tqm=PC?'clique':'toque';
 const KEY='estudio-garagem-1',MKEY='estudio-garagem-legado',OKEY='estudio-garagem-opcoes',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -14,7 +14,7 @@ const eraOf=y=>y<1992?0:y<1998?1:y<2006?2:y<2014?3:y<2030?4:y<2048?5:6;
 const NAT=window.Nativo||null;
 const rd=k=>{try{return JSON.parse((NAT?NAT.ler(k):localStorage.getItem(k))||'null')}catch(e){return null}};
 const wr=(k,v)=>{try{const s=v===null?'':JSON.stringify(v);NAT?NAT.gravar(k,s):v===null?localStorage.removeItem(k):localStorage.setItem(k,s)}catch(e){}};
-const store=()=>{if(!S)return;S.at=Date.now();wr(KEY,S);push()};
+const store=()=>{if(!S)return;G.trapaca(S);S.at=Date.now();wr(KEY,S);push()};
 async function push(){if(!ref||!canSync||writing||!S)return;writing=true;try{await ref.set(await encolhe(S))}catch(e){}setTimeout(()=>writing=false,8000)}
 /* na conta, a partida vai compactada: uma história longa passa do tamanho que cabe em um registro */
 const encolhe=async s=>{const j=JSON.stringify(s);try{const z=new Response(new Blob([new TextEncoder().encode(j)]).stream().pipeThrough(new CompressionStream('gzip')));return{z:b64(new Uint8Array(await z.arrayBuffer())),id:s.id,at:s.at||0,week:s.week,studio:s.studio,v:s.v}}catch(e){return JSON.parse(j)}},estica=async d=>{if(!d?.z)return d;const t=await new Response(new Blob([u8(d.z)]).stream().pipeThrough(new DecompressionStream('gzip'))).text();return JSON.parse(t)};
