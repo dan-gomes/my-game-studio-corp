@@ -16,7 +16,7 @@ const abertos = () => +ps(`@(Get-Process '${NOME}' -ErrorAction SilentlyContinue
 const erros = [];
 
 async function abre(porta = 9222) {
-  const t0 = Date.now(), p = spawn(EXE, [], { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${porta}` } });
+  const t0 = Date.now(), p = spawn(EXE, [], { env: { ...process.env, MGSC_PORTA_TESTE: String(porta) } });
   p.fim = new Promise(r => p.on('exit', c => r(c)));
   let b, ult; for (let i = 0; i < 50 && !b; i++) { await espera(500); try { b = await chromium.connectOverCDP(`http://127.0.0.1:${porta}`); } catch (e) { ult = e; } }
   if (!b) { tela('sem-janela.png'); console.log(String(ult).slice(0, 900)); console.log(ps(`Get-CimInstance Win32_Process -Filter "name='msedgewebview2.exe'" | Select-Object -First 1 -ExpandProperty CommandLine`)); throw Error('não consegui inspecionar a janela'); }

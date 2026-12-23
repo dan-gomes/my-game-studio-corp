@@ -227,7 +227,11 @@ namespace MyGameStudioCorp
         private async Task AbrirJogo()
         {
             CoreWebView2Environment.SetLoaderDllFolderPath(PrepararCarregador());
-            var ambiente = await CoreWebView2Environment.CreateAsync(null, Path.Combine(raiz, "WebView2"), new CoreWebView2EnvironmentOptions { Language = "pt-BR" });
+            var opcoes = new CoreWebView2EnvironmentOptions { Language = "pt-BR" };
+            // Só para o teste automático (windows/teste): deixa um robô deste mesmo computador jogar pela janela.
+            string porta = Environment.GetEnvironmentVariable("MGSC_PORTA_TESTE") ?? "";
+            if (Regex.IsMatch(porta, "^[0-9]{4,5}$")) opcoes.AdditionalBrowserArguments = "--remote-debugging-port=" + porta;
+            var ambiente = await CoreWebView2Environment.CreateAsync(null, Path.Combine(raiz, "WebView2"), opcoes);
             await web.EnsureCoreWebView2Async(ambiente);
             CoreWebView2 n = web.CoreWebView2;
             CoreWebView2Settings a = n.Settings;
