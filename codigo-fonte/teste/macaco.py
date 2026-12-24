@@ -18,6 +18,7 @@ async def main():
         if sem%3==1: await X("S.vi.c=4e5;0")
         if sem%4==3: await X("G.mudaPais(S,['jp','fr','ca'][%d],'trab');S.vi.c=9e4;0"%(sem%3))
         if sem%4==0: await X("G.prende(S,60,'hack');S.pend=[];paint();0")
+        if len(sys.argv)>4: await X("(()=>{const v=S.vi;v.pf='t';S.pend=S.pend.filter(p=>p.t!=='vpref');G.namora||0;for(let i=0;i<3;i++){const p=G.candV(S,{});G.entraPaq(S,p,'na rua')}if(%d%%2){const p=G.paqsV(v)[0];G.comecaNam(S,p);p.ds=S.week-90}onde='vida';tabVi='familia';v.c=9e5;paint()})()"%sem)
         for i in range(N//60):
             r=await X("__passo(60)");await g.wait_for_timeout(30)
             if i%4==3: print(r,flush=True)

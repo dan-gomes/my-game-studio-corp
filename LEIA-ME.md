@@ -61,6 +61,9 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/paises.js`: os 12 países, vistos, língua, saudade e o que muda para o estúdio
 - `src/hist_d.js`, `src/hist_e.js`, `src/hist_f.js`: os acontecimentos do trabalho, da cadeia e de quem mora fora
 - `src/cenario3.js`, `src/rumo_cena.js`, `src/rumo_ui.js`: as cenas, os lugares e as telas desses caminhos
+- `src/amor.js`: preferência, paquera em fases, carinho, paixão e confiança, pedido, casamento, segredos, separação e volta com ex
+- `src/hist_g.js`: as histórias de amor, com ritmo próprio
+- `src/cenario4.js`, `src/amor_ui.js`: as cenas, os lugares e as telas do amor
 - `src/escola.js`: escola de devs, acontecimentos da turma, vida de quem se formou e ONGs
 - `src/formatura.js`, `src/formatura_ui.js`: a noite da formatura, o álbum e os desenhos das cenas
 - `src/cidade.js`: a Cidade dos Jogos: moradores, construções, poderes, narrador, cidades rivais, disputas e assembleias
@@ -80,6 +83,7 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `teste/sim3.js`, `teste/grupo.js`, `teste/cidade.js`: robôs que jogam partidas inteiras para medir o equilíbrio
 - `teste/textos.js`: joga 70 anos e procura textos quebrados
 - `teste/rumo.js`, `teste/tarde.js`, `teste/rumo.py`: vidas inteiras por outros caminhos, estúdio aberto tarde e as telas novas
+- `teste/amor.js`, `teste/amor.py`: vidas amorosas inteiras, no motor e na tela
 - `teste/macaco.py`: aperta tudo ao acaso, procurando erro e texto quebrado
 - `teste/cenasE.py`, `teste/cenasW.py`, `teste/casa.py`, `teste/expr.py`, `teste/idades.py`: fotografam cenas, casa, expressões e idades
 
