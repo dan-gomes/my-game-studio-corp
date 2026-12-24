@@ -11,7 +11,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);er=[]
         g=await b.new_page(viewport={'width':W,'height':844 if W<700 else 768});g.on('pageerror',lambda e:er.append(str(e.stack)[:500]))
-        await g.add_init_script("sessionStorage.vida=1");await g.goto('file:///home/claude/mgsc/web/teste.html',wait_until='domcontentloaded');await g.wait_for_timeout(300)
+        await g.add_init_script("sessionStorage.vida=1;sessionStorage.mu=1");await g.goto('file:///home/claude/mgsc/web/teste.html',wait_until='domcontentloaded');await g.wait_for_timeout(300)
         X=lambda s:g.evaluate('s=>__ev(s)',s)
         await X("(()=>{document.querySelector('[data-a=nova]').click()})()");await g.fill('#nm','Games Dani');await X("(()=>{for(const a of['psegue','psegue','begin'])document.querySelector('[data-a='+a+']').click()})()");await g.wait_for_timeout(300);await X("(()=>{document.querySelector('#dlg [data-a=vnp]').click();document.querySelector('#dlg [data-a=vnok][data-x=\"0\"]').click()})()");await g.wait_for_timeout(200);await X("(()=>{document.querySelectorAll('#dlg [data-a=ev]')[%d].click()})()"%(1+sem%2))
         await X("spd=0;upd()");await X(JS)

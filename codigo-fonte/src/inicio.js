@@ -21,19 +21,23 @@ const custoObra=()=>T==='marca'&&S.marca&&S.marca.ok&&S.marca.t!==B.t?800*OF[S.o
 const telaSede=()=>`<h2>Temática da sede</h2><div class="seg" role="group" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))" aria-label="Tamanho da empresa na imagem">${OFN.map((n,i)=>`<button data-a="mpv" data-x="${i}" aria-pressed="${pv===i}">${n}</button>`).join('')}</div><small>${TQ} para ver de longe como ela fica em cada fase da empresa.</small>
  <div class="chips">${Object.entries(TEMA).map(([k,t])=>`<button data-a="mm" data-x="t:${k}" aria-pressed="${B.t===k}">${fTag(pv,{...B,t:k},nomeAtual(),1990,'Sede no estilo '+t.n)}${t.n}<small>${t.fx}</small></button>`).join('')}</div><div class="card"><h3>${TEMA[B.t].n}</h3><small>${TEMA[B.t].d}</small></div>`;
 V.criar=()=>`<div class="stack">${passo3(pc,3)}${pc===0?`<h2>Nova empresa</h2><label for="nm"><b>Nome da empresa</b></label><input type="text" id="nm" maxlength="24" value="${esc(studioName)}" placeholder="Pixel de Quintal" autocomplete="off">
- <h3>Modo de jogo</h3><div class="chips">${Object.entries(MODE).map(([k,m])=>`<button data-a="mode" data-x="${k}" aria-pressed="${mode===k}">${m.n}<small>${m.d}</small></button>`).join('')}</div>${legBtn()}`:pc===1?telaSimbolo():telaSede()}
+ ${telaSemente()}<h3>Modo de jogo</h3><div class="chips">${Object.entries(MODE).map(([k,m])=>`<button data-a="mode" data-x="${k}" aria-pressed="${mode===k}">${m.n}<small>${m.d}</small></button>`).join('')}</div>${legBtn()}`:pc===1?telaSimbolo():telaSede()}
  <div class="row"><button class="b q" data-a="pvolta">Voltar</button><button class="b" data-a="${pc<2?'psegue':'begin'}">${pc<2?'Continuar':'Abrir a empresa'}</button></div></div>`;
 V.marca=()=>{const c=custoObra();return`<div class="stack">${passo3(pc,2)}${pc===0?telaSimbolo():telaSede()}${pc&&c?`<p class="${c>S.cash?'lo-t':''}">A reforma da temática custa ${fm(c)}.${c>S.cash?` Você tem ${fm(S.cash)}.`:''}</p>`:''}<div class="row"><button class="b q" data-a="pvolta">${pc?'Voltar':'Cancelar'}</button><button class="b" data-a="${pc?'msalva':'psegue'}" ${pc&&c>S.cash?'disabled':''}>${pc?'Salvar':'Continuar'}</button></div></div>`};
 const opts=()=>{const sw=(k,n)=>`<button class="b ${O[k]?'on':'q'}" data-a="opt" data-x="${k}" aria-pressed="${!!O[k]}">${n}: ${O[k]?'ligado':'desligado'}</button>`;return`<div class="row">${sw('som','Efeitos')}${sw('mus','Música')}</div><button class="b q op" data-a="optera">Visual: ${O.era==='novo'?'sempre moderno':'muda com a época'}<small>${O.era==='novo'?'Letras e botões atuais, em qualquer ano.':'Começa em 8 bits e evolui até hoje.'}</small></button>`};
 const opcoes=()=>open(`<h2>Opções</h2>${S?colaBtn():''}${opts()}<button class="b" data-a="x">Fechar</button>`);
-function arquivar(){keep();if(feitos())wr(BKEY,aberta())}
+const VKEY='estudio-garagem-vistos';
+/* o que você já viu em outras partidas aparece menos na próxima */
+function guardaVis(){if(!S?.vs)return;const v=rd(VKEY)||{n:0,l:{}};for(const k in S.vs)v.l[k]=S.nr??v.n;v.n=Math.max(v.n,S.nr??0);wr(VKEY,v)}
+const ecoAnt=()=>{const x=feitos()?aberta():null;if(x?.games?.length)return G.ecoDe(x);const r=M?.runs?.[0];return r?.best?{est:r.studio,jogo:r.best.n,ano:r.y}:null};
+function arquivar(){keep();guardaVis();if(feitos())wr(BKEY,aberta())}
 // se a conta tem outra empresa salva, a pessoa decide antes qual fica
 const duas=()=>{const i=S?S.pend.findIndex(p=>p.t==='conflict'):-1;if(i<0)return false;S.pend.unshift(S.pend.splice(i,1)[0]);A.jogar();return true};
-function abrir(nome,modo,marca){arquivar();S=G.fresh(nome,modo,useM&&M?.runs?.length?M:null);S.marca={...marca,ok:1};G.vidaNova(S);remote=null;canSync=!!ref;T=null;B=null;fora=false;onde='estudio';mira=null;tab='studio';spd=1;tq=[];parts=[];bugsV=[];bulbs=[];era(1);bgKey='';close();skin();store();panel.scrollTop=0;paint();next()}
+function abrir(nome,modo,marca){const eco=ecoAnt();arquivar();const vv=rd(VKEY)||{n:0,l:{}},nr=vv.n+1;S=G.fresh(nome,modo,useM&&M?.runs?.length?M:null,{s:semMu,eco,vis:vv.l,nr});selMu=null;semMu='';S.marca={...marca,ok:1};G.vidaNova(S);remote=null;canSync=!!ref;T=null;B=null;fora=false;onde='estudio';mira=null;tab='studio';spd=1;tq=[];parts=[];bugsV=[];bulbs=[];era(1);bgKey='';close();skin();store();panel.scrollTop=0;paint();next()}
 const ir=t=>{T=t;fora=false;panel.scrollTop=0;bgKey='';eraP=-1;era(1);paint()};
 const INI={
  titulo(){store();B=null;close();ir('titulo')},jogar(){if(!S){if(!remote)return;S=G.up(remote);canSync=true}T=null;tab='studio';mira=null;if(!S.cid)onde='estudio';spd=S.over?0:1;bgKey='';eraP=-1;era(1);panel.scrollTop=0;store();paint();next()},
- nova(){if(duas())return;B={...MARCA0,s:pick2(MSI)[0],f:Math.floor(Math.random()*4),c:Math.floor(Math.random()*8)};studioName='';mode='classico';pc=0;pv=0;ir('criar')},
+ nova(){if(duas())return;B={...MARCA0,s:pick2(MSI)[0],f:Math.floor(Math.random()*4),c:Math.floor(Math.random()*8)};studioName='';semMu=G.sementeN();mode='classico';pc=0;pv=0;ir('criar')},
  leg(){useM=!useM;dlg.open?again(A.reiniciar):again2()},psegue(){lerMarca();pc++;if(T==='criar'&&pc===2)pv=0;panel.scrollTop=0;paint()},
  pvolta(){lerMarca();if(pc){pc--;panel.scrollTop=0;paint();return}B=null;if(T==='marca'&&deJogo){T=null;bgKey='';paint();next()}else ir('titulo')},
  mm(x){lerMarca();const i=x.indexOf(':'),k=x.slice(0,i),v=x.slice(i+1);B[k]=k==='s'||k==='t'?v:+v;again2()},msort(){lerMarca();Object.assign(B,{s:pick2(MSI)[0],f:Math.floor(Math.random()*5),c:Math.floor(Math.random()*MCO.length)});again2()},mpv(x){pv=+x;again2()},
@@ -46,4 +50,4 @@ const INI={
  desfazer(){if(duas())return;const a=rd(BKEY);if(!a)return;const b=feitos()?S:null;keep();S=G.up(a);wr(BKEY,b);remote=null;canSync=!!ref;store();ir('titulo');toast(`${S.studio} está de volta.`)},
  antigas(){open(`<h2>Empresas que você já teve</h2><div>${M.runs.map((r,i)=>`<div class="li"><b class="pos num">${i+1}</b><div><h3>${esc(r.studio)}</h3><small>${MODE[r.mode]?.n||'Clássico'}${r.cola?' com cola':''}, até ${r.y}. ${r.best?`Melhor jogo: ${esc(r.best.n)}, ${d1(r.best.s)}`:''}</small></div><b class="fx num">${r.pts.toLocaleString('pt-BR')}</b></div>`).join('')}</div><button class="b" data-a="x">Fechar</button>`)},
  opcoes(){opcoes()},fora(){fora=!fora;bgKey='';paint()},vista(){if(fora)fora=false;else O.vista=O.vista==='lado'?'cima':'lado';wr(OKEY,O);bgKey='';paint()}};
-const pick2=a=>a[Math.floor(Math.random()*a.length)],lerMarca=()=>{if($('nm'))studioName=$('nm').value;if($('lema')&&B)B.l=$('lema').value};
+const pick2=a=>a[Math.floor(Math.random()*a.length)],lerMarca=()=>{if($('sem'))semMu=$('sem').value;if($('nm'))studioName=$('nm').value;if($('lema')&&B)B.l=$('lema').value};

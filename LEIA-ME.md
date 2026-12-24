@@ -28,7 +28,7 @@ O programa fica pronto no ramo `instalador-windows`: abra **My-Game-Studio-Corp.
 - O programa não tem assinatura digital paga. Na primeira vez, o Windows pode mostrar **O Windows protegeu o computador**: escolha **Mais informações** e **Executar assim mesmo**.
 - O progresso fica em `%LOCALAPPDATA%\My Game Studio Corp\jogo`, com uma cópia anterior de cada arquivo. Trocar o `.exe` por uma versão nova não apaga nada.
 - O código está em `windows/`. O fluxo **Montar para Windows** monta o programa, abre em um Windows de verdade, joga sozinho e só guarda o arquivo se tudo passar. As fotos do teste ficam no ramo quando a montagem não é do `main`.
-- Atalhos: Espaço pausa, 1 e 3 mudam o tempo, Q e E trocam de aba, V vai para a sua vida, C vai para a cidade, setas ou WASD andam no mapa, F11 é tela cheia. A lista está no menu do jogo.
+- Atalhos: Espaço pausa, 1 e 3 mudam o tempo, Q e E trocam de aba, V vai para a sua vida, C vai para a cidade, M abre o mapa do mundo, setas ou WASD andam no mapa, F11 é tela cheia. A lista está no menu do jogo.
 
 ## Levar o seu estúdio da página para o app
 
@@ -44,6 +44,11 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/mercado_mundial.js`: consoles, sucessos e notícias
 - `src/futuro.js`: aparelhos, jogos, rivais, técnicas e notícias de 2027 a 2066, todos inventados, e a estante de livros de ficção científica
 - `src/eventos.js`: acontecimentos aleatórios de cada época e datas marcadas do futuro
+- `src/mundo_dados.js`: as peças do mundo: 27 regiões, 21 lugares raros, vontades, segredos, laços e reações por temperamento. É aqui que se criam regiões e lugares novos
+- `src/mundo.js`: o gerador do mapa por palavra (relevo, mar, rios, regiões, cidades, estradas, lugares) e o terreno da cidade do jogador. **Mudar este arquivo muda o mapa de quem já está jogando**: `teste/semente.js` avisa quando isso acontece
+- `src/fios_txt.js` a `src/fios_txt5.js`: as cenas, os sinais e os finais do motor de histórias, em texto simples. É aqui que se escrevem cenas novas
+- `src/fios.js`: o motor de histórias: gente do mundo, fios com quatro medidas (confiança, tensão, andamento e risco), escolha da próxima cena, consequências que voltam anos depois, o mundo que anda sozinho, viagens e o epílogo
+- `src/mundo_ui.js`: o desenho do mapa e as telas Mapa, Histórias, Gente e Livro
 - `src/planta.js`: o estúdio visto de cima
 - `src/mente.js`: a mente dos bots: necessidades, manias, sonhos, amizades, memória e como cada um decide
 - `src/estudios.js`: estúdios de bots, sociedade, negócios do grupo e direção do estúdio
@@ -89,6 +94,9 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `teste/rumo.js`, `teste/tarde.js`, `teste/rumo.py`: vidas inteiras por outros caminhos, estúdio aberto tarde e as telas novas
 - `teste/amor.js`, `teste/amor.py`: vidas amorosas inteiras, no motor e na tela
 - `teste/avisos.js`, `teste/ritmo_cid.js`: contam quantas vezes por ano o jogo interrompe quem joga e em que ano cada fase da cidade chega
+- `teste/fios.js`: joga vidas inteiras em mundos diferentes e confere cada frase, cada fio e cada final
+- `teste/semente.js`: a mesma palavra precisa criar sempre o mesmo mundo, também entre versões
+- `teste/mapa.py`, `teste/terreno.py`: abrem o mapa, viajam, respondem às histórias e fotografam as cidades em terrenos diferentes
 - `teste/rua.py`: toca no que acontece na rua, nas surpresas e no sino
 - `teste/macaco.py`: aperta tudo ao acaso, procurando erro e texto quebrado
 - `teste/cenasE.py`, `teste/cenasW.py`, `teste/casa.py`, `teste/expr.py`, `teste/idades.py`: fotografam cenas, casa, expressões e idades

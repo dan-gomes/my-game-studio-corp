@@ -85,17 +85,17 @@ function vidaEquipe(S){for(const p of S.staff)if(!p.me&&!p.m)mente(S,p);const E=
    case'festa':for(const o of E)enche(o,1,9);enche(p,1,14);D(`${n} inventou uma festa na copa`);break;
    case'cao':enche(p,0,20);enche(p,1,8);D(`${n} levou o cachorro para passear`);break;
    case'rabisco':enche(p,3,22);S.rp+=.6;D(`${n} rabiscou um personagem no guardanapo`);break;
-   case'propoe':{const o=quer(S,p);if(o){S.flags.prop=S.week+40;enche(p,2,10);S.pend.push({t:'ev',id:'proposta',pid:p.id,n,...o,pq:r.pq})}break}
+   case'propoe':{if(R()<.58&&proxMu(S,'e')){S.flags.prop=S.week+30;break}const o=quer(S,p);if(o){S.flags.prop=S.week+40;enche(p,2,10);S.pend.push({t:'ev',id:'proposta',pid:p.id,n,...o,pq:r.pq})}break}
    case'briga':{const v=Math.round(rnd(10,20));junto(p,x,-v);enche(p,1,-8);enche(x,1,-10);S.gas=Math.max(0,S.gas-1);D(`${n} discutiu com ${x.n}`,'mau');if((p.m.am[x.id]||0)<-50&&S.week>(S.flags.bri||0)&&!S.pend.some(q=>q.t==='ev')){S.flags.bri=S.week+60;S.pend.push({t:'ev',id:'racha',a:p.id,b:x.id,n,o:x.n})}break}
-   case'aumento':p.m.au=S.week+110;enche(p,5,12);S.pend.push({t:'ev',id:'aumento',pid:p.id,n,pq:r.pq});break;
+   case'aumento':p.m.au=S.week+130;enche(p,5,12);if(R()<.5&&proxMu(S,'e'))break;S.pend.push({t:'ev',id:'aumento',pid:p.id,n,pq:r.pq});break;
    case'sair':p.m.sai=(p.m.sai||0)+1;D(`${n} fez uma entrevista de emprego em outro lugar`,'mau');if(p.m.sai>1&&!S.pend.some(q=>q.t==='ev')){p.m.sai=0;S.pend.push({t:'ev',id:'despede',pid:p.id,n})}break}}
  // a cada mês, sonhos que dependem do que existe em volta, e a hora de parar
  if(S.week%4===2)for(const p of E){const m=p.m,ev=!S.pend.some(q=>q.t==='ev');
   if(m.so==='amigos'&&Object.values(m.am).filter(v=>v>=45).length>2)realiza(S,p,'juntou três grandes amizades');
   else if(m.so==='levar'&&S.ong&&Object.values(S.ong.c).reduce((a,o)=>a+o.l,0)>4)realiza(S,p,'viu crianças jogarem pela primeira vez, graças às ONGs do estúdio');
   else if(m.so==='espaco'&&S.office>4)realiza(S,p,'viu a Terra pela janela do trabalho');
-  else if(ev&&m.so==='critica'&&S.revs?.length&&S.week>(S.flags.col||0)){S.flags.col=S.week+60;S.pend.push({t:'ev',id:'coluna',pid:p.id,n:p.n})}
-  else if(ev&&m.so==='escola'&&S.esc&&!p.prof&&S.week>(S.flags.ens||0)){S.flags.ens=S.week+60;S.pend.push({t:'ev',id:'ensinar',pid:p.id,n:p.n})}
+  else if(ev&&m.so==='critica'&&S.revs?.length&&S.week>(S.flags.col||0)){S.flags.col=S.week+170;S.pend.push({t:'ev',id:'coluna',pid:p.id,n:p.n})}
+  else if(ev&&m.so==='escola'&&S.esc&&!p.prof&&S.week>(S.flags.ens||0)){S.flags.ens=S.week+130;S.pend.push({t:'ev',id:'ensinar',pid:p.id,n:p.n})}
   else if(ev&&m.so==='estudio'&&S.week>(S.flags.abr||150)&&K.reduce((a,k)=>a+p[k],0)>24+Math.min(12,(yf(S)-1986)*.25)&&S.staff.length>2&&R()<.05){S.flags.abr=S.week+140;S.pend.push({t:'ev',id:'abrir',pid:p.id,n:p.n})}
   else if(ev&&idade(S,p)>=(yf(S)>2035?76:67)&&R()<.05)S.pend.push({t:'ev',id:'aposenta',pid:p.id,n:p.n})}}
 // que jogo a pessoa quer fazer agora
@@ -126,5 +126,5 @@ Object.assign(EV,{
 // quem sai procura outro estúdio de bots, ou fica livre no mercado
 function vaiPara(S,e){sai(S,e);const l=(S.es||[]).filter(x=>x.eq<14);if(l.length&&R()<.7){const x=pick(l);x.s=+cl(x.s+.25,1,9.4).toFixed(2);x.eq++;junto(e,x.dono,20);news(S,`${e.n} foi para a ${x.n}.`);diario(S,`${e.n} foi trabalhar na ${x.n}`,'queria recomeçar','mau')}else{e.job=e.job||'prog';S.livres.push(e);S.livres.length=Math.min(8,S.livres.length);news(S,`${e.n} saiu do estúdio.`)}}
 /* quem procura emprego: gente nova, ex-alunos e quem já fechou um estúdio */
-function candidatos(S){const o=[0,1,2].map(()=>{const p=person(S);mente(S,p);return p});const e=S.esc?.ex.filter(x=>x.p)||[];if(e.length){const x=pick(e);o[0]=x.p;o[0].de=S.esc.n}if(S.livres.length&&R()<.6){o[1]=pick(S.livres);o[1].de='o próprio estúdio, que fechou'}return o}
-function contrata(S,p){S.livres=S.livres.filter(x=>x!==p&&x.id!==p.id);if(S.esc)S.esc.ex=S.esc.ex.map(x=>x.p&&x.p.id===p.id?(({p:_,...z})=>({...z,f:'trabalha com você',r:'equipe',vi:[...(z.vi||[]),[year(S),`entrou para o ${S.studio}`]]}))(x):x);if(!p.m)mente(S,p);delete p.de;if(!p.pay)p.pay=Math.round((400+(p.g+p.j+p.h+p.s)*90)*(1+Math.min(yf(S)-1986,40)*.16+Math.max(0,yf(S)-2026)*.3)/50)*50;if(S.staff.some(x=>x.n===p.n))p.n=nomeC(p);lembra(S,p,`Entrou para o ${S.studio}`,6)}
+function candidatos(S){const o=[0,1,2].map(()=>{const p=person(S);mente(S,p);return p});const e=S.esc?.ex.filter(x=>x.p)||[];if(e.length){const x=pick(e);o[0]=x.p;o[0].de=S.esc.n}if(S.livres.length&&R()<.6){o[1]=pick(S.livres);o[1].de='o próprio estúdio, que fechou'}{const q=staffG(S);if(q&&!S.staff.some(x=>x.n===q.n))o[2]=q}return o}
+function contrata(S,p){S.livres=S.livres.filter(x=>x!==p&&x.id!==p.id);if(S.esc)S.esc.ex=S.esc.ex.map(x=>x.p&&x.p.id===p.id?(({p:_,...z})=>({...z,f:'trabalha com você',r:'equipe',vi:[...(z.vi||[]),[year(S),`entrou para o ${S.studio}`]]}))(x):x);if(!p.m)mente(S,p);delete p.de;casaG(S,p);if(!p.pay)p.pay=Math.round((400+(p.g+p.j+p.h+p.s)*90)*(1+Math.min(yf(S)-1986,40)*.16+Math.max(0,yf(S)-2026)*.3)/50)*50;if(S.staff.some(x=>x.n===p.n))p.n=nomeC(p);lembra(S,p,`Entrou para o ${S.studio}`,6)}

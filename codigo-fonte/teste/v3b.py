@@ -9,7 +9,7 @@ async def main():
         async def pg(st,w,h,onde='estudio'):
             c=await b.new_context(viewport={'width':w,'height':h},has_touch=True,device_scale_factor=2);g=await c.new_page();g.set_default_timeout(5000);g.on('pageerror',lambda e:er.append(str(e)[:300]));g.on('console',lambda m:er.append('C '+m.text[:300]) if m.type=='error' else None)
             await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(st)));await g.goto('file:///home/claude/mgsc/web/teste.html',wait_until='domcontentloaded');await g.wait_for_timeout(300);await g.evaluate("document.querySelector('.start [data-a=jogar]')?.click()");await g.wait_for_timeout(100);await g.click('[data-a=spd][data-x="0"]')
-            if onde=='cidade': await g.click('#ir');await g.wait_for_timeout(500)
+            if onde=='cidade': await g.click('#lug [data-x=cidade]');await g.wait_for_timeout(500)
             return g
         W=int(sys.argv[1]) if len(sys.argv)>1 else 390;n=[0]
         async def foto(g,k):
@@ -31,7 +31,7 @@ async def main():
         await J(g,'[data-x="grupo:negs"]');await J(g,'[data-a=negv]');await foto(g,'neg');await x(g)
         await J(g,'[data-x="grupo:escola"]');await foto(g,'escola');await J(g,'.turma [data-a=alu]');await foto(g,'aluno');await x(g)
         # fundar
-        g=await pg({**E['g'],'cash':9e8},W,820);await g.click('[data-a=tab][data-x=grupo]');await J(g,'[data-x="grupo:cidade"]');await foto(g,'fund0');print('requisitos',await g.locator('.ok3 .v').count());await J(g,'[data-a=cidnova]');await foto(g,'fund1');await J(g,'[data-a=fct][data-x=serra]');await J(g,'[data-a=fcv]');await foto(g,'fund2');await J(g,'[data-a=fcd]');await foto(g,'fund3');await J(g,'#dlg [data-a=fce]:last-child');await J(g,'[data-a=fcok]');await g.wait_for_timeout(500);await foto(g,'fund4');await g.click('#dlg [data-a=ok]');await g.wait_for_timeout(600);await foto(g,'fund5')
+        g=await pg({**E['g'],'cash':9e8},W,820);await g.click('[data-a=tab][data-x=grupo]');await J(g,'[data-x="grupo:cidade"]');await foto(g,'fund0');print('requisitos',await g.locator('.ok3 .v').count());await J(g,'[data-a=cidnova]');await foto(g,'fund1');await J(g,'.chips button[data-a=fct]:nth-child(2)');await J(g,'[data-a=fcv]');await foto(g,'fund2');await J(g,'[data-a=fcd]');await foto(g,'fund3');await J(g,'#dlg [data-a=fce]:last-child');await J(g,'[data-a=fcok]');await g.wait_for_timeout(500);await foto(g,'fund4');await g.click('#dlg [data-a=ok]');await g.wait_for_timeout(600);await foto(g,'fund5')
         # construir tocando no mapa
         await J(g,'[data-a=cbn][data-x=cafe]');await g.wait_for_timeout(300);await foto(g,'constr');n0=await X(g,"S.cid.b.length")
         bx=await g.locator('#cc').bounding_box();ok=False

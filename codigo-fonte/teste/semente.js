@@ -1,0 +1,9 @@
+// a mesma palavra cria sempre o mesmo mundo, com a mesma gente. Palavras diferentes criam mundos diferentes
+const{G}=require('./sim3.js');const H=t=>{let h=7;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h.toString(36)};let er=0;const bad=(...a)=>{er++;console.log('ERRO',...a)};
+const dig=s=>{const S=G.fresh('x','classico',null,{s}),w=G.mundo(S);return H(JSON.stringify([w.cs.map(c=>[c.i,c.n,c.b,c.p]),w.lu.map(l=>[l.k,l.i]),w.bio.join(''),S.mu.g.map(g=>[g.n,g.u,g.ge,g.na,g.t,g.c,g.w,g.s,g.q,g.la]),G.sitiosMu(S).map(x=>x.t.split('|').slice(2))]))};
+// se este número mudar, quem já joga vai acordar em outro mapa: só mude o gerador se for de propósito
+const FIX={'cacto azul':'','Games Dani':'','garoa de cobre 12':''};const ES=process.env.SEM?null:(()=>{try{return JSON.parse(require('fs').readFileSync('teste/semente.json'))}catch(e){return null}})();
+for(const s in FIX){const a=dig(s),b=dig(s.toUpperCase()+' ');if(a!==b)bad('a mesma palavra deu dois mundos',s);FIX[s]=a;if(ES&&ES[s]!==a)bad('o mundo mudou desde a versão anterior',s,ES[s],a)}
+if(!ES)require('fs').writeFileSync('teste/semente.json',JSON.stringify(FIX));
+const v=new Set(),f={},b={},l={};let no=new Set(),ci=0;for(let i=0;i<300;i++){const S=G.fresh('x','classico',null,{s:'mundo '+i}),w=G.mundo(S);v.add(dig('mundo '+i));f[w.forma]=(f[w.forma]||0)+1;for(const[k]of w.bs)b[k]=(b[k]||0)+1;for(const x of w.lu)l[x.k]=(l[x.k]||0)+1;ci+=w.cs.length;if(S.mu.g.length<15)bad('pouca gente',i);for(const g of S.mu.g){if(!g.w)bad('sem vontade');if(g.s!==undefined&&!G.pG(S,g.q))bad('segredo com ninguém')}}
+console.log('300 palavras,',v.size,'mundos diferentes | cidades por mundo',(ci/300).toFixed(1),'| formas',Object.values(f).join(' '),'| regiões em uso',Object.keys(b).length,'de',G.REGK.length,'| lugares em uso',Object.keys(l).length,'de',Object.keys(G.LUG).length);if(v.size<300)bad('mundos repetidos');console.log(er?er+' ERROS':'TUDO CERTO');process.exitCode=er?1:0;
