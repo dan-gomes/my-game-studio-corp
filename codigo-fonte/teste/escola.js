@@ -12,9 +12,10 @@ function noite(S,modo){let g=0,F=S.esc.fo;cont.ch[F.ch.k]=(cont.ch[F.ch.k]||0)+1
   if(p.k==='festa')for(const x of F.fl)ver('festa',x[1]);
   G.avancaF(S)}throw Error('noite sem fim')}
 function vida(S,ate,auto){while(S.week<ate&&!S.over){
-  const m0=S.week;G.tick(S);
+  const m0=S.week;for(const k in G.AVA)G.avS(S).m[k]=0;G.tick(S);
   let g=0;while(S.pend.length&&g++<60){const p=S.pend[0];if(p.t==='toast'){S.pend.shift();cont.toast++;if(!p.k)ver('toast',p.d);continue}
    if(auto){const t0=performance.now(),r=G.autoResp(S,auto);const dt=performance.now()-t0;if(r){cont.auto++;const c=cont.t[p.t]=cont.t[p.t]||[0,0,0];c[0]++;c[1]+=dt;c[2]=Math.max(c[2],dt);if(r[0]){ver('auto.t',r[0]);ver('auto.r',r[1]);if(r[2])ver('auto.x',r[2])}continue}}
+   if(p.t==='retro'||p.t==='v13'){S.pend.shift();continue}
    if(p.t==='plano'){S.pend.shift();const h=G.anfitrioes(S),o=G.oradores(S,S.esc.tu[0]);if(!o.length)throw Error('sem orador');const l=G.lugaresF(S).filter(k=>G.custoLu(S,k)<S.cash);G.planeja_(S,{lu:pick(l)||'patio',te:pick(Object.keys(G.TEF)),pa:pick(h).k,or:pick(o)[0].id});continue}
    if(p.t==='forma'){S.pend.shift();noite(S);continue}
    if(p.t==='ev'){const e=G.EV[p.id];if(!e.x&&!S.dev&&!G.any(p.id)){S.pend.shift();continue}if(p.id==='excl'&&!S.dev){S.pend.shift();continue}const f=v=>typeof v==='function'?v(S,p):v;if(/^(es_|ex_|desiste)/.test(p.id)){cont.ev[p.id]=(cont.ev[p.id]||0)+1;ver(p.id+'.t',f(e.t));ver(p.id+'.d',f(e.d));for(const o of e.o){ver(p.id+'.o',f(o[0]));ver(p.id+'.s',f(o[1]))}}S.pend.shift();const r=G.choose(S,p.id,R()*e.o.length|0,p);if(r!=null&&/^(es_|ex_|desiste)/.test(p.id))ver(p.id+'.r',r);continue}

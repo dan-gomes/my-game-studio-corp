@@ -51,7 +51,7 @@ function opDone(S,p,g){(g.ops=g.ops||[]).push(p.k);const q=g.score/10,y=yf(S);le
  if(p.k==='eco'){tot=g.units*.22;net*=.4;nm+=', edição econômica'}
  if(p.k==='rem'){const b=Math.max(...plats(S).filter(k=>!PL[k].mob).map(k=>base(k,y)));tot=(b*1000*(.0014+.031*q**3.3)*SZ[g.size].m*.4+vf(S)*q*.12);nm+=', nova versão'}
  if(p.k==='col'){tot=parte1(S,g).reduce((a,x)=>a+x.units,0)*.05+vf(S)*q*.04;net*=1.2;nm+=', a coletânea'}
- sell(S,g.name,g.wk,tot*rnd(.9,1.1),net);S.rp+=4;const e=S.series[g.root||g.name];if(e&&!e.ended)e.fans=Math.round((e.fans||0)*1.08);news(S,`Nas lojas: ${nm}.`);S.pend.push({t:'toast',d:`Nas lojas: ${nm}.`})}
+ sell(S,g.name,g.wk,tot*rnd(.9,1.1),net);S.rp+=4;const e=S.series[g.root||g.name];if(e&&!e.ended)e.fans=Math.round((e.fans||0)*1.08);news(S,`Nas lojas: ${nm}.`);S.pend.push({t:'toast',a:'mun',d:`Nas lojas: ${nm}.`})}
 
 /* ---------- entrevistas ---------- */
 const JR=['Marina Duarte','Téo Bastos','Cris Avelar','Nelson Brito','Paula Queirós','Igor Santana','Lúcia Prado'];
@@ -117,12 +117,12 @@ function mesNovo(S,y,m){
  // a temática da sede dá uma ajuda pequena por mês
  const te=S.marca?.t||'classica';if(te==='classica')S.cash+=Math.round(monthly(S)*.05);else if(te==='futuro')S.rp+=1+S.office;else if(te==='natureza')S.gas=Math.min(100,S.gas+4);else if(te==='praia')S.fans+=Math.round(5*sc(S)+S.fans*.0015);else if(te==='castelo'){if(S.dev)S.dev.hype+=2}else if(te==='industrial'&&S.dev)S.dev.bugs*=.92;
  const l=[...S.games.filter(g=>g.wk<S.week&&g.wk>=S.week-4).map(g=>({n:g.name,s:g.score,me:1})),...S.rg.filter(g=>g.wk<S.week&&g.wk>=S.week-4).map(g=>({n:g.n,s:g.score}))].sort((a,b)=>b.s-a.s)[0];
- if(l?.me&&l.s>=7){S.mes.push([S.week,l.n]);S.rp+=3;S.fans+=Math.round(25*sc(S)+S.fans*.005);news(S,`${l.n} foi eleito o jogo do mês.`);S.pend.push({t:'toast',d:`${l.n} é o jogo do mês. Mais 3 ideias.`})}
+ if(l?.me&&l.s>=7){S.mes.push([S.week,l.n]);S.rp+=3;S.fans+=Math.round(25*sc(S)+S.fans*.005);news(S,`${l.n} foi eleito o jogo do mês.`);S.pend.push({t:'toast',a:'est',kk:'mes',d:`${l.n} é o jogo do mês. Mais 3 ideias.`})}
  if(S.nocomp)return;
  if(m===2&&S.week>40&&recentes(S,60).length)S.pend.push({t:'fest'});
  if(m===5&&y>=1995&&S.games.length)S.pend.push({t:'feira'});
  if(m===8&&S.week>90&&recentes(S,290).length>2)copa(S)}
-function semana(S){const c=chart(S)[0];if(c?.mine){const s=S.sales.find(s=>s.name===c.n),g=s&&S.games.find(g=>g.wk===s.wk&&g.name===s.name);if(g&&!g.top){g.top=1;{const p=S.staff.find(p=>p.m?.so==='grande');if(p)realiza(S,p,`viu ${g.name} chegar ao primeiro lugar das paradas`)}S.topo++;S.rp+=4;news(S,`${g.name} chegou ao primeiro lugar das paradas.`);S.pend.push({t:'toast',d:`${g.name} é o jogo mais vendido do país. Mais 4 ideias.`})}}
+function semana(S){const c=chart(S)[0];if(c?.mine){const s=S.sales.find(s=>s.name===c.n),g=s&&S.games.find(g=>g.wk===s.wk&&g.name===s.name);if(g&&!g.top){g.top=1;{const p=S.staff.find(p=>p.m?.so==='grande');if(p)realiza(S,p,`viu ${g.name} chegar ao primeiro lugar das paradas`)}S.topo++;S.rp+=4;news(S,`${g.name} chegou ao primeiro lugar das paradas.`);S.pend.push({t:'toast',a:'est',i:1,d:`${g.name} é o jogo mais vendido do país. Mais 4 ideias.`})}}
  if(S.tt&&S.week>=S.tt.z)S.tt=null;if(!S.tt&&S.week>50&&R()<.013){S.tt={t:pick(Object.keys(TH)),z:S.week+40};const t=`Assunto do momento: ${TH[S.tt.t].n.toLowerCase()}. Jogos com esse tema vendem mais.`;news(S,t);S.pend.push({t:'toast',d:t})}
  metasAno(S);
  const d=S.dev;if(d&&!d.ready&&!d.ent&&d.wk===Math.round(d.tot*.5)&&S.week>=(S.flags.ent||0)&&S.week>12&&R()<.5){d.ent=1;entrevista(S,'dev')}}

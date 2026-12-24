@@ -175,21 +175,21 @@ const cabeca=i=>{if(O.vista==='lado'){const d=DESK[S.office][i];return d&&[d[0]+
 let cor2=null;
 function cima(c,bg2){const o=S.office,yr=G.year(S),p=Math.floor(S.week/12)%4,mes=Math.floor(S.week%48/4),t=S.troph.filter(t=>t.c!=='abacaxi').length,mk=marcaDe(S),C=MCO[mk.c]||MCO[0],k=['c',o,p,Math.min(t,9),mes===5||mes===11?mes:0,JSON.stringify(mk),S.studio].join();
  if(k!==bgKey){bg2.width=208*AL;bg2.height=132*AL;salaFixa(bg2.getContext('2d'),o,p,mk,S.studio,t,mes,yr);bgKey=k;cv.parentNode.style.background=o>4?'#050817':[['#a9cdd7','#dd9580','#232c5c','#d0b9c8'],['#b8dcc8','#e8b278','#22385c','#d6cac0']][o===4?1:0][p]}
- const s=planta_.s=planta(o),busy=G.busy(S)&&spd&&!dlg.open,an=still?0:fr,cad=C[1]==='#f5f0e6'?C[2]:C[1],L=moveis(o,C,yr,mes,S.cons.length);
+ const s=planta_.s=planta(o),busy=G.busy(S)&&spd&&!dlg.open,an=still?0:fr,cad=C[1]==='#f5f0e6'?C[2]:C[1],L=moveis(o,C,yr,mes,S.cons.length);viveEst(o,busy);andaL(L,an);
  c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=true;c.drawImage(bg2,0,0);c.setTransform(AL,0,0,AL,0,0);
  let n=0;for(const cl of s.cl){const[x,y,a,b]=cl,i0=n,ord=[];for(let i=0;i<Math.max(a,b);i++){if(i<a)ord.push([x+i*2,0,n++]);if(i<b)ord.push([x+i*2,1,n++])}
   // uma mesa inteira é um grupo: quem está atrás, a mesa, quem está na frente
-  L.push([x+y+(Math.max(a,b)-1),c=>{for(const[u,f,q]of ord)if(!f&&S.staff[q])pessoa(c,u,y-1.2,0,{...olhar(S.staff[q]),pi:!still&&(fr+q*17)%43<2?1:0},busy?an+q:0,cad);else if(!f)vazia(c,u,y-1.2,0,cad);mesa2(c,cl,n,o,yr,cad);for(const f of[0,1])for(const[u,g,q]of ord)if(g===f&&S.staff[q])computador2(c,u,y+(b?(f?.12:-.12):0),f,yr,an+q*7,busy,C[2]);for(const[u,f,q]of ord)if(f){S.staff[q]?pessoa(c,u,y+1.2,1,olhar(S.staff[q]),busy?an+q:0,cad):vazia(c,u,y+1.2,1,cad)}}])}
- const d=passeio(o,still?20:fr,0);[cao.x,cao.y]=P(d.x,d.y);L.push([d.x+d.y,c=>cao2(c,d.x,d.y,d.anda?an:0,d.dir,d.dorme,o>4)]);
+  L.push([x+y+(Math.max(a,b)-1),c=>{for(const[u,f,q]of ord)if(!f&&S.staff[q]&&!levantou(q))pessoa(c,u,y-1.2,0,{...olhar(S.staff[q]),pi:!still&&(fr+q*17)%43<2?1:0},busy?an+q:0,cad);else if(!f)vazia(c,u,y-1.2,0,cad);mesa2(c,cl,n,o,yr,cad);for(const f of[0,1])for(const[u,g,q]of ord)if(g===f&&S.staff[q])computador2(c,u,y+(b?(f?.12:-.12):0),f,yr,an+q*7,busy,C[2]);for(const[u,f,q]of ord)if(f){S.staff[q]&&!levantou(q)?pessoa(c,u,y+1.2,1,olhar(S.staff[q]),busy?an+q:0,cad):vazia(c,u,y+1.2,1,cad)}}])}
+ const d=passeio(o,still?20:frS(),0);[cao.x,cao.y]=P(d.x,d.y);L.push([d.x+d.y,c=>cao2(c,d.x,d.y,d.anda?an:0,d.dir,d.dorme,o>4)]);
  if(S.flags.gato){const[x,y,z]=[[6.35,4.3,.55],[8.2,3.2,.36],[2.1,7.9,.46],[5.6,10.4,.46],[14.6,9.7,.46],[9.4,11.4,.46]][o];L.push([x+y+1.4,c=>gato2(c,x,y,z,an)])}
- if(yr>=2036){const r=passeio(o,still?60:fr*1.1,1.4);L.push([r.x+r.y,c=>robo2(c,r.x,r.y,an,cad)])}
+ if(yr>=2036){const r=passeio(o,still?60:frS()*1.1,1.4);L.push([r.x+r.y,c=>robo2(c,r.x,r.y,an,cad)])}
  L.sort((a,b)=>a[0]-b[0]);for(const q of L)q[1](c);
  // cúpula de vidro do campus
  if(o===4){c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=.45;for(const h of[1,.72,.4]){c.beginPath();c.ellipse(104,79,98*h,72,0,3.14,6.28);c.stroke()}c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.1;c.beginPath();c.ellipse(70,60,54,46,-.35,3.5,4.4);c.stroke()}
  // luz do dia, e à noite as telas iluminam a sala
  if(AMB[p]&&o<5){c.globalCompositeOperation='multiply';c.fillStyle=AMB[p];c.fillRect(0,0,208,132);c.globalCompositeOperation='source-over'}
  if(p===2||o>4){c.globalCompositeOperation='lighter';const f=o>4?.16:.8,q=yr>=2030?`rgba(90,200,255,${.34*f})`:`rgba(255,196,110,${.36*f})`;for(const[x,y,a,b]of s.cl){luz2(c,x+Math.max(a,b)-1,y,1.1,3.6,q);luz2(c,x+Math.max(a,b)-1,y,.4,1.9,`rgba(255,225,170,${.2*f})`)}luz2(c,s.W-2.2,s.D*.62,1,3.4,`rgba(255,180,100,${.24*f})`);c.globalCompositeOperation='source-over'}
- const g=cor2=cor2||(()=>{const g=c.createRadialGradient(104,66,60,104,66,150);g.addColorStop(0,'rgba(8,10,30,0)');g.addColorStop(1,'rgba(8,10,30,.34)');return g})();c.fillStyle=g;c.fillRect(0,0,208,132)}
+ const g=cor2=cor2||(()=>{const g=c.createRadialGradient(104,66,60,104,66,150);g.addColorStop(0,'rgba(8,10,30,0)');g.addColorStop(1,'rgba(8,10,30,.34)');return g})();c.fillStyle=g;c.fillRect(0,0,208,132);sobreEst(c,o)}
 // o símbolo pronto em uma telinha à parte, para deitar sem emendas
 const embCache={};const emb2=(m,n)=>{const k=JSON.stringify([m,n]);if(!embCache[k]){const e=document.createElement('canvas');e.width=e.height=256;emblema(e.getContext('2d'),0,0,16,m,n);embCache[k]=e}return embCache[k]};
 const vazia=(c,x,y,f,cad)=>{const[a,b]=P(x,y);c.save();c.translate(a,b);c.scale(U,U);elip(c,0,0,.5,.24,'rgba(12,16,30,.16)');c.strokeStyle='#4a545c';c.lineWidth=.06;for(const q of[-.34,0,.34]){c.beginPath();c.moveTo(0,-.12);c.lineTo(q,.06-Math.abs(q)*.2);c.stroke()}rr(c,-.04,-.42,.08,.34,.03,'#4a545c');if(!f)rr(c,-.15,-1.2,.66,.62,.17,esc_(cad,-.22));elip(c,0,-.45,.42,.2,cad);if(f)rr(c,-.46,-1.2,.66,.62,.17,cad);c.restore()};

@@ -61,6 +61,7 @@ function casaD(){const r=ch.getBoundingClientRect();if(r.width<10)return;const H
  viveCasa(W,H,t,no);
  if(v.gr){const e=casaH.find(h=>h[4]===v.gr.p);if(e){const y=e[1]-12+Math.sin(t/300)*3;rr(hx,e[0]+e[2]/2-15,y-24,30,26,9,'#fff');elip(hx,e[0]+e[2]/2,y-11,8,6,'#f2c9a0');elip(hx,e[0]+e[2]/2-1,y-16,4,2,'#7fc4d8')}}
  emoV=emoV.filter(e=>t-e.t<1700);for(const e of emoV){const h=casaH.find(h=>h[4]===e.id);if(!h)continue;const d=(t-e.t)/1700;hx.globalAlpha=1-d;hx.fillStyle=e.c;hx.font='700 40px "Instrument Sans",sans-serif';hx.textAlign='center';hx.fillText(e.s,h[0]+h[2]/2+Math.sin(d*9)*8,h[1]-8-d*52);hx.globalAlpha=1;hx.textAlign='left'}
+ sobreCasa(hx,W,H);
  if(no===2){hx.fillStyle='rgba(12,16,48,.2)';hx.fillRect(0,0,W,H);const g=hx.createRadialGradient(W/2,300,40,W/2,330,W*.55);g.addColorStop(0,'rgba(255,204,110,.34)');g.addColorStop(1,'rgba(255,214,130,0)');hx.fillStyle=g;hx.fillRect(0,0,W,H)}else if(no===1){hx.fillStyle='rgba(255,150,70,.09)';hx.fillRect(0,0,W,H)}}
 const cl_=(v,a,b)=>Math.max(a,Math.min(b,v)),emo=(id,s='♥',c='#e2435a')=>{emoV.push({id,s,c,t:performance.now()});if(s==='♥')abracaC(id)};
 /* ---------- a casa viva: cada pessoa e cada bicho decide o que fazer agora ---------- */
@@ -95,4 +96,4 @@ function viveCasa(W,H,t,no){const g=gentesV(W,H),k=S.id+'|'+S.vi.id+'|'+S.vi.lar
 const zzz_=(c,x,y,t)=>{c.fillStyle='#fff';for(let i=0;i<3;i++){const z=(t/2600+i/3)%1;c.globalAlpha=(1-z)*.9;c.font=`700 ${15+z*17}px sans-serif`;c.fillText('z',x+z*24,y-z*46)}c.globalAlpha=1};
 const OBJ_bola=(c,x,y,t,k)=>{c.save();c.translate(x,y);c.scale(k,k);OBJ.bola(c,t);c.restore()};
 let casaU=0;(function rodaC(n){requestAnimationFrame(rodaC);if(document.hidden||still||dlg.open||!naV())return;if(n-casaU<32)return;casaU=n;try{casaD()}catch(e){if(!rodaC.e){rodaC.e=1;console.error(e)}}})(0);
-ch.addEventListener('click',e=>{if(!naV())return;if(naT())return;const r=ch.getBoundingClientRect(),x=(e.clientX-r.left)*ch.width/r.width,y=(e.clientY-r.top)*ch.height/r.height,h=casaH.slice().reverse().find(h=>x>h[0]&&x<h[0]+h[2]&&y>h[1]&&y<h[1]+h[3]);if(h)h[4]==='eu'?A.veu():A.vpes(h[4])});
+ch.addEventListener('click',e=>{if(!naV())return;if(naT())return;const r=ch.getBoundingClientRect(),x=(e.clientX-r.left)*ch.width/r.width,y=(e.clientY-r.top)*ch.height/r.height,h=surpC&&Math.hypot(x-surpC[0],y-surpC[1])<surpC[2]?(tocaSurp('c'),0):casaH.slice().reverse().find(h=>x>h[0]&&x<h[0]+h[2]&&y>h[1]&&y<h[1]+h[3]);if(h)h[4]==='eu'?A.veu():A.vpes(h[4])});

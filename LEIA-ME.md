@@ -48,6 +48,10 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/mente.js`: a mente dos bots: necessidades, manias, sonhos, amizades, memória e como cada um decide
 - `src/estudios.js`: estúdios de bots, sociedade, negócios do grupo e direção do estúdio
 - `src/revista.js`: revistas de análise
+- `src/central.js`, `src/central_ui.js`: a central de avisos: o que chega até você, o que a equipe resolve sozinha, a lista do sino e a retrospectiva de janeiro
+- `src/rua_txt.js`: os 49 acontecimentos da rua, as 18 fases da cidade, as metas e as surpresas do estúdio e de casa, em texto simples. É aqui que se escrevem novos
+- `src/rua.js`, `src/rua_ui.js`: o motor e o desenho do que acontece no mapa da cidade
+- `src/estudio_vivo.js`: a equipe andando pelo estúdio, as falas, a comemoração e as surpresas
 - `src/vida.js`: a sua vida: salário, bens, tempo livre, família, saúde, acontecimentos e herdeiros
 - `src/casa.js`, `src/vida_ui.js`: o desenho da sua casa e as telas da vida
 - `src/historias.js`: o motor dos acontecimentos da vida: condições, efeitos, continuações, ritmo, habilidades, saúde e redes
@@ -84,6 +88,8 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `teste/textos.js`: joga 70 anos e procura textos quebrados
 - `teste/rumo.js`, `teste/tarde.js`, `teste/rumo.py`: vidas inteiras por outros caminhos, estúdio aberto tarde e as telas novas
 - `teste/amor.js`, `teste/amor.py`: vidas amorosas inteiras, no motor e na tela
+- `teste/avisos.js`, `teste/ritmo_cid.js`: contam quantas vezes por ano o jogo interrompe quem joga e em que ano cada fase da cidade chega
+- `teste/rua.py`: toca no que acontece na rua, nas surpresas e no sino
 - `teste/macaco.py`: aperta tudo ao acaso, procurando erro e texto quebrado
 - `teste/cenasE.py`, `teste/cenasW.py`, `teste/casa.py`, `teste/expr.py`, `teste/idades.py`: fotografam cenas, casa, expressões e idades
 
