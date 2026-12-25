@@ -28,7 +28,7 @@ O programa fica pronto no ramo `instalador-windows`: abra **My-Game-Studio-Corp.
 - O programa não tem assinatura digital paga. Na primeira vez, o Windows pode mostrar **O Windows protegeu o computador**: escolha **Mais informações** e **Executar assim mesmo**.
 - O progresso fica em `%LOCALAPPDATA%\My Game Studio Corp\jogo`, com uma cópia anterior de cada arquivo. Trocar o `.exe` por uma versão nova não apaga nada.
 - O código está em `windows/`. O fluxo **Montar para Windows** monta o programa, abre em um Windows de verdade, joga sozinho e só guarda o arquivo se tudo passar. As fotos do teste ficam no ramo quando a montagem não é do `main`.
-- Atalhos: Espaço pausa, 1 e 3 mudam o tempo, Q e E trocam de aba, V vai para a sua vida, C vai para a cidade, M abre o mapa do mundo, setas ou WASD andam no mapa, F11 é tela cheia. A lista está no menu do jogo.
+- Atalhos: Espaço pausa, 1 e 3 mudam o tempo, Q e E trocam de aba, V vai para a sua vida, C vai para a cidade, M abre o mapa do mundo, L abre as cartas, setas ou WASD andam no mapa, F11 é tela cheia. A lista está no menu do jogo.
 
 ## Levar o seu estúdio da página para o app
 
@@ -57,6 +57,13 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/rua_txt.js`: os 49 acontecimentos da rua, as 18 fases da cidade, as metas e as surpresas do estúdio e de casa, em texto simples. É aqui que se escrevem novos
 - `src/rua.js`, `src/rua_ui.js`: o motor e o desenho do que acontece no mapa da cidade
 - `src/estudio_vivo.js`: a equipe andando pelo estúdio, as falas, a comemoração e as surpresas
+- `src/correio_txt.js`: as cartas, em texto simples: 25 histórias que voltam ao longo dos anos, as cartas soltas, as pistas do gosto do público e os golpes. É aqui que se escrevem cartas novas
+- `src/correio.js`, `src/correio_ui.js`: quem escreve, quando, em que papel e com que letra, a resposta e o que ela muda, a caixa de correio, os selos, os desenhos e o mural
+- `src/gosto.js`: o gosto do público, que muda com a época e com o mundo
+- `src/salas.js`, `src/andar.js`: as 12 salas do estúdio, a rotina da equipe (férias, gripe, cursos, jornada) e o desenho do andar das salas
+- `src/frentes.js`: outras equipes com direção própria, motor da casa, publicadoras, teste com jogadores, defeitos depois do lançamento e encomendas
+- `src/estudio5_ui.js`: as telas de tudo isso
+- `src/novo15.js`: o que uma partida antiga ganha ao abrir na 5.2
 - `src/vida.js`: a sua vida: salário, bens, tempo livre, família, saúde, acontecimentos e herdeiros
 - `src/casa.js`, `src/vida_ui.js`: o desenho da sua casa e as telas da vida
 - `src/historias.js`: o motor dos acontecimentos da vida: condições, efeitos, continuações, ritmo, habilidades, saúde e redes
@@ -105,4 +112,4 @@ Para montar, com Python e Node: `python3 src/montar.py` dentro de `codigo-fonte`
 
 ## Fontes de letra
 
-Pixelify Sans, Instrument Sans e Silkscreen, todas com licença livre (OFL). Os textos das licenças estão em `app/src/main/assets/licencas/`.
+Pixelify Sans, Instrument Sans e Silkscreen, com licença livre (OFL). As letras das cartas são Indie Flower, Caveat, Kalam e Cedarville Cursive (OFL), e Schoolbell e Special Elite (Apache 2.0). Os textos das licenças estão em `app/src/main/assets/licencas/`.

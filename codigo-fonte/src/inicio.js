@@ -49,5 +49,5 @@ const INI={
  reinicia2(){sfx('award');abrir(S.studio,S.mode||'classico',marcaDe(S))},
  desfazer(){if(duas())return;const a=rd(BKEY);if(!a)return;const b=feitos()?S:null;keep();S=G.up(a);wr(BKEY,b);remote=null;canSync=!!ref;store();ir('titulo');toast(`${S.studio} está de volta.`)},
  antigas(){open(`<h2>Empresas que você já teve</h2><div>${M.runs.map((r,i)=>`<div class="li"><b class="pos num">${i+1}</b><div><h3>${esc(r.studio)}</h3><small>${MODE[r.mode]?.n||'Clássico'}${r.cola?' com cola':''}, até ${r.y}. ${r.best?`Melhor jogo: ${esc(r.best.n)}, ${d1(r.best.s)}`:''}</small></div><b class="fx num">${r.pts.toLocaleString('pt-BR')}</b></div>`).join('')}</div><button class="b" data-a="x">Fechar</button>`)},
- opcoes(){opcoes()},fora(){fora=!fora;bgKey='';paint()},vista(){if(fora)fora=false;else O.vista=O.vista==='lado'?'cima':'lado';wr(OKEY,O);bgKey='';paint()}};
+ opcoes(){opcoes()},fora(){fora=!fora;bgKey='';paint()},vista(){if(fora)fora=false;else O.vista={cima:S&&!S.sem?'salas':'lado',salas:'lado',lado:'cima'}[O.vista]||'cima';wr(OKEY,O);bgKey='';paint()}};
 const pick2=a=>a[Math.floor(Math.random()*a.length)],lerMarca=()=>{if($('sem'))semMu=$('sem').value;if($('nm'))studioName=$('nm').value;if($('lema')&&B)B.l=$('lema').value};

@@ -8,7 +8,7 @@ const clima=(a,b,t)=>GM[a]+(b?GM[b]:'')+(t?TH[t].m:''),bate=(m,c)=>[...m].filter
 // 0 a 1: metade vem de o estilo combinar com gênero e tema (pesa mais onde há mais fichas), metade das receitas
 function estilos(d){const e=d.est;if(!e)return{v:.5,a:[],r:[]};const c=clima(d.genre,d.genre2,d.theme),r=rcPares(e),a=AX.map((k,n)=>{const m=bate(ST[k].o[e[k]][1],c);return[k,e[k],m,(.15+.04*d.focus[n])*m/2]});return{v:.6*a.reduce((p,q)=>p+q[3],0)+.4*Math.min(1,r.length/2),a,r}}
 /* fases 2 e 3 */
-const fv=(d,n)=>[...FI[d.genre][n-2]].map((x,i)=>+x*(d.genre2?.6:1)+(d.genre2?+FI[d.genre2][n-2][i]*.4:0));
+const fv=(d,n)=>[...FI[d.genre][n-2]].map((x,i)=>{const v=+x*(d.genre2?.6:1)+(d.genre2?+FI[d.genre2][n-2][i]*.4:0),a=d.gv?K.indexOf(FA[n].o[i][1]):-1;return a<0?v:a===d.gv.m?Math.min(2,v+.7):a===d.gv.n?Math.max(0,v-.5):v});
 const faseQ=(d,n)=>{const p=d.fa?.[n];if(!p)return .5;const v=fv(d,n),o=v.slice().sort((a,b)=>b-a);return(v[p[0]]+v[p[1]])/(o[0]+o[1])};
 function fase(S,n,p){const d=S.dev;if(!d)return'';(d.fa=d.fa||{})[n]=p;for(const i of p){const k=K.indexOf(FA[n].o[i][1]);d.pts[k]*=1.05}const q=faseQ(d,n);if(q>.95){d.hype+=4;return'A equipe saiu da reunião animada.'}return q<.4?'Alguém da equipe torceu o nariz, mas vamos em frente.':'Decidido. Todo mundo voltou para a mesa.'}
 /* preço: r é a relação com o preço de referência; v é quanto o público acha que vale */
@@ -40,13 +40,18 @@ const PESQ=4;function pesquisar(S,t){if(S.rp<PESQ)return;S.rp-=PESQ;for(const g 
 
 /* ---------- mais vida para jogos antigos ---------- */
 const parte1=(S,g)=>S.games.filter(x=>(x.root||x.name)===(g.root||g.name));
-const OPS={exp:{n:'Fazer uma expansão',d:'Fases novas para quem já tem o jogo.',c:(S,g)=>Math.round(SZ[g.size].c*.3/100)*100+200,w:g=>4+g.size*2,if:(S,g)=>g.score>=6&&S.week-g.wk>=6&&S.week-g.wk<130},
+const OPS={pat:{n:'Corrigir os defeitos',d:'Uma versão limpa para quem já comprou e para quem ainda vai comprar.',c:(S,g)=>Math.round(260*sc(S)*(1+g.size)/50)*50,w:g=>1+g.size,if:(S,g)=>g.bv>2&&S.week-g.wk<120,mx:3},
+ att:{n:'Lançar atualização grátis',d:'Coisa nova para todo mundo que tem o jogo. Os fãs contam para os amigos.',c:(S,g)=>Math.round(SZ[g.size].c*.16/100)*100+300*sc(S),w:g=>3+g.size*2,if:(S,g)=>yf(S)>=2006&&g.score>=6.5&&S.week-g.wk>=8&&S.week-g.wk<230,mx:3},
+ exp:{n:'Fazer uma expansão',d:'Fases novas para quem já tem o jogo.',c:(S,g)=>Math.round(SZ[g.size].c*.3/100)*100+200,w:g=>4+g.size*2,if:(S,g)=>g.score>=6&&S.week-g.wk>=6&&S.week-g.wk<130},
  eco:{n:'Lançar edição econômica',d:'O mesmo jogo, mais barato, para quem ficou esperando.',c:S=>150*sc(S),w:()=>1,if:(S,g)=>S.week-g.wk>=40&&S.week-g.wk<480&&g.score>=4},
  rem:{n:'Refazer com gráficos atuais',d:'Um clássico de volta, para os fãs antigos e para os filhos deles.',c:(S,g)=>Math.round(SZ[g.size].c*.7/100)*100+400,w:g=>7+g.size*3,if:(S,g)=>g.score>=7&&S.week-g.wk>=480},
  col:{n:'Lançar coletânea da série',d:'Todos os jogos da série em uma caixa só.',c:S=>500*sc(S),w:()=>3,if:(S,g)=>g.part===1&&parte1(S,g).length>2}};
-const opsDe=(S,g)=>Object.keys(OPS).filter(k=>!(g.ops||[]).includes(k)&&OPS[k].if(S,g));
-function op(S,g,k){const c=OPS[k].c(S,g);if(S.cash<c||busy(S)||!opsDe(S,g).includes(k))return;S.cash-=c;g.spent+=c;const w=OPS[k].w(g);S.port={k,name:g.name,wk:g.wk,left:w,tot:w}}
-function opDone(S,p,g){(g.ops=g.ops||[]).push(p.k);const q=g.score/10,y=yf(S);let tot=0,net=SZ[g.size].p*.62,nm=g.name;
+const opsDe=(S,g)=>Object.keys(OPS).filter(k=>(g.ops||[]).filter(x=>x===k).length<(OPS[k].mx||1)&&OPS[k].if(S,g));
+function op(S,g,k){const c=OPS[k].c(S,g);if(S.cash<c||busy(S)||!opsDe(S,g).includes(k))return;S.cash-=c;g.spent+=c;const w=Math.max(1,Math.round(OPS[k].w(g)*(k==='pat'?1-Math.min(.6,salX(S,'pat')):1)));S.port={k,name:g.name,wk:g.wk,left:w,tot:w}}
+function opDone(S,p,g){(g.ops=g.ops||[]).push(p.k);
+ if(p.k==='pat'){const b=g.bv||0;g.bv=0;for(const s of S.sales)if(s.wk===g.wk&&s.name===g.name)s.fd=Math.min(1.08,(s.fd||1)+(1-(s.fd||1))*.8+.06);S.fans+=Math.round(sc(S)*b*4+g.units*.002);const t=`${g.name} está sem defeitos. Quem jogava agradeceu.`;news(S,t);S.pend.push({t:'toast',a:'est',d:t});return}
+ if(p.k==='att'){const q=g.score/10;S.fans=Math.round(S.fans*(1+.012*q)+60*sc(S)*q);sell(S,g.name,g.wk,(g.units*.08+vf(S)*q*.03)*rnd(.9,1.15),SZ[g.size].p*.6);const e=S.series[g.root||g.name];if(e&&!e.ended)e.fans=Math.round((e.fans||0)*1.12);const t=`${g.name} ganhou uma atualização grátis.`;news(S,t);S.pend.push({t:'toast',a:'est',d:t});return}
+ const q=g.score/10,y=yf(S);let tot=0,net=SZ[g.size].p*.62,nm=g.name;
  if(p.k==='exp'){tot=g.units*.25*q+vf(S)*q*.05;net*=.5;nm+=': expansão'}
  if(p.k==='eco'){tot=g.units*.22;net*=.4;nm+=', edição econômica'}
  if(p.k==='rem'){const b=Math.max(...plats(S).filter(k=>!PL[k].mob).map(k=>base(k,y)));tot=(b*1000*(.0014+.031*q**3.3)*SZ[g.size].m*.4+vf(S)*q*.12);nm+=', nova versão'}
@@ -59,8 +64,8 @@ const nivelImp=S=>S.imp+Math.log10(S.fans+1)*7>=62?3:S.imp+Math.log10(S.fans+1)*
 const VE=S=>{const y=yf(S);return[['Fanzine da Escola','fanzine'],[y<2006?'Joga Mais':'Portal Pixel','revista'],[y<2014?'Fliperama TV':'Canal do Zeca','programa de TV'],['Press Start World','imprensa mundial']].map((v,i)=>i===2&&y>=2014?[v[0],'canal']:i===1&&y>=2006?[v[0],'site']:v)[nivelImp(S)]};
 // efeitos: h expectativa, f fãs, i imprensa, g gás, r ideias. Cada resposta: texto, efeitos, reação, manchete
 const IV={
- foco:{w:'dev',mk:S=>{const id=ideal(S.dev.genre,S.dev.genre2),p=[];for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b&&Math.abs(id[a]-id[b])>1)p.push([a,b]);return p.length?pick(p):null},q:(S,v)=>`Em um jogo de ${low(S.dev.genre,S.dev.genre2,S.dev.theme)}, o que pesa mais: ${KN[K[v[0]]]} ou ${KN[K[v[1]]]}?`,
-  o:(S,v)=>{const id=ideal(S.dev.genre,S.dev.genre2),a=(i,j)=>{const n=KN[K[i]],N=n[0].toUpperCase()+n.slice(1);return id[i]>id[j]?[N+', sem dúvida',{h:10,i:3,l:1},'Quem entende do assunto concordou. A equipe também aprendeu com a conversa.',`${N} em primeiro lugar, diz o ${S.studio}`]:[N+', sem dúvida',{h:-4,i:-2},'Ficou um silêncio estranho no estúdio.',`${N}? Fãs discordam do ${S.studio}`]};return[a(v[0],v[1]),a(v[1],v[0]),['As duas coisas, sempre',{h:2},'Resposta segura. Ninguém anotou.',`${S.studio} promete equilíbrio`]]}},
+ foco:{w:'dev',mk:S=>{const id=S.dev.gi||ideal(S.dev.genre,S.dev.genre2,S),p=[];for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b&&Math.abs(id[a]-id[b])>1)p.push([a,b]);return p.length?pick(p):null},q:(S,v)=>`Em um jogo de ${low(S.dev.genre,S.dev.genre2,S.dev.theme)}, o que pesa mais: ${KN[K[v[0]]]} ou ${KN[K[v[1]]]}?`,
+  o:(S,v)=>{const id=S.dev.gi||ideal(S.dev.genre,S.dev.genre2,S),a=(i,j)=>{const n=KN[K[i]],N=n[0].toUpperCase()+n.slice(1);return id[i]>id[j]?[N+', sem dúvida',{h:10,i:3,l:1},'Quem entende do assunto concordou. A equipe também aprendeu com a conversa.',`${N} em primeiro lugar, diz o ${S.studio}`]:[N+', sem dúvida',{h:-4,i:-2},'Ficou um silêncio estranho no estúdio.',`${N}? Fãs discordam do ${S.studio}`]};return[a(v[0],v[1]),a(v[1],v[0]),['As duas coisas, sempre',{h:2},'Resposta segura. Ninguém anotou.',`${S.studio} promete equilíbrio`]]}},
  nota:{w:'dev',q:S=>`Que nota ${S.dev.name} vai levar?`,o:S=>[['De 8,5 para cima. Pode anotar',{h:15,ap:1},'Foi sublinhado duas vezes.',`“Vai passar de 8,5”, garante o ${S.studio}`],['A que os jogadores quiserem dar',{h:5,f:40,i:3},'Um sorriso e uma resposta honesta.',`${S.studio}: quem dá a nota é o público`],['A gente nem lê as notas',{f:70,h:3,i:-4},'O jornalista riu de nervoso.',`${S.studio} não quer saber de nota`]]},
  preco:{w:'dev',q:()=>'E quanto vai custar?',o:S=>[['Barato. Palavra de honra',{h:9,pb:1},'Alguém gritou “boa!” no fundo da sala.',`${S.dev.name} vai ser barato, promete o ${S.studio}`],['Um preço justo',{h:3,i:2},'Anotado.',`Preço justo para ${S.dev.name}`],['Não vai ser pouco, e vai valer',{h:6,f:-20},'A sobrancelha subiu.',`Prepare o bolso para ${S.dev.name}`]]},
  parece:{w:'dev',mk:S=>pick(HITS.filter(h=>{const t=h.y+h.m/12;return t<yf(S)&&t>yf(S)-6&&(h.g===S.dev.genre||h.g2===S.dev.genre)}))||null,q:(S,v)=>`Dizem que o seu jogo lembra ${v.n}. Lembra?`,o:(S,v)=>[['É inspiração, com orgulho',{h:6,i:5},'Honestidade rende uma página inteira.',`${v.n} inspirou ${S.dev.name}`],['O nosso é melhor',{h:13,i:-4,f:-15},'Os fãs do outro jogo também leram.',`“Melhor que ${v.n}”, provoca o ${S.studio}`],['Nunca joguei',{h:2,f:40,i:-1},'Ninguém acreditou. Todo mundo riu.',`${S.studio} nunca ouviu falar de ${v.n}`]]},
@@ -122,7 +127,7 @@ function mesNovo(S,y,m){
  if(m===2&&S.week>40&&recentes(S,60).length)S.pend.push({t:'fest'});
  if(m===5&&y>=1995&&S.games.length)S.pend.push({t:'feira'});
  if(m===8&&S.week>90&&recentes(S,290).length>2)copa(S)}
-function semana(S){const c=chart(S)[0];if(c?.mine){const s=S.sales.find(s=>s.name===c.n),g=s&&S.games.find(g=>g.wk===s.wk&&g.name===s.name);if(g&&!g.top){g.top=1;{const p=S.staff.find(p=>p.m?.so==='grande');if(p)realiza(S,p,`viu ${g.name} chegar ao primeiro lugar das paradas`)}S.topo++;S.rp+=4;news(S,`${g.name} chegou ao primeiro lugar das paradas.`);S.pend.push({t:'toast',a:'est',i:1,d:`${g.name} é o jogo mais vendido do país. Mais 4 ideias.`})}}
+function semana(S){const c=chart(S)[0];if(c?.mine){const s=S.sales.find(s=>s.name===c.n),g=s&&S.games.find(g=>g.wk===s.wk&&g.name===s.name);if(g&&!g.top){g.top=1;{const p=S.staff.find(p=>p.m?.so==='grande');if(p)realiza(S,p,`viu ${g.name} chegar ao primeiro lugar das paradas`)}S.topo++;S.rp+=4;news(S,`${g.name} chegou ao primeiro lugar das paradas.`);S.pend.push({t:'toast',a:'est',i:+(!g.fr||S.topo<2),d:`${g.name} é o jogo mais vendido do país. Mais 4 ideias.`})}}
  if(S.tt&&S.week>=S.tt.z)S.tt=null;if(!S.tt&&S.week>50&&R()<.013){S.tt={t:pick(Object.keys(TH)),z:S.week+40};const t=`Assunto do momento: ${TH[S.tt.t].n.toLowerCase()}. Jogos com esse tema vendem mais.`;news(S,t);S.pend.push({t:'toast',d:t})}
  metasAno(S);
  const d=S.dev;if(d&&!d.ready&&!d.ent&&d.wk===Math.round(d.tot*.5)&&S.week>=(S.flags.ent||0)&&S.week>12&&R()<.5){d.ent=1;entrevista(S,'dev')}}
