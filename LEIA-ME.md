@@ -39,6 +39,23 @@ Vale para o celular e para o Windows.
 1. Na página do jogo: botão de menu, **Levar para outro aparelho**, **Copiar o código**.
 2. No app: **Trazer um estúdio de outro aparelho**, cole e confirme.
 
+## Idiomas
+
+O jogo é escrito em português e tem uma versão completa em inglês. A pessoa escolhe na tela inicial, em **Opções** ou no menu, e a partida continua. Na primeira vez, vale o idioma do aparelho. Os endereços com `#pt` e `#en` no fim já abrem no idioma certo.
+
+- `codigo-fonte/idiomas/en/*.tsv`: as traduções, um arquivo por parte do jogo, com o original e o inglês separados por uma tabulação
+- `codigo-fonte/idiomas/en/_codigo.js`: palavras soltas, trechos de código que mudam em inglês (datas, números, ordem das palavras) e os rótulos fixos da página
+- `src/arranque.js`: escolhe o idioma e aplica o pacote antes de o jogo começar
+
+Quando um texto em português muda ou nasce, `montar.py` avisa o que ficou sem tradução. O caminho, dentro de `codigo-fonte/idiomas`:
+
+1. `node mostra.js vida` lista, com um número, o que falta traduzir em `vida.js`
+2. Escreva em um arquivo uma linha por texto, no formato `número|English text`, com os mesmos `§0`, `§1` do original
+3. `node guarda.js vida arquivo.txt 0` confere e guarda
+4. `node limpa.js` tira as traduções que não são mais usadas
+
+Para conferir: `python3 teste/idioma.py` troca de idioma no navegador, `python3 teste/ingles.py 1 600` aperta botões ao acaso em inglês, e `node -r ./teste/ingles.js teste/vida.js` roda qualquer teste de regras em inglês e mostra o português que sobrou.
+
 ## Mudar o jogo
 
 O código fica em `codigo-fonte/`, separado em partes:

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- inglês para os outros idiomas; o português está em values-pt -->
 <resources>
-    <string name="app_name">My Game Studio Corp</string>
-    <string name="arquivo_salvo">Arquivo salvo.</string>
-    <string name="arquivo_erro">Não deu para abrir ou salvar o arquivo.</string>
-    <string name="sem_navegador">Não há navegador para abrir o trailer.</string>
+    <string name="app_name" translatable="false">My Game Studio Corp</string>
+    <string name="arquivo_salvo">File saved.</string>
+    <string name="arquivo_erro">The file couldn’t be opened or saved.</string>
+    <string name="sem_navegador">There is no browser to open the trailer.</string>
 </resources>

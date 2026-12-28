@@ -138,7 +138,7 @@ const REAL={
  morre:(S,f,b,A)=>{if(!b){A.mo=year(S);crG(S,`${A.n} ${A.u} partiu, aos ${idG(S,A)} anos`,'morre',A.c,1)}},
  casaAB:(S,f,b,A)=>{const B=pG(S,f.B),q=botG(S,B);A.ca=f.B;if(B)B.ca=A.i;if(b?.m&&q?.m){junto(b,q,40);b.m.par=q.id;q.m.par=b.id}if(B)crG(S,`${nomeG(S,A)} e ${nomeG(S,B)} se casaram`,'casa',A.c,1)},
  zB:(S,f)=>usaLug(S,f.z,f.zb,pG(S,f.B)),zN:(S,f)=>{if(f.z!==null)usaLug(S,f.z,Math.max(0,LUG[mundo(S).lu[f.z].k].u.findIndex(u=>u[2]==='g')),null)},
- pre:(S,f,b,A,p)=>{if(!S.cid||f.z===null)return;const w=mundo(S),L=LUG[w.lu[f.z].k],u=S.mu.z[f.z]?.u??f.zb??0,t=TPB[L.u[u][2]][S.cid.era?0:1],o=poe(S,t);if(o){o.n=cap1(L.n.replace(/^(o|a|os|as) /,''));cron(S,`${cap1(L.n)} agora faz parte da vida da cidade`,'marco')}},
+ pre:(S,f,b,A,p)=>{if(!S.cid||f.z===null)return;const w=mundo(S),L=LUG[w.lu[f.z].k],u=S.mu.z[f.z]?.u??f.zb??0,t=TPB[L.u[u][2]][S.cid.era?0:1],o=poe(S,t);if(o){o.n=cap1(L.n.replace(/^(o|a|os|as|the) /,''));cron(S,`${cap1(L.n)} agora faz parte da vida da cidade`,'marco')}},
  volt:(S,f,b,A)=>{S.mu.ec.push({w:S.week+Math.round(rnd(3,9)*48),y:year(S),A:A.i,vt:1})}};
 /* tudo o que uma resposta move: o fio, você, quem está perto e o mundo */
 function aplMu(S,f,l,p,o){const m=S.mu,v=S.vi,A=f&&pG(S,f.A),B=f&&pG(S,f.B),b=A&&botG(S,A),ar=p.ar,c=S.cid,tx=o.ec?'Você '+o.ec:'';let dc=0;

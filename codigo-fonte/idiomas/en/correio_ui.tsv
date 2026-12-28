@@ -1,0 +1,122 @@
+E-mail	Email
+Mensagem	Message
+Recado em luz	Message in light
+Cartão-postal	Postcard
+Convite	Invitation
+Bilhete	Note
+Carta	Letter
+§0 de §1 de §2	§1 §0, §2
+março	March
+Sem remetente	No sender
+nenhum lugar	nowhere
+eu e a enfermeira	the nurse and me
+eu e o bicho	my pet and me
+meu jogo	my game
+para vocês	for you
+a última porta	the last door
+eu e meu bicho	me and my pet
+fase 9 (é justa!!)	level 9 (it’s fair!!)
+7º TIJOLO	7th BRICK
+MEU JOGO	MY GAME
+não dobrar	do not fold
+versão §0, a boa	version §0, the good one
+(está na pasta certa)	(it’s in the right folder)
+TESTE 3	TEST 3
+NÃO VENDER	NOT FOR SALE
+para jogar	to play
+para guardar	to keep
+para olhar	to look at
+restam três perguntas	three questions left
+Doeu.	It hurt.
+CÃO?	DOG?
+fase 5	level 5
+quem viu?	who saw it?
+a porta	the door
+EU VI TUDO	I SAW IT ALL
+DE BAIXO	FROM BELOW
+340 páginas, com índice	340 pages, with an index
+Defeitos:	Bugs:
+IDEIA Nº	IDEA No.
+URGENTE	URGENT
+SIGILOSO	CONFIDENTIAL
+OFICIAL	OFFICIAL
+Lembrança de §0	Greetings from §0
+Caixa de correio	Mailbox
+cartas novas	new letters
+carta nova	new letter
+Vocês já responderam a §0.	You’ve already answered §0.
+Ninguém tem pressa. Leia quando quiser.	No hurry. Read them whenever you like.
+Todas	All
+Sem resposta§0	Unanswered§0
+Mural §0 de §1	Board §0 of §1
+Pistas	Clues
+. Respondida	. Answered
+. Ficou sem resposta	. Left unanswered
+O mural está vazio. As cartas que você colar aqui aparecem na parede do estúdio e animam a equipe.	The board is empty. The letters you pin here show up on the studio wall and cheer up the team.
+Nenhuma pista guardada. Quando o gosto de um público muda, alguém escreve.	No clues saved. When an audience’s taste changes, someone writes.
+Nada aqui.	Nothing here.
+§0ª carta desde §1	Letter #§0 since §1
+§0, da §1	§0, from §1
+Correio eletrônico	Electronic mail
+Mensagem recebida	Message received
+De	From
+Para	To
+Data	Date
+§0 §1 pessoas curtiram	§0 §1 people liked it
+Cartão-postal de §0	Postcard from §0
+Um desenho	A drawing
+Uma foto	A photo
+Um mapa	A map
+Um jogo feito em casa	A homemade game
+A cópia de teste	The test copy
+Uma foto das três cópias	A photo of the three copies
+31 cartas menores	31 smaller letters
+Um pedaço de giz	A piece of chalk
+Um bolo	A cake
+Selos de presente	Stamps as a present
+O esquema com barbante	The diagram with string
+O livro	The book
+Uma pedrinha	A little stone
+A lista de defeitos	The list of bugs
+O envelope lacrado	The sealed envelope
+O carimbo da ideia	The idea’s stamp
+Três carimbos	Three stamps
+Ninguém sabe quem mandou	Nobody knows who sent it
+Em §0, você respondeu: “§1”.	In §0, you answered: “§1”.
+O que veio junto	What came with it
+A pista	The clue
+O gosto já mudou de novo desde esta carta.	Taste has changed again since this letter.
+O que fazer?	What to do?
+Como você responde?	How do you answer?
+§0 Chance de dar certo: §1%	§0 Chance of working: §1%
+<p class="mut">Esta carta ficou sem resposta.</p>	<p class="mut">This letter was left unanswered.</p>
+Você respondeu	You answered
+Tirar do mural	Take off the board
+Colar no mural	Pin on the board
+Mural cheio	Board full
+Ver a letra original	See the original handwriting
+Letra simples	Plain lettering
+Abrir a próxima carta	Open the next letter
+<button class="b" data-a="x">Voltar ao jogo</button>	<button class="b" data-a="x">Back to the game</button>
+<button class="lnkb" data-a="x">Responder depois</button>	<button class="lnkb" data-a="x">Answer later</button>
+Caixa de correio, §0 §1	Mailbox, §0 §1
+§0 cartas novas	§0 new letters
+Carta nova	New letter
+Uma carta sem remetente	A letter with no sender
+§0, de §1	§0, from §1
+Chegou uma caixa de correio	A mailbox has arrived
+As cartas agora esperam em uma caixa, com papel, letra e selo. Você lê quando quiser. Quem escreve lembra do que você respondeu, e volta anos depois.	Letters now wait in a mailbox, with paper, handwriting and stamps. You read them whenever you like. The people who write remember what you answered, and come back years later.
+O estúdio também cresceu: dá para montar salas, criar outras equipes, fazer o seu próprio motor e trabalhar com publicadoras. E o gosto do público muda com o tempo, de um jeito diferente em cada mundo.	The studio has grown too: you can build rooms, create other teams, make your own engine and work with publishers. And the audience’s taste changes over time, in a different way in each world.
+Abrir as cartas	Open the letters
+Carta crianca	Carta crianca
+Carta jovem	Carta jovem
+Carta corrida	Carta corrida
+Carta firme	Carta firme
+Carta antiga	Carta antiga
+Carta maquina	Carta maquina
+moveTo	moveTo
+lineTo	lineTo
+zé	zé
+style="font-family:'§0',cursive"	style="font-family:'§0',cursive"
+papel §0 l-§1	papel §0 l-§1
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px"><path fill="#d8452b" d="M12 21S3 14.500 3 8.500A4.800 4.800 0 0 1 12 6a4.800 4.800 0 0 1 9 2.500C21 14.500 12 21 12 21z"/></svg>	<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px"><path fill="#d8452b" d="M12 21S3 14.500 3 8.500A4.800 4.800 0 0 1 12 6a4.800 4.800 0 0 1 9 2.500C21 14.500 12 21 12 21z"/></svg>

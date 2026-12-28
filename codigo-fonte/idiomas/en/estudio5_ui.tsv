@@ -1,0 +1,166 @@
+Pessoas	People
+Salas	Rooms
+Equipes	Teams
+Diário	Diary
+Decisões	Decisions
+sala montada	room built
+salas montadas	rooms built
+espaço livre	free space
+espaços livres	free spaces
+nenhum espaço livre	no free space
+ §0: §1 espaços.	 §0: §1 spaces.
+<button class="b q" data-a="slver">Ver o andar das salas</button>	<button class="b q" data-a="slver">See the floor with the rooms</button>
+Uma sala melhora uma parte dos jogos ou da vida da equipe. Você escolhe qual, e de que jeito. O espaço é pouco: escolher uma é deixar outra para depois.	A room improves one part of the games or of the team’s life. You choose which, and how. Space is limited: choosing one means leaving another for later.
+O que montar aqui?	What to build here?
+<small class="mut">Para montar outra, mude de sede ou desmonte uma. Desmontar devolve 30% do que você gastou.</small>	<small class="mut">To build another, move to a new headquarters or take one down. Taking one down returns 30% of what you spent.</small>
+<small class="mut">A garagem só tem lugar para uma.</small>	<small class="mut">The garage only has room for one.</small>
+Nível §0 de 3	Level §0 of 3
+§0 Nível §1 de 3	§0 Level §1 of 3
+De que jeito?	In what way?
+<p class="mut">Esta sala já é a melhor que dá para ter.</p>	<p class="mut">This room is already the best it can be.</p>
+No máximo	At maximum
+Levar ao nível §0: §1	Take to level §0: §1
+Montar: §0	Build: §0
+Você tem §0.	You have §0.
+Desmontar	Take down
+A equipe resolve o resto. Férias, gripe e curso aparecem no diário, sem parar o jogo.	The team handles the rest. Vacations, flu and courses show up in the diary, without stopping the game.
+Fora do estúdio agora	Away from the studio now
+volta em §0	back in §0
+<small>Todo mundo está aqui esta semana.</small>	<small>Everyone is here this week.</small>
+<p class="mut">Contrate alguém para ter uma rotina.</p>	<p class="mut">Hire someone to have a routine.</p>
+Férias	Vacations
+Jornada	Working hours
+Cursos fora, por §0 cada	Outside courses, for §0 each
+§0, com §1 na direção	§0, directed by §1
+ninguém	nobody
+Levando §0 para §1	Taking §0 to §1
+outro aparelho	another device
+Pensando no próximo trabalho	Thinking about the next job
+A equipe principal é a sua: §0. As outras têm alguém na direção, que decide o que fazer.	The main team is yours: §0. The others have someone in charge, who decides what to do.
+Criar outra equipe	Create another team
+Dá para ter até §0. Quem vai para outra equipe deixa de trabalhar nos seus jogos.	You can have up to §0. Whoever goes to another team stops working on your games.
+<p class="mut">Para criar outra equipe, contrate mais gente. Precisa de ao menos duas pessoas livres.</p>	<p class="mut">To create another team, hire more people. It takes at least two free people.</p>
+Este lugar comporta §0 além da sua.	This place fits §0 besides yours.
+<p class="mut">Quando o estúdio ocupar um andar inteiro, dá para montar uma segunda equipe, que trabalha ao mesmo tempo que a sua.</p>	<p class="mut">When the studio takes over a whole floor, you can set up a second team, working at the same time as yours.</p>
+Outra equipe	Another team
+Quem dirige?	Who directs?
+Direção alta e jeito para liderar tiram mais da equipe.	High direction and a knack for leading get more out of the team.
+Direção §0	Direction §0
+Quem vai junto?	Who goes along?
+O que essa equipe faz?	What does this team do?
+Quanto do caixa pode gastar?	How much of the cash can it spend?
+Criar a equipe	Create the team
+Quem está nela	Who is in it
+Na direção	In charge
+Trazer da equipe principal	Bring from the main team
+Trazer	Bring
+O que já fez	What it has done
+Desfazer a equipe	Dissolve the team
+Vaga-lume	Firefly
+Obra-prima	Masterpiece
+Muito bom	Very good
+Bom começo	A good start
+Gambiarra com nome	A patch-up with a name
+Motor da casa, versão §0	In-house engine, version §0
+§0, usado em §1.	§0, used in §1.
+Quanto ainda é moderno	How modern it still is
+Perde um pouco da força a cada ano. Uma versão nova devolve tudo.	It loses some strength every year. A new version restores it all.
+O motor da casa	The in-house engine
+Um motor é a parte que todos os seus jogos dividem. Com ele, os projetos acabam mais cedo, saem com menos defeitos e ficam melhores em duas áreas que você escolhe.	An engine is the part all your games share. With it, projects finish sooner, come out with fewer bugs and get better in two areas you choose.
+A equipe está fazendo o §0. Faltam §1.	The team is making §0. §1 to go.
+A equipe está ocupada agora	The team is busy right now
+Fazer a próxima versão	Make the next version
+Criar o motor	Create the engine
+Aluguel para outros estúdios	Licensing to other studios
+Alugar	License it
+Dinheiro todo mês. Os rivais melhoram um pouco	Money every month. Rivals get a little better
+Só para nós	Just for us
+Ninguém mais usa	Nobody else uses it
+Rende §0 por mês.	Earns §0 a month.
+Ninguém alugou ainda. Motor bom e moderno chama gente.	Nobody has licensed it yet. A good, modern engine attracts people.
+Já rendeu §0.	It has earned §0 so far.
+Nome do motor	Engine name
+Em que ele é melhor?	What is it best at?
+Escolha duas áreas.	Choose two areas.
+Melhora com programação em nível alto, técnicas pesquisadas, bancada de pesquisa e jogos feitos com o motor antigo.	It gets better with high-level programming, researched techniques, a research bench and games made with the old engine.
+São §0 semanas sem fazer jogos.§1	It takes §0 weeks without making games.§1
+Começar: §0	Start: §0
+Gosto do público	Audience taste
+O que cada público espera muda de tempos em tempos, e muda de um jeito diferente em cada mundo. Cartas, testes e jogos novos mostram para onde foi.	What each audience expects changes from time to time, and changes differently in each world. Letters, playtests and new games show where it went.
+As regiões deste mundo adoram	The regions of this world love
+Jogos assim vendem até §0% mais por aqui.	Games like these sell up to §0% more around here.
+Você ainda não sabe o que este público anda querendo.	You don’t know yet what this audience has been wanting.
+<b class="fx pos2">Completo</b>	<b class="fx pos2">Complete</b>
+<p class="mut">Lance um jogo para começar a conhecer o seu público.</p>	<p class="mut">Release a game to start getting to know your audience.</p>
+O gosto deste público agora	This audience’s taste now
+Pode ter mudado desde o último jogo	It may have changed since the last game
+Ninguém contou ainda	Nobody has told you yet
+Pesquisar: §0 ideias	Research: §0 ideas
+Mostrar §0 para alguém	Show §0 to someone
+Só dá para fazer um teste por jogo. Escolha quem vai sentar na cadeira.	You can only run one playtest per game. Choose who will sit in the chair.
+ Custa §0.	 Costs §0.
+Faltou	Missing
+Faltaram	Missing
+O equilíbrio agradou. Ninguém pediu para mudar nada.	People liked the balance. Nobody asked to change anything.
+Amigos e parentes jogaram	Friends and relatives played
+O público jogou	The audience played
+O relatório chegou	The report arrived
+O que mais se ouviu	What was heard the most
+O seu primo disse que é o melhor jogo do mundo. Ele diz isso de todos.	Your cousin said it’s the best game in the world. He says that about all of them.
+A sua tia perguntou onde estava o jogo. Era aquilo.	Your aunt asked where the game was. That was it.
+Um amigo jogou calado por uma hora e pediu água.	A friend played in silence for an hour and asked for water.
+Quarenta páginas, com fotos dos defeitos e uma seta para cada um.	Forty pages, with pictures of the bugs and an arrow for each one.
+nota, se saísse assim	score, if released like this
+defeitos achados	bugs found
+troca de foco	focus change
+trocas de foco	focus changes
+Tire uma ficha de um lado e coloque no outro. Vale para as semanas que faltam.	Take a point from one side and put it on the other. Applies to the remaining weeks.
+Tirar de §0	Take from §0
+Colocar em §0	Put in §0
+O foco mudou. A equipe já sabe.	The focus changed. The team already knows.
+Paga na entrega, e a equipe treina enquanto trabalha.	Pays on delivery, and the team practices while working.
+§0, em §1 semanas. Treina §2.	§0, in §1 weeks. Trains §2.
+Quem publica: §0	Publisher: §0
+por conta própria	self-published
+A série é da §0, pelo contrato. Sem eles, só comprando de volta.	The series belongs to §0, by contract. Without them, you’d have to buy it back.
+Comprar a série de volta: §0	Buy the series back: §0
+Por conta própria	Self-publish
+Tudo o que vender é de vocês.	Everything it sells is yours.
+Adianta §0.	Advances §0.
+ Fica com §0% das vendas, vende §1% mais e espera §2 em até §3 semanas.§4	 Keeps §0% of sales, sells §1% more and expects §2 within §3 weeks.§4
+qualquer nota	any score
+ Se virar série, a série é deles.	 If it becomes a series, the series is theirs.
+Motor: §0	Engine: §0
+feito do zero	built from scratch
+§0. Termina antes e com menos defeitos.	§0. Finishes sooner and with fewer bugs.
+Alugar o motor da §0	License §0’s engine
++§0 em tudo. Eles ficam com §1 das vendas.	+§0 in everything. They keep §1 of sales.
+Feito do zero	Built from scratch
+Do jeito de sempre.	The usual way.
+§0 §1 para o prazo	§0 §1 until the deadline
+o prazo é esta semana	the deadline is this week
+prazo vencido há §0	deadline passed §0 ago
+Equipe principal	Main team
+Voltou de férias há pouco	Back from vacation recently
+Sem férias há §0	No vacation for §0
+Dar três semanas de férias agora	Give three weeks of vacation now
+Os jogadores acharam	Players found
+Ficaram para trás	Left behind:
+, e estão reclamando	, and they’re complaining
+Enquanto não corrigir, vende menos a cada semana.	Until you fix it, it sells less every week.
+Uma correção ainda agrada quem comprou.	A fix still pleases those who bought it.
+§0 defeitos achados.	§0 bugs found.
+Publicado pela §0	Published by §0
+Feito pela §0	Made by §0
+Você mandou tirar férias	You sent me on vacation
+Devolve §0. Confirmar?	Returns §0. Confirm?
+A equipe voltou, e o jogo dela agora é seu.	The team is back, and their game is now yours.
+A equipe voltou. O jogo que ela fazia foi cancelado.	The team is back. The game they were making was canceled.
+A equipe voltou para a principal.	The team is back with the main one.
+A série é sua de novo.	The series is yours again.
+data-a="frv"	data-a="frv"
+data-a="nada"	data-a="nada"
+Jangada	Jangada
+Carcará	Carcará
+Lampião	Lampião
+Pororoca	Pororoca

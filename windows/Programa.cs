@@ -25,6 +25,10 @@ namespace MyGameStudioCorp
     {
         internal const string Nome = "My Game Studio Corp";
 
+        /// <summary>Os avisos do programa seguem o idioma escolhido no jogo ou, antes disso, o do Windows.</summary>
+        internal static bool Ingles = !CultureInfo.CurrentUICulture.Name.StartsWith("pt", StringComparison.OrdinalIgnoreCase);
+        internal static string T(string portugues, string ingles) => Ingles ? ingles : portugues;
+
         [STAThread]
         private static void Main()
         {
@@ -111,6 +115,15 @@ namespace MyGameStudioCorp
                 string t = Ler(a) ?? Ler(a + ".anterior");
                 if (t != null) dados[Path.GetFileNameWithoutExtension(a)] = t;
             }
+            VerIdioma();
+        }
+
+        /// <summary>O jogo guarda a escolha como "li":"pt" ou "li":"en" nas opções.</summary>
+        private void VerIdioma()
+        {
+            if (!dados.TryGetValue("estudio-garagem-opcoes", out string opcoes)) return;
+            Match m = Regex.Match(opcoes, "\"li\":\"(pt|en)\"");
+            if (m.Success) Programa.Ingles = m.Groups[1].Value == "en";
         }
 
         private static string Ler(string arquivo)
@@ -138,6 +151,7 @@ namespace MyGameStudioCorp
                 return;
             }
             dados[nome] = texto;
+            VerIdioma();
             byte[] b = Utf8.GetBytes(texto);
             using (var f = new FileStream(novo, FileMode.Create, FileAccess.Write, FileShare.None))
             {
@@ -212,14 +226,14 @@ namespace MyGameStudioCorp
             }
             catch (WebView2RuntimeNotFoundException)
             {
-                if (MessageBox.Show(this, "Falta o WebView2, uma peça gratuita da Microsoft que o Windows usa para mostrar o jogo.\n\nQuer abrir a página oficial para baixar? Depois de instalar, abra o jogo de novo.", Programa.Nome, MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
-                    AbrirFora("https://developer.microsoft.com/pt-br/microsoft-edge/webview2/");
+                if (MessageBox.Show(this, Programa.T("Falta o WebView2, uma peça gratuita da Microsoft que o Windows usa para mostrar o jogo.\n\nQuer abrir a página oficial para baixar? Depois de instalar, abra o jogo de novo.", "WebView2 is missing. It is a free Microsoft component that Windows uses to show the game.\n\nOpen the official download page? After installing it, open the game again."), Programa.Nome, MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                    AbrirFora(Programa.T("https://developer.microsoft.com/pt-br/microsoft-edge/webview2/", "https://developer.microsoft.com/en-us/microsoft-edge/webview2/"));
                 fechando = true;
                 Close();
             }
             catch (Exception erro)
             {
-                MessageBox.Show(this, "Não consegui abrir o jogo.\n\n" + erro.Message, Programa.Nome, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, Programa.T("Não consegui abrir o jogo.\n\n", "I couldn’t open the game.\n\n") + erro.Message, Programa.Nome, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 fechando = true;
                 Close();
             }
@@ -228,7 +242,7 @@ namespace MyGameStudioCorp
         private async Task AbrirJogo()
         {
             CoreWebView2Environment.SetLoaderDllFolderPath(PrepararCarregador());
-            var opcoes = new CoreWebView2EnvironmentOptions { Language = "pt-BR" };
+            var opcoes = new CoreWebView2EnvironmentOptions { Language = Programa.T("pt-BR", "en-US") };
             // Só para o teste automático (windows/teste): deixa um robô deste mesmo computador jogar pela janela.
             string porta = Environment.GetEnvironmentVariable("MGSC_PORTA_TESTE") ?? "";
             if (Regex.IsMatch(porta, "^[0-9]{4,5}$")) opcoes.AdditionalBrowserArguments = "--remote-debugging-port=" + porta;
@@ -268,7 +282,7 @@ namespace MyGameStudioCorp
                 else if (e.ProcessFailedKind == CoreWebView2ProcessFailedKind.BrowserProcessExited)
                 {
                     fechando = true;
-                    MessageBox.Show(this, "O jogo parou de responder. O progresso está salvo: é só abrir de novo.", Programa.Nome, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(this, Programa.T("O jogo parou de responder. O progresso está salvo: é só abrir de novo.", "The game stopped responding. Your progress is saved: just open it again."), Programa.Nome, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     Close();
                 }
             };
@@ -286,7 +300,7 @@ namespace MyGameStudioCorp
             if (endereco != Origem) return ambiente.CreateWebResourceResponse(null, 404, "Nada aqui", "");
             string jogo = Encoding.UTF8.GetString(Programa.Recurso("index.html"));
             // O primeiro script só confere a versão do Android. Aqui, a ponte entra no lugar dele.
-            int i = jogo.IndexOf("<script>", StringComparison.Ordinal), j = jogo.IndexOf("<script id=\"logic\">", StringComparison.Ordinal);
+            int i = jogo.IndexOf("<script>", StringComparison.Ordinal), j = jogo.IndexOf("<script type=\"text/plain\" id=\"logic\">", StringComparison.Ordinal);
             if (i < 0 || i > j) i = j; // sem esse primeiro script, a ponte entra logo antes das regras
             jogo = jogo.Substring(0, i) + "<script>" + Ponte.Replace("/*DADOS*/", cofre.ComoScript()) + "</script>\n" + jogo.Substring(j);
             return ambiente.CreateWebResourceResponse(new MemoryStream(Encoding.UTF8.GetBytes(jogo)), 200, "OK",
@@ -326,7 +340,7 @@ addEventListener('keydown',e=>{if(e.key==='F11'||e.altKey&&e.key==='Enter'){e.pr
             {
                 if (avisouDisco) return;
                 avisouDisco = true;
-                BeginInvoke((Action)(() => MessageBox.Show(this, "Não consegui salvar o progresso. Veja se há espaço livre no disco.\n\n" + erro.Message, Programa.Nome, MessageBoxButtons.OK, MessageBoxIcon.Warning)));
+                BeginInvoke((Action)(() => MessageBox.Show(this, Programa.T("Não consegui salvar o progresso. Veja se há espaço livre no disco.\n\n", "I couldn’t save your progress. Check whether the disk has free space.\n\n") + erro.Message, Programa.Nome, MessageBoxButtons.OK, MessageBoxIcon.Warning)));
             }
         }
 
@@ -336,7 +350,7 @@ addEventListener('keydown',e=>{if(e.key==='F11'||e.altKey&&e.key==='Enter'){e.pr
 
         private void Exportar(string nome, string texto)
         {
-            using (var d = new SaveFileDialog { FileName = nome, Filter = "Código do estúdio (*.txt)|*.txt", Title = "Salvar o estúdio em um arquivo", InitialDirectory = Documentos })
+            using (var d = new SaveFileDialog { FileName = nome, Filter = Programa.T("Código do estúdio (*.txt)|*.txt", "Studio code (*.txt)|*.txt"), Title = Programa.T("Salvar o estúdio em um arquivo", "Save the studio to a file"), InitialDirectory = Documentos })
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return;
                 try { File.WriteAllText(d.FileName, texto, new UTF8Encoding(false)); }
@@ -346,12 +360,12 @@ addEventListener('keydown',e=>{if(e.key==='F11'||e.altKey&&e.key==='Enter'){e.pr
 
         private void Importar()
         {
-            using (var d = new OpenFileDialog { Filter = "Código do estúdio (*.txt)|*.txt|Todos os arquivos|*.*", Title = "Abrir um estúdio salvo", InitialDirectory = Documentos })
+            using (var d = new OpenFileDialog { Filter = Programa.T("Código do estúdio (*.txt)|*.txt|Todos os arquivos|*.*", "Studio code (*.txt)|*.txt|All files|*.*"), Title = Programa.T("Abrir um estúdio salvo", "Open a saved studio"), InitialDirectory = Documentos })
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return;
                 try
                 {
-                    if (new FileInfo(d.FileName).Length > TamanhoMaximo) throw new IOException("O arquivo é grande demais para ser um estúdio.");
+                    if (new FileInfo(d.FileName).Length > TamanhoMaximo) throw new IOException(Programa.T("O arquivo é grande demais para ser um estúdio.", "The file is too large to be a studio."));
                     string t = File.ReadAllText(d.FileName, Encoding.UTF8);
                     _ = web.CoreWebView2.ExecuteScriptAsync("window.receberArquivo(" + Cofre.Texto(t) + ")");
                 }
@@ -359,7 +373,7 @@ addEventListener('keydown',e=>{if(e.key==='F11'||e.altKey&&e.key==='Enter'){e.pr
             }
         }
 
-        private void ErroArquivo(Exception erro) => MessageBox.Show(this, "Não deu para usar esse arquivo.\n\n" + erro.Message, Programa.Nome, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        private void ErroArquivo(Exception erro) => MessageBox.Show(this, Programa.T("Não deu para usar esse arquivo.\n\n", "That file couldn’t be used.\n\n") + erro.Message, Programa.Nome, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
         /// <summary>Só abrem no navegador os trailers no YouTube, o código no GitHub e o perfil de quem criou.</summary>
         private static readonly string[] Fora = { "www.youtube.com", "github.com", "www.linkedin.com", "developer.microsoft.com" };

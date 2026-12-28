@@ -1,4 +1,4 @@
-const fs=require('fs');const G=new Function(fs.readFileSync('web/logic.js','utf8')+';return G')();
+const fs=require('fs');const G=new Function(fs.readFileSync(process.env.IDI==='en'?'web/logic_en.js':'web/logic.js','utf8')+';return G')();
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 function run(S,sk,end){const st={ev:{},port:0,aw:0,seq:0,seq8:0,hyb:0,riv:0,raid:0,left:0,why:0};let guard=0;
  while(S.week<end&&!S.over&&guard++<30000){

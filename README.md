@@ -2,14 +2,16 @@
 
 # My Game Studio Corp
 
-**Um jogo de gestão em português, feito dirigindo uma IA do primeiro ao último arquivo.**
+**Um jogo de gestão em português e em inglês, feito dirigindo uma IA do primeiro ao último arquivo.**
 Você começa numa garagem em 1986, cria jogos por décadas, funda uma cidade e ainda precisa dar conta da própria vida.
 
 ![O jogo rodando: a sede cresce da garagem até a órbita, a equipe trabalha, três mundos diferentes, a cidade e a casa](vitrine/jogo.webp)
 
-### [▶ Jogar agora no navegador](https://dan-gomes.github.io/my-game-studio-corp/)
+### [▶ Jogar agora no navegador](https://dan-gomes.github.io/my-game-studio-corp/#pt)
 
 [Android](https://github.com/dan-gomes/my-game-studio-corp/blob/instalador/My-Game-Studio-Corp.apk) · [Windows](https://github.com/dan-gomes/my-game-studio-corp/blob/instalador-windows/My-Game-Studio-Corp.exe) · [Falar comigo no LinkedIn](https://www.linkedin.com/in/daniel-sg/)
+
+**Idioma do jogo:** [português](https://dan-gomes.github.io/my-game-studio-corp/#pt) ou [inglês](https://dan-gomes.github.io/my-game-studio-corp/#en). Ele começa no idioma do aparelho e dá para trocar na tela inicial ou no menu, sem perder a partida.
 
 ![Testes](https://github.com/dan-gomes/my-game-studio-corp/actions/workflows/testes.yml/badge.svg) ![Android](https://github.com/dan-gomes/my-game-studio-corp/actions/workflows/android.yml/badge.svg) ![Windows](https://github.com/dan-gomes/my-game-studio-corp/actions/workflows/windows.yml/badge.svg)
 
@@ -51,7 +53,8 @@ flowchart LR
   R --> S["Robôs de teste"]
 ```
 
-- **82 módulos de JavaScript e nenhuma biblioteca externa.** O jogo inteiro cabe em um arquivo de 2,5 MB, funciona sem internet e não coleta dados.
+- **82 módulos de JavaScript e nenhuma biblioteca externa.** O jogo inteiro cabe em um arquivo de 3,6 MB, funciona sem internet e não coleta dados.
+- **Dois idiomas, um código só.** O original é em português. Os cerca de 16 mil textos em inglês ficam em um pacote de trocas, aplicado quando o jogo abre. Um robô joga centenas de anos em inglês atrás de português que tenha sobrado. Está em [`idiomas`](codigo-fonte/idiomas).
 - **Os personagens não usam modelo de linguagem.** Cada pessoa tem seis necessidades, traços, gostos, um sonho, amizades e memória. Ela dá valor a cada opção, sorteia entre as melhores e guarda o motivo. Está em [`mente.js`](codigo-fonte/src/mente.js).
 - **As histórias não têm final escrito.** Cada uma é um fio com quatro medidas: confiança, tensão, andamento e risco. O motor escolhe a próxima cena a partir delas. Está em [`fios.js`](codigo-fonte/src/fios.js).
 - **O mundo nasce de uma palavra.** Relevo, mar, cidades, estradas, gente e segredos saem dela, com 27 regiões possíveis. Está em [`mundo.js`](codigo-fonte/src/mundo.js).
@@ -68,7 +71,7 @@ python3 src/montar.py    # gera web/index.html
 npm test                 # joga centenas de anos e confere as regras
 ```
 
-São 37 roteiros de teste em [`codigo-fonte/teste`](codigo-fonte/teste). Os que terminam em `.py` abrem o jogo no Chrome e precisam também do Playwright. O guia completo, com o mapa dos arquivos e a montagem de Android e Windows, está em [LEIA-ME.md](LEIA-ME.md).
+São 40 roteiros de teste em [`codigo-fonte/teste`](codigo-fonte/teste). Os que terminam em `.py` abrem o jogo no Chrome e precisam também do Playwright. O guia completo, com o mapa dos arquivos e a montagem de Android e Windows, está em [LEIA-ME.md](LEIA-ME.md).
 
 ## Marcas citadas
 

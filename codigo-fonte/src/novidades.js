@@ -61,7 +61,7 @@ function opDone(S,p,g){(g.ops=g.ops||[]).push(p.k);
 /* ---------- entrevistas ---------- */
 const JR=['Marina Duarte','Téo Bastos','Cris Avelar','Nelson Brito','Paula Queirós','Igor Santana','Lúcia Prado'];
 const nivelImp=S=>S.imp+Math.log10(S.fans+1)*7>=62?3:S.imp+Math.log10(S.fans+1)*7>=46?2:S.imp+Math.log10(S.fans+1)*7>=28?1:0;
-const VE=S=>{const y=yf(S);return[['Fanzine da Escola','fanzine'],[y<2006?'Joga Mais':'Portal Pixel','revista'],[y<2014?'Fliperama TV':'Canal do Zeca','programa de TV'],['Press Start World','imprensa mundial']].map((v,i)=>i===2&&y>=2014?[v[0],'canal']:i===1&&y>=2006?[v[0],'site']:v)[nivelImp(S)]};
+const VE=S=>{const y=yf(S);return[['Fanzine da Escola','fanzine'],[y<2006?'Joga Mais':'Portal Pixel','revista'],[y<2014?'Fliperama TV':'Canal do Zeca','tv'],['Press Start World','imprensa mundial']].map((v,i)=>i===2&&y>=2014?[v[0],'canal']:i===1&&y>=2006?[v[0],'site']:v)[nivelImp(S)]};
 // efeitos: h expectativa, f fãs, i imprensa, g gás, r ideias. Cada resposta: texto, efeitos, reação, manchete
 const IV={
  foco:{w:'dev',mk:S=>{const id=S.dev.gi||ideal(S.dev.genre,S.dev.genre2,S),p=[];for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b&&Math.abs(id[a]-id[b])>1)p.push([a,b]);return p.length?pick(p):null},q:(S,v)=>`Em um jogo de ${low(S.dev.genre,S.dev.genre2,S.dev.theme)}, o que pesa mais: ${KN[K[v[0]]]} ou ${KN[K[v[1]]]}?`,

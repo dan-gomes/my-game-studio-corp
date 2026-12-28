@@ -2,16 +2,16 @@
 
 # My Game Studio Corp
 
-**A management game in Brazilian Portuguese, built by directing an AI from the first file to the last.**
+**A management game in English and Portuguese, built by directing an AI from the first file to the last.**
 You start in a garage in 1986, make games for decades, found a city, and still have a life to look after.
 
 ![The game running: the headquarters grows from a garage to orbit, the team at work, three different worlds, the city and the home](vitrine/jogo.webp)
 
-### [▶ Play in the browser](https://dan-gomes.github.io/my-game-studio-corp/)
+### [▶ Play in the browser](https://dan-gomes.github.io/my-game-studio-corp/#en)
 
 [Android](https://github.com/dan-gomes/my-game-studio-corp/blob/instalador/My-Game-Studio-Corp.apk) · [Windows](https://github.com/dan-gomes/my-game-studio-corp/blob/instalador-windows/My-Game-Studio-Corp.exe) · [Talk to me on LinkedIn](https://www.linkedin.com/in/daniel-sg/)
 
-The game itself is in Portuguese only.
+**Game language:** [English](https://dan-gomes.github.io/my-game-studio-corp/#en) or [Portuguese](https://dan-gomes.github.io/my-game-studio-corp/#pt). It starts in your device’s language, and you can switch on the title screen or in the menu without losing your game.
 
 ## The question behind it
 
@@ -40,12 +40,13 @@ I did not write the lines of code. I wrote the requests, the rules and the corre
 
 ## How it works
 
-- **82 JavaScript modules and no external libraries.** The whole game fits in one 2.5 MB file, works offline and collects no data.
+- **82 JavaScript modules and no external libraries.** The whole game fits in one 3.6 MB file, works offline and collects no data.
+- **Two languages, one codebase.** The original is in Portuguese. About 16 thousand English texts live in a patch pack that is applied when the game opens. A robot plays hundreds of years in English looking for leftover Portuguese. See [`idiomas`](codigo-fonte/idiomas).
 - **The characters do not use a language model.** Each person has six needs, traits, tastes, a dream, friendships and memory. They score every option, draw among the best ones and remember why. See [`mente.js`](codigo-fonte/src/mente.js).
 - **The stories have no written ending.** Each one is a thread with four measures: trust, tension, progress and risk. The engine picks the next scene from them. See [`fios.js`](codigo-fonte/src/fios.js).
 - **The world grows from a word.** Terrain, sea, cities, roads, people and secrets all come from it, with 27 possible regions. See [`mundo.js`](codigo-fonte/src/mundo.js).
 
-![Four phone screens: the studio, an event at the school, a letter from a child and the open stories on the map](vitrine/telas.png)
+![Four phone screens: the studio, an event at the school, a letter from a child and the open stories on the map](vitrine/telas.en.png)
 
 ## Run and test
 

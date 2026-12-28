@@ -38,14 +38,14 @@ console.log('tela', ps(`Add-Type -AssemblyName System.Windows.Forms;[System.Wind
 let j = await abre(), g = j.g;
 await g.reload(); await g.waitForSelector('#panel button'); await espera(500);
 console.log('motor', await g.evaluate(() => navigator.userAgent), await g.evaluate(() => innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio));
-ok('o jogo foi carregado uma vez só', await g.evaluate(() => document.querySelectorAll('#logic').length === 1 && document.scripts.length === 3));
+ok('o jogo foi carregado uma vez só', await g.evaluate(() => !document.querySelector('#logic') && !!window.IDI && document.scripts.length === 4), await g.evaluate(() => `${document.scripts.length} partes, idioma ${window.IDI}, Windows em ${navigator.language}`));
 ok('sem partida, mostra o começo', /1986/.test(await g.innerText('#panel')));
 ok('nada de internet é carregado', await g.evaluate(() => fetch('https://example.com/').then(() => false, () => true)));
 tela('1-inicio.png');
 await g.click('#panel .b'); await espera(300); await g.screenshot({ path: path.join(FOTOS, '2-criar.png') });
 for (let i = 0; i < 12 && !(await g.evaluate(() => document.querySelector('.hud')?.offsetParent && !document.querySelector('#app').classList.contains('start'))); i++) {
   if (await g.locator('#nm').isVisible().catch(() => false)) await g.fill('#nm', 'Estúdio Janela Ação');
-  await g.evaluate(() => { const d = document.querySelector('dialog[open]') || document.querySelector('#panel'), b = [...d.querySelectorAll('.b:not(:disabled)')]; (b.find(x => /Abrir|Fundar|Começar|Continuar|Próximo|Pronto/i.test(x.textContent)) || b.at(-1)).click(); }); await espera(250);
+  await g.evaluate(() => { const d = document.querySelector('dialog[open]') || document.querySelector('#panel'), b = [...d.querySelectorAll('.b:not(:disabled)')]; (b.find(x => /Abrir|Fundar|Começar|Continuar|Próximo|Pronto|Open|Found|Start|Begin|Continue|Next|Done/i.test(x.textContent)) || b.at(-1)).click(); }); await espera(250);
 }
 for (let i = 0; i < 6; i++) { await g.evaluate(() => { const d = document.querySelector('dialog[open]'); (d?.querySelector('[data-a=vnok][data-x="0"],[data-a=vnp][data-x="1"]') || d?.querySelector('.b'))?.click(); }); await espera(160); }
 ok('a vida começa na sua casa', await g.isVisible('#ch')); await g.screenshot({ path: path.join(FOTOS, '2b-casa.png') });
@@ -59,9 +59,13 @@ let r = await fecha(j); ok('fecha sozinho e sem erro', r[0] === 0, r.join(' em '
 let s = salvo('estudio-garagem-1'); ok('progresso no disco', !!s?.studio, `${s?.studio}, semana ${s?.week}, na tela ${antes}`);
 
 // 2. abre de novo: continua de onde parou, e a segunda janela não duplica
-j = await abre(9223); g = j.g; const t = await g.innerText('#panel'); ok('lembra da empresa', t.includes(s.studio) && /Continuar/.test(t), t.slice(0, 60).replace(/\n/g, ' | '));
+j = await abre(9223); g = j.g; const t = await g.innerText('#panel'); ok('lembra da empresa', t.includes(s.studio) && /Continuar|Continue/.test(t), t.slice(0, 60).replace(/\n/g, ' | '));
 const seg = spawn(EXE, []); const cs = await Promise.race([new Promise(q => seg.on('exit', q)), espera(6000).then(() => 'ficou aberta')]); ok('não abre duas vezes', cs === 0 && abertos() === 1, `${cs}, abertos ${abertos()}`);
-r = await fecha(j); ok('fecha de novo', r[0] === 0);
+// 2a. troca de idioma: a tela muda, a partida continua e a escolha vale na próxima vez
+const lin = await g.evaluate(() => window.IDI), outro = lin === 'pt' ? 'en' : 'pt', TIT = { pt: /Nova empresa/, en: /New company/ };
+await g.click(`#panel [data-a=idi][data-x=${outro}]`); await g.waitForFunction(x => window.IDI === x && document.querySelector('#panel button'), outro); await espera(600);
+const t2 = await g.innerText('#panel'); ok('troca de idioma sem perder a partida', t2.includes(s.studio) && TIT[outro].test(t2) && !TIT[lin].test(t2), `de ${lin} para ${outro}`); await g.screenshot({ path: path.join(FOTOS, '5-idioma.png') });
+r = await fecha(j); ok('fecha de novo', r[0] === 0); ok('a escolha do idioma fica guardada', salvo('estudio-garagem-opcoes')?.li === outro);
 
 // 2b. minimizar e voltar, visto sem o robô, que deixaria a página sempre "visível"
 {
@@ -77,7 +81,7 @@ r = await fecha(j); ok('fecha de novo', r[0] === 0);
 
 // 3. arquivo principal estragado: vale a cópia anterior
 const arq = path.join(JOGO, 'estudio-garagem-1.json'); ok('existe cópia anterior', fs.existsSync(arq + '.anterior')); fs.writeFileSync(arq, Buffer.alloc(5000));
-j = await abre(9224); ok('recupera um arquivo estragado', (await j.g.innerText('#panel')).includes(s.studio)); await fecha(j);
+j = await abre(9224); ok('abre no idioma escolhido', await j.g.evaluate(() => window.IDI) === outro); ok('recupera um arquivo estragado', (await j.g.innerText('#panel')).includes(s.studio)); await fecha(j);
 
 // 4. partida longa: cidade de 2060, com mapa, atalhos e o tempo correndo
 fs.writeFileSync(arq, gunzipSync(fs.readFileSync(new URL('cidade-2060.json.gz', import.meta.url))));

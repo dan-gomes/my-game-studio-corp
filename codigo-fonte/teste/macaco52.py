@@ -15,7 +15,7 @@ async def main():
         X=lambda s:g.evaluate('s=>__ev(s)',s)
         await X("(()=>{document.querySelector('[data-a=nova]').click()})()");await g.fill('#nm','Games Dani');await X("(()=>{for(const a of['psegue','psegue','begin'])document.querySelector('[data-a='+a+']').click()})()");await g.wait_for_timeout(300);await X("(()=>{document.querySelector('#dlg [data-a=vnp]').click();document.querySelector('#dlg [data-a=vnok][data-x=\"0\"]').click()})()");await g.wait_for_timeout(200);await X("(()=>{document.querySelectorAll('#dlg [data-a=ev]')[%d].click()})()"%(1+sem%2))
         await X("spd=0;upd()");await X(JS)
-        await X("(()=>{const e=%s;S=G.up(e);S.pend=S.pend.filter(p=>p.t!=='vpref');if(S.vi)S.vi.pf='t';onde='estudio';tab='team';paint()})()"%json.dumps(json.load(open('teste/e52.json'))['abcd'[sem%4]]))
+        await X("(()=>{const e=%s;S=G.up(e);S.pend=S.pend.filter(p=>p.t!=='vpref');if(S.vi)S.vi.pf='t';onde='estudio';tab='team';paint()})()"%json.dumps(json.load(open(__import__('os').environ.get('EST','teste/e52.json')))['abcd'[sem%4]]))
         for i in range(N//60):
             r=await X("__passo(60)");await g.wait_for_timeout(30)
             if i%4==3: print(r,flush=True)

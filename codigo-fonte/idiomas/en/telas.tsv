@@ -1,0 +1,310 @@
+Nível §0 de 5	Level §0 of 5
+§0 no nível §1	§0 at level §1
+ Abre §0.	 Unlocks §0.
+§0, para §1	§0, for §1
+Pronto para lançar	Ready to release
+Fase 1 de 3: protótipo	Phase 1 of 3: prototype
+Fase 2 de 3: produção	Phase 2 of 3: production
+Fase 3 de 3: acabamento	Phase 3 of 3: polish
+gás da equipe	team energy
+O jogo está pronto. §0 nos insetos da tela para eliminar bugs mais rápido.	The game is ready. §0 the bugs on the screen to squash them faster.
+Definir preço e lançar	Set the price and release
+Divulgar	Promote
+Parar de virar a noite	Stop pulling all-nighters
+Virar a noite	Pull all-nighters
+Mudar o foco	Change the focus
+Ver o teste	See the playtest
+Mostrar para alguém jogar	Let someone play it
+Fazendo uma encomenda	Working on a contract
+Paga §0 na entrega§1.	Pays §0 on delivery§1.
+, e a equipe treina §0	, and the team trains §0
+Fazendo §0	Making §0
+a versão 	version 
+ do motor	 of the engine
+o motor da casa	the in-house engine
+Levando o jogo para §0	Porting the game to §0
+outra plataforma	another platform
+Construindo o §0	Building the §0
+A equipe inteira está no console. Os jogos esperam.	The whole team is on the console. Games have to wait.
+Criar um jogo	Create a game
+<button class="b on" data-a="con">Criar um console</button>	<button class="b on" data-a="con">Create a console</button>
+Pegar uma encomenda	Take a contract
+O estúdio separou para você	The studio set this aside for you
+Coletar §0	Collect §0
+§0, §1º lugar	§0, ranked #§1
+Ir para a cidade	Go to the city
+Carta no quadro, até §0	Letter on the board, until §0
+Um jogo de §0 com §1	A §0 game about §1
+Você prometeu até §0	You promised it by §0
+Próxima meta, vale §0 ideias	Next goal, worth §0 ideas
+Cópias por semana.§0§1	Copies per week.§0§1
+ Preço: §0§1 para mudar.	 Price: §0§1 to change it.
+Sede no estilo §0. §1 para mudar.	Headquarters in the §0 style. §1 to change it.
+Escolha o símbolo, as cores e a temática da sua empresa.	Choose your company’s symbol, colors and style.
+Custo por mês: §0	Monthly cost: §0
+Equipe	Team
+§0: §1 de §2 mesas ocupadas	§0: §1 of §2 desks taken
+Você	You
+Trabalha de graça	Works for free
+ por mês	 a month
+, na direção	, leading
+, dá aula	, teaching
+§0, volta em §1	§0, back in §1
+Abrir	Open
+§0 mesas, aluguel de §1 por mês	§0 desks, rent of §1 a month
+Mudar por §0	Move for §0
+A partir de §0	From §0
+Querem trabalhar com você	They want to work with you
+Sem mesa livre. Mude de lugar para contratar mais gente.	No free desk. Move to a bigger place to hire more people.
+Sem mesa livre.	No free desk.
+A lista muda a cada três meses. Contratar custa um salário adiantado.	The list changes every three months. Hiring costs one salary up front.
+Primeiro emprego	First job
+Vem de: §0	Comes from: §0
+Contratar	Hire
+Vende §0% mais	Sells §0% more
+Nível 1	Level 1
+Ainda não usado	Not used yet
+Pesquisa	Research
+Você tem §0 ideias. Elas também servem para treinar a equipe.	You have §0 ideas. They also pay for training the team.
+Técnicas	Techniques
+Temas	Topics
+Público	Audience
+Motor	Engine
+Livros	Books
++§0% em §1	+§0% in §1
+<p class="mut">Tudo dominado por enquanto.</p>	<p class="mut">Everything mastered for now.</p>
+Próxima novidade em §0.	Next breakthrough in §0.
+Gêneros	Genres
+Sobem de nível quando você lança jogos. Os que faltam vêm das carreiras da equipe.	They level up as you release games. The missing ones come from your team’s careers.
+Precisa de §0 nível §1§2	Requires §0 level §1§2
+, a partir de §0	, from §0 on
+Ver o álbum de combinações	See the combinations album
+§0 especiais, §1 misturas e §2 receitas descobertas.	§0 specials, §1 mixes and §2 recipes discovered.
+No nível 5, o estúdio vira referência e todo jogo do tema já nasce esperado.	At level 5, the studio becomes a reference, and every game on that topic is born awaited.
+Temas novos	New topics
+Combina muito com §0	Goes very well with §0
+gêneros que vocês ainda não fazem	genres you don’t make yet
+Seus temas	Your topics
+Estante	Shelf
+Séries	Series
+Álbum	Album
+Prêmios	Awards
+Hall	Hall
+Paradas	Charts
+Mundo	World
+Rivais	Rivals
+Consoles	Consoles
+Lido. Ensinou o tema §0.	Read. Taught the topic §0.
+Abre o tema §0	Unlocks the topic §0
+Ensina todas as combinações de §0	Teaches every combination of §0
+, e ajuda com um aparelho do futuro	, and helps with a device from the future
+<p>No modo de um tema só, a estante fica fechada. A equipe já sabe sobre o que vai fazer jogos.</p>	<p>In single-topic mode, the shelf stays closed. The team already knows what its games will be about.</p>
+Estante de ficção científica	Science fiction shelf
+§0 de §1 lidos. Cada livro ensina um tema. O primeiro jogo depois da leitura já nasce com mais expectativa.	§0 of §1 read. Each book teaches a topic. The first game after reading is born with higher expectations.
+<p class="mut">Tudo lido até aqui.</p>	<p class="mut">All read up to here.</p>
+O próximo livro sai em §0.	The next book comes out in §0.
+Já lidos	Already read
+§0 §1, §2 cópias vendidas. §3 em um jogo para entender a nota.	§0 §1, §2 copies sold. §3 a game to understand its score.
+lançamentos	releases
+lançamento	release
+§0 cópias	§0 copies
+<p>Nada na prateleira ainda. O primeiro jogo a gente nunca esquece.</p><button class="b" data-a="new">Criar um jogo</button>	<p>Nothing on the shelf yet. You never forget your first game.</p><button class="b" data-a="new">Create a game</button>
+Cada série tem o próprio público. Ele cresce com as vendas e diminui se você some por muito tempo.	Each series has its own audience. It grows with sales and shrinks if you disappear for too long.
+§0 §1, §2 fãs da série	§0 §1, §2 fans of the series
+Série encerrada	Series ended
+Continuação a partir de §0	Sequel available from §0
+Os fãs estão esperando	The fans are waiting
+Continuar	Continue
+<p>Um jogo com nota 8 ou mais vira série e ganha fãs só dele. Você ainda não tem nenhuma.</p>	<p>A game scoring 8 or more becomes a series and gets fans of its own. You don’t have any yet.</p>
+Os 15 maiores	The top 15
+Você contra o mundo inteiro. As notas são deste jogo, e as vendas são do mercado daqui, que é menor que o real.	You against the whole world. The scores belong to this game, and the sales are from the market in here, which is smaller than the real one.
+§0, §1, §2 cópias	§0, §1, §2 copies
+<p class="mut">Ninguém entrou ainda.</p>	<p class="mut">Nobody has made it yet.</p>
+Jogos do mês	Games of the month
+§0 no total.	§0 in total.
+Seus estúdios	Your studios
+Partidas que você já viveu.	Games you’ve already lived through.
+§0§1, até §2. §3	§0§1, until §2. §3
+Clássico	Classic
+ com cola	 with cheats
+Melhor jogo: §0, §1	Best game: §0, §1
+Anos 70	The 70s
+Anos 80	The 80s
+Anos 90	The 90s
+Anos 2000	The 2000s
+Anos 2010	The 2010s
+Anos 2020	The 2020s
+Anos 2030	The 2030s
+Anos 2040	The 2040s
+Anos 2050	The 2050s
+Anos 2060	The 2060s
+A história real dos games, de 1972 até §0. Ela continua junto com a sua.	The real history of video games, from 1972 to §0. It runs alongside yours.
+A história real dos games, junto com a sua.	The real history of video games, alongside yours.
+Até 2026, a história é real. De 2027 em diante, tudo é imaginado, inclusive as marcas e os jogos.	Up to 2026, the history is real. From 2027 on, everything is imagined, brands and games included.
+, §0 mi de cópias até hoje	, §0M copies to date
+Os números de cópias são da vida real, somando todas as versões, segundo a Wikipédia em dezembro de 2026.	Copy counts are from real life, adding up every version, according to Wikipedia in December 2026.
+Mais vendidos da semana	Best sellers of the week
+Vendas simuladas. §0§1	Simulated sales. §0§1
+Gênero na moda: §0, vende 35% mais.	Trending genre: §0, sells 35% more.
+data-v="§0"	data-v="§0"
+Nenhum gênero na moda agora.	No trending genre right now.
+ Assunto do momento: §0, vende 20% mais.	 Topic of the moment: §0, sells 20% more.
+Jornal dos games	Video Game Gazette
+Eles disputam o mesmo público, copiam sucessos e tentam levar sua equipe. Você pode fazer o mesmo.	They fight for the same audience, copy hits and try to steal your team. You can do the same.
+É sua	It’s yours
+ Dizem que vai fechar as portas em breve.	 Word is it will close its doors soon.
+ Último: §0, nota §1.	 Latest: §0, score §1.
+Eles estão de olho até §0	They have their eye on you until §0
+Chamar alguém: §0	Poach someone: §0
+Comprar: §0	Buy: §0
+<small>Para chamar alguém, você precisa de uma mesa livre.</small>	<small>To poach someone, you need a free desk.</small>
+<small>Para comprar um estúdio, você precisa do andar inteiro no centro.</small>	<small>To buy a studio, you need the whole floor downtown.</small>
+Um novo rival abre as portas em §0.	A new rival opens its doors in §0.
+Já fecharam: §0.	Already closed: §0.
+§0 seus sucessos podem fazer um console vender mais e durar mais.	§0 your hits can make a console sell more and last longer.
+A disputa segue as vendas reais, mas os	The race follows real-life sales, but
+Os aparelhos novos são imaginados. Os	The new devices are imagined. Still,
+. Vocês leram sobre isso: licença pela metade	. You read about this: half-price license
+. Na vida real, §0 mi vendidos	. In real life, §0M sold
+§0 jogadores. §1. Gosta de §2.§3§4	§0 players. §1. Likes §2.§3§4
+mi de	mi de
+mi del	mi del
+É seu, fica com 95% da venda	It’s yours, you keep 95% of each sale
+Licença de §0	License for §0
+Sem licença	No license
+ Sucessos daqui aumentaram as vendas em §0%.	 Your hits here raised its sales by §0%.
+ Perto do fim.	 Nearing the end.
+<p class="mut">Semana parada nas lojas.</p>	<p class="mut">Slow week in the stores.</p>
+, do seu grupo	, from your group
+Seu próprio console	Your own console
+§0 aparelhos nas casas, nota §1. Outros estúdios pagam §2 de licença por mês. Sai de linha em §3.	§0 units in homes, score §1. Other studios pay §2 a month in licenses. Discontinued in §3.
+Falta §0.	Missing: §0.
+Tudo pronto. Você escolhe as peças e o nome.	All set. You choose the parts and the name.
+Criar um console	Create a console
+Ver o andar das salas	See the floor of rooms
+Ver o estúdio de lado	See the studio from the side
+Ver o estúdio de cima	See the studio from above
+Ver o estúdio por dentro	See inside the studio
+Ver a sede de longe	See the headquarters from afar
+Vida	Life
+Trabalho	Work
+Cidade	City
+fãs	fans
+inspiração	inspiration
+horas livres	free hours
+Chegaram os 16 bits	The 16 bits have arrived
+O estúdio trocou de computador. Agora tem mais cores na tela e mais instrumentos na música.	The studio got new computers. Now there are more colors on the screen and more instruments in the music.
+O mundo ganhou uma terceira dimensão	The world got a third dimension
+Placa de vídeo nova, janela com sombra e um som mais encorpado. Tudo parece possível, e um pouco pontudo.	New graphics card, windows with shadows and a fuller sound. Everything seems possible, and a little pointy.
+Alta definição	High definition
+Monitores finos, luz de verdade e botões que brilham. Dá para ver até a poeira do teclado.	Thin monitors, real light and buttons that shine. You can even see the dust on the keyboard.
+Tudo cabe no bolso	Everything fits in a pocket
+Linhas limpas, cantos redondos e jogos em todo lugar. O estúdio ficou com cara de hoje.	Clean lines, round corners and games everywhere. The studio now looks like today.
+As telas saíram da parede	The screens left the wall
+Os monitores sumiram. Agora a imagem flutua em cima da mesa, e a equipe para de tropeçar em fios.	The monitors are gone. Now the picture floats above the desk, and the team stops tripping over cables.
+O jogo mora em todo lugar	Games live everywhere
+Dá para jogar pensando, sonhando ou andando na rua. O estúdio ficou mais claro, mais quieto e cheio de plantas.	You can play by thinking, by dreaming or by walking down the street. The studio is brighter, quieter and full of plants.
+Todo jogo começa com 1 ponto. Cada crítico arredonda do seu jeito, então a média varia um pouco.	Every game starts with 1 point. Each critic rounds in their own way, so the average varies a little.
+Para a próxima	For next time
+O que pesou nas vendas	What weighed on sales
+<p class="mut">Este jogo é de antes de a equipe anotar os detalhes.</p>	<p class="mut">This game is from before the team wrote down the details.</p>
+gênero	genre
+cópias até hoje	copies to date
+nota no jogo	score in here
+Aqui no jogo, vira febre: por quase um ano, o público só quer jogo de §0.	In this game, it becomes a craze: for almost a year, people only want §0 games.
+Ver o trailer no YouTube	Watch the trailer on YouTube
+Este jogo é imaginado. Se der vontade de jogar, talvez alguém tenha que fazer.	This game is imagined. If you feel like playing it, maybe someone will have to make it.
+A nota é deste jogo, não da crítica. A animação da TV também é nossa, e o trailer oficial abre fora daqui.	The score is from this game, not from real critics. The TV animation is ours too, and the official trailer opens outside.
+Levar §0 para onde?	Port §0 to which platform?
+A equipe leva §0 semanas.	The team takes §0 weeks.
+§0 jogadores, custa §1§2	§0 players, costs §1§2
+. Gosta de §0	. Likes §0
+§0, nível §1	§0, level §1
+Treinar §0: §1 ideias	Train §0: §1 ideas
+§0 no nível máximo	§0 at top level
+Você tem §0 ideias.§1 Níveis de carreiras antigas continuam valendo.	You have §0 ideas.§1 Levels from past careers still count.
+ Cada treino aumenta o salário em 8%.	 Each training raises the salary by 8%.
+Ver a vida: §0	See their life: §0
+Precisa de §0.	Requires §0.
+<b class="fx">Atual</b>	<b class="fx">Current</b>
+Mudar: §0 ideias	Switch: §0 ideas
+Dispensar	Let go
+Mídia	Media
+Formato	Format
+Previsão da equipe	The team’s forecast
+Vai marcar época	Will mark an era
+Vai vender bem	Will sell well
+Vai ter o seu público	Will find its audience
+Vai encalhar	Will gather dust
+Melhora com peças modernas, mais fãs e mais níveis de engenharia.	Gets better with modern parts, more fans and more engineering levels.
+Nome do console	Console name
+São 30 semanas sem fazer jogos.§0	That’s 30 weeks without making games.§0
+Custa §0 e você tem §1.	Costs §0 and you have §1.
+Construir: §0	Build: §0
+troféus	trophies
+Voltar ao jogo	Back to the game
+Menu inicial	Main menu
+Reiniciar a empresa	Restart the company
+Símbolo e sede	Symbol and headquarters
+Nome, símbolo, cores, lema e temática.	Name, symbol, colors, motto and style.
+Convites para competições: §0	Contest invitations: §0
+Festival em março, feira em junho e copa em setembro.	Festival in March, trade fair in June and cup in September.
+Levar para outro aparelho	Take to another device
+Gera um código com o seu estúdio inteiro.	Creates a code with your entire studio.
+Troca o estúdio atual pelo do código.	Replaces the current studio with the one in the code.
+<button class="b q" data-a="teclas">Atalhos do teclado</button>	<button class="b q" data-a="teclas">Keyboard shortcuts</button>
+My Game Studio Corp, versão §0	My Game Studio Corp, version §0
+<h2>Levar para outro aparelho</h2><p>Preparando o código…</p>	<h2>Take to another device</h2><p>Preparing the code…</p>
+Copie este código. No outro aparelho, abra o jogo e escolha “Trazer de outro aparelho”.	Copy this code. On the other device, open the game and choose “Bring from another device”.
+Copiar o código	Copy the code
+<button class="b q" data-a="file">Salvar em um arquivo</button>	<button class="b q" data-a="file">Save to a file</button>
+Cole aqui o código que você copiou.§0	Paste the code you copied here.§0
+ O estúdio que está aberto agora vai para a lista de partidas.	 The studio that is open now goes to the list of past companies.
+Trazer o estúdio	Bring the studio
+<button class="b q" data-a="filein">Abrir um arquivo</button>	<button class="b q" data-a="filein">Open a file</button>
+Ligar	Turn on
+Em §0: §1. Você escolheu “§2”.	In §0: §1. You chose “§2”.
+ <b class="mlh">Melhor</b>	 <b class="mlh">Best</b>
+§0 está pronto. Lance quando quiser.	§0 is ready. Release it whenever you like.
+Entendi	Got it
+As revistas chegaram na banca.	The magazines hit the newsstand.
+As análises saíram.	The reviews are out.
+Ver as vendas	See the sales
+Entender a nota	Understand the score
+Troféu Fliperama §0	Arcade Trophy §0
+Salão lotado, tapete vermelho emprestado e um apresentador que erra todos os nomes.	Packed hall, borrowed red carpet and a host who gets every name wrong.
+. §0 concorria	. §0 was nominated
+Você subiu ao palco §0. §1§2 ideias e §3 fãs.	You went on stage §0. §1§2 ideas and §3 fans.
+uma vez	once
+Ganhou §0, 	You won §0, 
+Ganhou 	You won 
+Desta vez, só aplausos. Os vencedores mandaram um abraço meio falso.	This time, only applause. The winners sent a slightly fake hug.
+<small>O Troféu Fliperama só existe aqui. Nenhum jogo real ganhou estes prêmios.</small>	<small>The Arcade Trophy exists only in here. No real game has won these awards.</small>
+Voltar ao trabalho	Back to work
+Achei outro estúdio salvo	I found another saved studio
+§0 está em §1. Qual você quer jogar? O outro será apagado.	§0 is in §1. Which one do you want to play? The other will be erased.
+Continuar §0	Continue §0
+Ficar com §0	Keep §0
+Aqui acaba a história real	This is where real history ends
+Dezembro de 2026. §0 chegou até aqui por outro caminho, e o caderno de jogos continua por perto.	December 2026. §0 got here by a different road, and the game notebook is still close at hand.
+, você	, you
+Dezembro de 2026. Quarenta anos depois da garagem, vocês são: §0, com §1 pontos.	December 2026. Forty years after the garage, you are: §0, with §1 points.
+Daqui até 2066 ninguém sabe o que vem. O jogo imaginou, com ajuda de livros de ficção científica. Os aparelhos, as marcas e os jogos novos são inventados.	From here to 2066, nobody knows what’s coming. The game imagined it, with help from science fiction books. The new devices, brands and games are made up.
+Entrar no futuro	Enter the future
+Dezembro de 2066	December 2066
+Oitenta anos desde aquele caderno. O mundo mudou de aparelho, de língua e de ideia, e a sua família continua escrevendo a dela.	Eighty years since that notebook. The world has changed devices, languages and ideas, and your family keeps writing its own.
+Continuar vivendo	Keep living
+80 anos de estúdio	80 years of studio
+O estúdio fechou	The studio has closed
+A garagem virou ponto de visita. Tem gente que vem de Marte para tirar foto do portão. A história chama vocês de: §0.	The garage became a landmark. People come from Mars to take a picture of the gate. History calls you: §0.
+O dinheiro acabou. A garagem voltou a ser garagem, mas os jogos ficaram, e o que você aprendeu vai junto para a próxima.	The money ran out. The garage is a garage again, but the games remain, and what you learned goes with you to the next one.
+pontos, no modo §0	points, in §0 mode
+cópias	copies
+Seu melhor jogo	Your best game
+<button class="b" data-a="ok">Continuar jogando</button>	<button class="b" data-a="ok">Keep playing</button>
+<button class="b op" data-a="tsegue">Continuar a vida<small>O estúdio acabou. Você, não. Dá para trabalhar em outra coisa e abrir outro depois.</small></button>	<button class="b op" data-a="tsegue">Go on with life<small>The studio is over. You are not. You can work in something else and open another one later.</small></button>
+Começar outra partida	Start another game
+background:var(--ln)	background:var(--ln)
+ official trailer	 official trailer
+Chip	Chip
+MGZ1:...	MGZ1:...

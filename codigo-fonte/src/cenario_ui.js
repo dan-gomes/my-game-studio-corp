@@ -79,7 +79,7 @@ function elencoW(id,p){if(p?.el)return p.el;if(p?.am)return elencoMu(p);const q=
   else if(k==='t')sala().filter(x=>x.id!==p.pid&&x.id!==p.q).slice(0,2).forEach(x=>put(x,'Da turma'));
   else if(k==='mor')for(let i=0;i<Math.min(3,mo.length);i++)put(mo[(S.week+i*3)%mo.length],'Da cidade');
   else if(k==='equipe')eq.slice(0,3).forEach(x=>put(x,'Da equipe'));else if(/^e\d$/.test(k)){if(eq.length>=+k[1])put(eq[(S.week+ +k[1])%eq.length],'Da equipe')}
-  else if(k==='fan')nom(String(p.fan||'Fã').replace(/^\W*(assinado|de)[:,]?\s*/i,'').split(',')[0],'Fã',+(/(\d+) anos/.exec(p.fan||'')||[])[1]||17);else if(k==='bi')bi(p.b||'o gato Bônus');else if(k==='gato'||k==='cachorro')o.push({pet:'x '+k,n:'',u:72});
+  else if(k==='fan')nom(String(p.fan||'Fã').replace(/^\W*(assinado|de|signed|from)[:,]?\s*/i,'').split(',')[0],'Fã',+(/(\d+)/.exec(p.fan||'')||[])[1]||17);else if(k==='bi')bi(p.b||'o gato Bônus');else if(k==='gato'||k==='cachorro')o.push({pet:'x '+k,n:'',u:72});
   else if(k==='mae'||k==='avo'){const x=v?.pa.find(x=>x.v&&x.k===k&&(k!=='avo'||x.ge==='f'))||null;if(x){const a=G.idV(S,x);o.push({l:lookV({...x,ex:''}),a,u:uDe(a),n:x.n,p:papel(x)})}else nom(k==='mae'?'Sua mãe':'Sua avó','',k==='mae'?48:74,'f')}
   else if(G.NPC[k]){const x=G.NPC[k];o.push({l:lookV({look:G.npcL(k),a:x.a}),a:x.a,u:uDe(x.a),n:x.n})}}
  return o.slice(0,3)}
