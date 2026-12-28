@@ -30,6 +30,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Abre o jogo, que fica inteiro em assets/index.html, e faz a ponte com o aparelho:
@@ -40,6 +42,7 @@ public class MainActivity extends Activity {
     private static final int EXPORTAR = 1;
     private static final int IMPORTAR = 2;
     private static final int TAMANHO_MAXIMO = 4 * 1024 * 1024;
+    private static final List<String> FORA = Arrays.asList("www.youtube.com", "github.com", "www.linkedin.com");
 
     private FrameLayout raiz;
     private WebView web;
@@ -75,9 +78,9 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest pedido) {
-                // O único endereço de fora é o do YouTube, e ele abre no app do YouTube ou no navegador.
+                // Só abrem fora do jogo os trailers no YouTube, o código no GitHub e o perfil de quem criou.
                 Uri endereco = pedido.getUrl();
-                if ("https".equals(endereco.getScheme()) && "www.youtube.com".equals(endereco.getHost())) {
+                if ("https".equals(endereco.getScheme()) && FORA.contains(endereco.getHost())) {
                     abrirFora(endereco);
                 }
                 return true;

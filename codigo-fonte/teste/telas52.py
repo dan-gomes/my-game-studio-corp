@@ -9,7 +9,7 @@ async def main():
         for w in WS:
           for K in KS:
             H=800 if w<900 else 760;c=await b.new_context(viewport={'width':w,'height':H});g=await c.new_page();g.on('pageerror',lambda e:er.append(f'{w}{K} '+str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' and 'ERR_' not in m.text else None)
-            await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(E[K])));await g.goto('file:///home/claude/mgsc/web/teste.html',wait_until='domcontentloaded');await g.wait_for_timeout(500)
+            await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(E[K])));await g.goto('file://'+__import__('os').path.abspath('web/teste.html'),wait_until='domcontentloaded');await g.wait_for_timeout(500)
             await g.evaluate("document.querySelector('.start [data-a=jogar]')?.click()");await g.wait_for_timeout(250);ev=lambda s:g.evaluate("s=>__ev(s)",s);await ev('spd=0')
             async def foto(n,alto=False):
                 await g.wait_for_timeout(120);ov=await g.evaluate(OV)

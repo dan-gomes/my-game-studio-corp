@@ -10,4 +10,6 @@ G.tick=s=>{const r=t0(s);for(const p of s.pend){if(G.autoOk(s,p))continue;const 
 const orig=run;const fim=S.week+48*N;while(S.week<fim&&!S.over&&S.cid){if(S.cash<5e7)S.cash=2e8;const w=S.week;
  // a direção responde o que o cheater responderia
  orig(S,.8,S.week+1);if(S.week===w)break}
-const an_=N,tot=Object.values(an).reduce((a,l)=>a+l.length,0);console.log('jeito',['tudo','só o importante','quase nada'][J],CH?'com cheater':'','| por ano:',Object.entries(an).sort((a,b)=>b[1].length-a[1].length).map(([k,l])=>k+' '+(l.length/an_).toFixed(1)).join(', '),'| total',(tot/an_).toFixed(1),'| guardado no sino',(gu/an_).toFixed(1));console.log(Object.entries(tx).sort((a,b)=>b[1]-a[1]).slice(0,22).map(x=>x.join(':')).join(' '));console.log(er?er+' ERROS':'TUDO CERTO');process.exitCode=er?1:0;
+const an_=N,tot=Object.values(an).reduce((a,l)=>a+l.length,0);console.log('jeito',['tudo','só o importante','quase nada'][J],CH?'com cheater':'','| por ano:',Object.entries(an).sort((a,b)=>b[1].length-a[1].length).map(([k,l])=>k+' '+(l.length/an_).toFixed(1)).join(', '),'| total',(tot/an_).toFixed(1),'| guardado no sino',(gu/an_).toFixed(1));console.log(Object.entries(tx).sort((a,b)=>b[1]-a[1]).slice(0,22).map(x=>x.join(':')).join(' '));// o limite que nasceu da reclamação de quem jogou: no jeito normal, o jogo não pode interromper mais do que isso por ano
+if(J===1&&!CH&&tot/an_>45)bad('avisos demais por ano: '+(tot/an_).toFixed(1));
+console.log(er?er+' ERROS':'TUDO CERTO');process.exitCode=er?1:0;

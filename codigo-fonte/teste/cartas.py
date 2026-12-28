@@ -8,7 +8,7 @@ async def main():
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);er=[]
         for w in WS:
             c=await b.new_context(viewport={'width':w,'height':800 if w<900 else 760},device_scale_factor=1);g=await c.new_page();g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else None)
-            await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(E[K])));await g.goto('file:///home/claude/mgsc/web/teste.html',wait_until='domcontentloaded');await g.wait_for_timeout(700)
+            await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(E[K])));await g.goto('file://'+__import__('os').path.abspath('web/teste.html'),wait_until='domcontentloaded');await g.wait_for_timeout(700)
             await g.evaluate("document.querySelector('.start [data-a=jogar]')?.click()");await g.wait_for_timeout(300);await g.evaluate("__ev('spd=0')")
             await g.evaluate("__ev('correio()')");await g.wait_for_timeout(900);await g.screenshot(path=f'teste/cx{w}_lista.png')
             ids=await g.evaluate("__ev('S.cx.l.map(l=>[l.i,l.k,l.pa,l.an])')")

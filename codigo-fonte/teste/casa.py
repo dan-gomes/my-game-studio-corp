@@ -8,7 +8,7 @@ async def main():
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);er=[]
         for W,k in((390,'b'),(1366,'c'),(390,'d'),(390,'a')):
             g=await b.new_page(viewport={'width':W,'height':844 if W<700 else 768});g.on('pageerror',lambda e:er.append(str(e.stack)[:400]));g.on('console',lambda m:er.append('C '+m.text[:300]) if m.type=='error' else None)
-            await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(E[k])));await g.goto('file:///home/claude/mgsc/web/teste.html');await g.wait_for_timeout(300);await g.evaluate("document.querySelector('.start [data-a=jogar]')?.click()");await g.wait_for_timeout(200);await X(g,"spd=0;S.pend=[];if(dlg.open)close();S.vi.dz=[]");await X(g,"document.querySelector('#lug [data-x=vida]').click()")
+            await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(E[k])));await g.goto('file://'+__import__('os').path.abspath('web/teste.html'));await g.wait_for_timeout(300);await g.evaluate("document.querySelector('.start [data-a=jogar]')?.click()");await g.wait_for_timeout(200);await X(g,"spd=0;S.pend=[];if(dlg.open)close();S.vi.dz=[]");await X(g,"document.querySelector('#lug [data-x=vida]').click()")
             im=[];vis=set()
             for i in range(12):
                 await g.wait_for_timeout(1900);vis|=set(await X(g,"[...casaP.values()].map(a=>a.m==='anda'?'anda':a.ac||'parado')"));d=await g.locator('#ch').screenshot(path='/tmp/q.png');im.append(Image.open('/tmp/q.png').convert('RGB'))

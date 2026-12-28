@@ -11,7 +11,7 @@ async def main():
             if not st.get('esc'): continue
             st['pend']=[{'t':'forma','y':2000,'j':['Jogo',7.1,'Bia'],'l':[{'n':'Bia Rosa','f':'abriu a Pitanga','pq':'sonha com isso','look':st['staff'][0]['look'],'A':4}]}]
             c=await b.new_context(viewport={'width':390,'height':844},has_touch=True);g=await c.new_page();g.on('pageerror',lambda e:er.append(str(e.stack)[:500]))
-            await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(st)));await g.goto('file:///home/claude/mgsc/web/teste.html');await g.wait_for_timeout(300);await g.evaluate("document.querySelector('.start [data-a=jogar]')?.click()");await g.wait_for_timeout(400)
+            await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(st)));await g.goto('file://'+__import__('os').path.abspath('web/teste.html'));await g.wait_for_timeout(300);await g.evaluate("document.querySelector('.start [data-a=jogar]')?.click()");await g.wait_for_timeout(400)
             t=await X(g,"dlg.open?dlg.innerText.slice(0,40):''");await X(g,"dlg.querySelector('[data-a=ok]')?.click()");await g.wait_for_timeout(200)
             await X(g,"(()=>{S.cheat=0;S.pend=[];close();onde='estudio';tab='grupo';seg.grupo='escola';paint()})()");ex=await g.locator('#panel [data-a=exv]').count()
             if ex: await X(g,"document.querySelector('#panel [data-a=exv]').click()");await g.wait_for_timeout(100);print(k,repr(t),'ex',ex,repr(await X(g,"dlg.innerText.slice(0,90)")));await X(g,"close()")

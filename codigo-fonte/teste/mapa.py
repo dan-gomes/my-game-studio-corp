@@ -10,7 +10,7 @@ async def main():
         async def pg(st,**k):
             c=await b.new_context(viewport={'width':W,'height':844 if W<700 else 768},has_touch=W<700,device_scale_factor=2 if W<700 else 1);g=await c.new_page();g.set_default_timeout(6000);g.on('pageerror',lambda e:er.append(str(e.stack)[:600]))
             js="if(!sessionStorage.ok){sessionStorage.ok=1;sessionStorage.mu=1;"+''.join(f"sessionStorage.{a}=1;" for a in k)+("localStorage.setItem('estudio-garagem-1',%s)"%json.dumps(json.dumps(st)) if st else '')+"}"
-            await g.add_init_script(js);await g.goto('file:///home/claude/mgsc/web/teste.html',wait_until='domcontentloaded');await g.wait_for_timeout(400);return g
+            await g.add_init_script(js);await g.goto('file://'+__import__('os').path.abspath('web/teste.html'),wait_until='domcontentloaded');await g.wait_for_timeout(400);return g
         J=lambda g,s:X(g,f"(()=>{{const e=document.querySelector(`{s}`);if(!e)throw Error('sem {s}');e.click()}})()")
         n=[0]
         async def foto(g,k,ms=350):

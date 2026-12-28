@@ -9,7 +9,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);er=[]
         c=await b.new_context(viewport={'width':W,'height':844 if W<700 else 768},has_touch=W<700,device_scale_factor=2 if W<700 else 1);g=await c.new_page();g.set_default_timeout(5000);g.on('pageerror',lambda e:er.append(str(e.stack)[:500]));g.on('console',lambda m:er.append('C '+m.text[:300]) if m.type=='error' else None)
-        await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;sessionStorage.amor=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(E['b'])));await g.goto('file:///home/claude/mgsc/web/teste.html',wait_until='domcontentloaded');await g.wait_for_timeout(300);await X(g,"spd=0");await g.evaluate("document.querySelector('.start [data-a=jogar]')?.click()");await g.wait_for_timeout(350);await X(g,"spd=0;upd()")
+        await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;sessionStorage.amor=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(E['b'])));await g.goto('file://'+__import__('os').path.abspath('web/teste.html'),wait_until='domcontentloaded');await g.wait_for_timeout(300);await X(g,"spd=0");await g.evaluate("document.querySelector('.start [data-a=jogar]')?.click()");await g.wait_for_timeout(350);await X(g,"spd=0;upd()")
         async def foto(k,esp=350):
             o=await X(g,OV);await g.wait_for_timeout(esp);h=await X(g,"dlg.open?[dlg.scrollHeight,dlg.clientHeight]:0");print(k,o or 'ok',h);await g.screenshot(path=f'{P}{k}.png')
         J=lambda s:X(g,f"(()=>{{const e=document.querySelector(`{s}`);if(!e)throw Error('sem {s}');e.click()}})()")

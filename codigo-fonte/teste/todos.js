@@ -1,0 +1,6 @@
+// roda os testes de regras, sem navegador, e resume. uso: node teste/todos.js (depois de python3 src/montar.py)
+const{spawnSync}=require('child_process'),fs=require('fs'),path=require('path');process.chdir(path.join(__dirname,'..'));
+if(!fs.existsSync('web/logic.js')){console.log('Falta montar o jogo: python3 src/montar.py');process.exit(1)}
+const L=[['semente','','a mesma palavra gera sempre o mesmo mapa'],['avisos','8','o jogo não interrompe demais quem joga'],['estudio52','2','salas, equipes, motor e cartas'],['escola','','escola, formaturas e ONGs'],['grupo','2','estúdios de bots, revistas e negócios'],['rumo','10','profissões, crimes e mudança de país'],['amor','10','vida amorosa de ponta a ponta'],['vida','6','salário, família, saúde e herdeiros'],['textos','','nenhum texto quebrado em partidas inteiras']];
+let ruins=0;for(const[n,a,d]of L){const t=Date.now(),r=spawnSync('node',['teste/'+n+'.js',...(a?[a]:[])],{encoding:'utf8',maxBuffer:1<<28}),ok=r.status===0&&!/^ERRO|\d+ ERROS/m.test(r.stdout);if(!ok){ruins++;console.log(r.stdout.slice(-1500),r.stderr.slice(-1500))}console.log(`${ok?'ok   ':'FALHOU'} ${n.padEnd(10)} ${((Date.now()-t)/1e3).toFixed(0).padStart(4)} s  ${d}`)}
+console.log(ruins?`${ruins} com problema`:'Tudo certo');process.exitCode=ruins?1:0;

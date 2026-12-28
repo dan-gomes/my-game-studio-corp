@@ -8,7 +8,7 @@ async def main():
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);er=[]
         async def pg(st,w,h,onde='estudio'):
             c=await b.new_context(viewport={'width':w,'height':h},has_touch=True,device_scale_factor=2);g=await c.new_page();g.set_default_timeout(5000);g.on('pageerror',lambda e:er.append(str(e)[:300]));g.on('console',lambda m:er.append('C '+m.text[:300]) if m.type=='error' else None)
-            await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(st)));await g.goto('file:///home/claude/mgsc/web/teste.html',wait_until='domcontentloaded');await g.wait_for_timeout(300);await g.evaluate("document.querySelector('.start [data-a=jogar]')?.click()");await g.wait_for_timeout(100);await g.click('[data-a=spd][data-x="0"]')
+            await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(st)));await g.goto('file://'+__import__('os').path.abspath('web/teste.html'),wait_until='domcontentloaded');await g.wait_for_timeout(300);await g.evaluate("document.querySelector('.start [data-a=jogar]')?.click()");await g.wait_for_timeout(100);await g.click('[data-a=spd][data-x="0"]')
             if onde=='cidade': await g.click('#lug [data-x=cidade]');await g.wait_for_timeout(500)
             return g
         W=int(sys.argv[1]) if len(sys.argv)>1 else 390;n=[0]

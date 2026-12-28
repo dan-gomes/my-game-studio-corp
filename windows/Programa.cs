@@ -361,10 +361,12 @@ addEventListener('keydown',e=>{if(e.key==='F11'||e.altKey&&e.key==='Enter'){e.pr
 
         private void ErroArquivo(Exception erro) => MessageBox.Show(this, "Não deu para usar esse arquivo.\n\n" + erro.Message, Programa.Nome, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
-        /// <summary>O único endereço de fora que o jogo abre é o do YouTube, no navegador do jogador.</summary>
+        /// <summary>Só abrem no navegador os trailers no YouTube, o código no GitHub e o perfil de quem criou.</summary>
+        private static readonly string[] Fora = { "www.youtube.com", "github.com", "www.linkedin.com", "developer.microsoft.com" };
+
         private static void AbrirFora(string endereco)
         {
-            if (!Uri.TryCreate(endereco, UriKind.Absolute, out Uri u) || u.Scheme != "https" || u.Host != "www.youtube.com" && u.Host != "developer.microsoft.com") return;
+            if (!Uri.TryCreate(endereco, UriKind.Absolute, out Uri u) || u.Scheme != "https" || Array.IndexOf(Fora, u.Host) < 0) return;
             try { Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true }); }
             catch (System.ComponentModel.Win32Exception) { }
         }

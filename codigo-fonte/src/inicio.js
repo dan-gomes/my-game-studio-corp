@@ -7,9 +7,9 @@ const OFN=['Garagem','Padaria','Andar','Prédio','Campus','Órbita'];
 V.titulo=()=>{const x=S||remote,ant=rd(BKEY),nr=M?.runs?.length;return`<div class="stack">${x?`<div class="li" style="padding:0;border:0">${mTag(marcaDe(x),x.studio,'gd',64)}<div><h2>${esc(x.studio)}</h2><small>${x.marca?.l?esc(x.marca.l)+'<br>':''}${resumo(x)}</small></div></div>
  <button class="b" data-a="jogar">${x.over?'Ver o resultado final':'Continuar'}</button>
  <div class="row"><button class="b q" data-a="nova">Nova empresa</button><button class="b q" data-a="reiniciar" ${S?'':'disabled'}>Reiniciar esta</button></div>${S?'<button class="b q" data-a="marca">Símbolo e sede</button>':''}`
- :`<p>É 1986. Você tem um computador, um sonho e a garagem dos seus pais. Lá fora, Nintendo, Sega e Sony vão mudar o mundo. Dá para entrar nessa história?</p><button class="b" data-a="nova">Criar minha empresa</button>`}
+ :`<p>É 1986. Você tem um computador, um sonho e a garagem dos seus pais. Lá fora, os videogames estão começando a mudar o mundo. Dá para entrar nessa história?</p><button class="b" data-a="nova">Criar minha empresa</button>`}
  ${ant&&ant.id!==S?.id?`<button class="b q op" data-a="desfazer">Voltar para ${esc(ant.studio)}<small>Empresa anterior, ${resumo(ant)}.${S?' Troca de lugar com a atual.':''}</small></button>`:''}
- ${nr?`<button class="b q" data-a="antigas">Empresas que você já teve: ${nr}</button>`:''}<div class="row"><button class="b q" data-a="opcoes">Opções</button><button class="b q" data-a="imp">Trazer de outro aparelho</button></div><small>O progresso é salvo sozinho. Versão ${VERSAO}.</small></div>`};
+ ${nr?`<button class="b q" data-a="antigas">Empresas que você já teve: ${nr}</button>`:''}<div class="row"><button class="b q" data-a="opcoes">Opções</button><button class="b q" data-a="imp">Trazer de outro aparelho</button></div><button class="b q op" data-a="sobre">Sobre e avisos<small>Projeto pessoal, sem ligação com as marcas citadas.</small></button><small>O progresso é salvo sozinho. Versão ${VERSAO}.</small></div>`};
 const passo3=(n,t)=>`<div class="passo" style="grid-template-columns:repeat(${t},1fr)" role="img" aria-label="Passo ${n+1} de ${t}">${Array.from({length:t},(_,i)=>`<i class="${i<=n?'f':''}"></i>`).join('')}</div>`;
 const telaSimbolo=()=>`<div class="row"><h2>Símbolo da empresa</h2><button class="b q fx" style="width:auto" data-a="msort">Sortear</button></div>
  ${T==='marca'?`<label for="nm"><b>Nome da empresa</b></label><input type="text" id="nm" maxlength="24" value="${esc(studioName)}" autocomplete="off">`:''}
@@ -26,6 +26,14 @@ V.criar=()=>`<div class="stack">${passo3(pc,3)}${pc===0?`<h2>Nova empresa</h2><l
 V.marca=()=>{const c=custoObra();return`<div class="stack">${passo3(pc,2)}${pc===0?telaSimbolo():telaSede()}${pc&&c?`<p class="${c>S.cash?'lo-t':''}">A reforma da temática custa ${fm(c)}.${c>S.cash?` Você tem ${fm(S.cash)}.`:''}</p>`:''}<div class="row"><button class="b q" data-a="pvolta">${pc?'Voltar':'Cancelar'}</button><button class="b" data-a="${pc?'msalva':'psegue'}" ${pc&&c>S.cash?'disabled':''}>${pc?'Salvar':'Continuar'}</button></div></div>`};
 const opts=()=>{const sw=(k,n)=>`<button class="b ${O[k]?'on':'q'}" data-a="opt" data-x="${k}" aria-pressed="${!!O[k]}">${n}: ${O[k]?'ligado':'desligado'}</button>`;return`<div class="row">${sw('som','Efeitos')}${sw('mus','Música')}</div><button class="b q op" data-a="optera">Visual: ${O.era==='novo'?'sempre moderno':'muda com a época'}<small>${O.era==='novo'?'Letras e botões atuais, em qualquer ano.':'Começa em 8 bits e evolui até hoje.'}</small></button>`};
 const opcoes=()=>open(`<h2>Opções</h2>${S?colaBtn():''}${opts()}<button class="b" data-a="x">Fechar</button>`);
+/* quem fez, o que é real, o que é inventado e de quem são as marcas */
+const PERFIL='https://www.linkedin.com/in/daniel-sg/',CODIGO='https://github.com/dan-gomes/my-game-studio-corp';
+const sobre=()=>open(`<h2>Sobre este jogo</h2><p>Projeto pessoal e gratuito, sem anúncios. Ideia, regras e direção de Daniel. Código escrito com o Claude, da Anthropic.</p>
+ <div class="card"><h3>As marcas citadas</h3><p>Empresas, consoles e jogos reais aparecem só em texto, para contar a história dos games de 1972 a 2026. As marcas são dos seus donos. Este projeto não tem ligação, patrocínio nem aprovação de nenhuma delas.</p></div>
+ <div class="card"><h3>O que é real</h3><p>As datas, os lançamentos e as vendas marcadas como “na vida real” ou “até hoje”, segundo a Wikipédia em dezembro de 2026.</p></div>
+ <div class="card"><h3>O que é inventado</h3><p>As notas, as febres, os prêmios, as vendas da semana, os estúdios rivais, todas as pessoas e tudo o que acontece a partir de 2027.</p></div>
+ <a class="b q" target="_blank" rel="noopener" href="${CODIGO}">Ver o código no GitHub</a><a class="b q" target="_blank" rel="noopener" href="${PERFIL}">Falar com Daniel no LinkedIn</a><button class="b" data-a="x">Fechar</button>
+ <small>Achou um erro ou representa uma das marcas? Avise pelo LinkedIn. As letras usadas têm licença OFL ou Apache, e os textos das licenças acompanham o código.</small>`);
 const VKEY='estudio-garagem-vistos';
 /* o que você já viu em outras partidas aparece menos na próxima */
 function guardaVis(){if(!S?.vs)return;const v=rd(VKEY)||{n:0,l:{}};for(const k in S.vs)v.l[k]=S.nr??v.n;v.n=Math.max(v.n,S.nr??0);wr(VKEY,v)}
@@ -49,5 +57,5 @@ const INI={
  reinicia2(){sfx('award');abrir(S.studio,S.mode||'classico',marcaDe(S))},
  desfazer(){if(duas())return;const a=rd(BKEY);if(!a)return;const b=feitos()?S:null;keep();S=G.up(a);wr(BKEY,b);remote=null;canSync=!!ref;store();ir('titulo');toast(`${S.studio} está de volta.`)},
  antigas(){open(`<h2>Empresas que você já teve</h2><div>${M.runs.map((r,i)=>`<div class="li"><b class="pos num">${i+1}</b><div><h3>${esc(r.studio)}</h3><small>${MODE[r.mode]?.n||'Clássico'}${r.cola?' com cola':''}, até ${r.y}. ${r.best?`Melhor jogo: ${esc(r.best.n)}, ${d1(r.best.s)}`:''}</small></div><b class="fx num">${r.pts.toLocaleString('pt-BR')}</b></div>`).join('')}</div><button class="b" data-a="x">Fechar</button>`)},
- opcoes(){opcoes()},fora(){fora=!fora;bgKey='';paint()},vista(){if(fora)fora=false;else O.vista={cima:S&&!S.sem?'salas':'lado',salas:'lado',lado:'cima'}[O.vista]||'cima';wr(OKEY,O);bgKey='';paint()}};
+ opcoes(){opcoes()},sobre(){sobre()},fora(){fora=!fora;bgKey='';paint()},vista(){if(fora)fora=false;else O.vista={cima:S&&!S.sem?'salas':'lado',salas:'lado',lado:'cima'}[O.vista]||'cima';wr(OKEY,O);bgKey='';paint()}};
 const pick2=a=>a[Math.floor(Math.random()*a.length)],lerMarca=()=>{if($('sem'))semMu=$('sem').value;if($('nm'))studioName=$('nm').value;if($('lema')&&B)B.l=$('lema').value};

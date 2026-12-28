@@ -1,0 +1,40 @@
+name: Colocar o jogo no ar
+
+# só funciona com o repositório público e com Settings > Pages > Source: GitHub Actions.
+# enquanto o repositório for privado, este fluxo não faz nada.
+on:
+  push:
+    branches: [main]
+    paths: ['codigo-fonte/**', 'vitrine/**', '.github/workflows/pagina.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pagina
+  cancel-in-progress: true
+
+jobs:
+  pagina:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.no_ar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install --quiet fonttools
+      - name: Montar o jogo e a página
+        run: |
+          cd codigo-fonte
+          python3 src/montar.py
+          python3 src/site.py
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: codigo-fonte/web/site
+      - id: no_ar
+        uses: actions/deploy-pages@v5

@@ -5,7 +5,7 @@ E=json.load(open('teste/v3.json'));W=int(sys.argv[1])
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page(viewport={'width':W,'height':850 if W<900 else 768},device_scale_factor=2 if W<900 else 1);er=[];g.on('pageerror',lambda e:er.append(str(e.stack)[:500]))
     d=E['d'];d=d if isinstance(d,str) else json.dumps(d)
-    g.add_init_script("localStorage.setItem('estudio-garagem-1',%s)"%json.dumps(d));g.goto('file:///home/claude/mgsc/web/teste.html');g.wait_for_timeout(500)
+    g.add_init_script("localStorage.setItem('estudio-garagem-1',%s)"%json.dumps(d));g.goto('file://'+__import__('os').path.abspath('web/teste.html'));g.wait_for_timeout(500)
     ev=lambda s:g.evaluate("s=>__ev(s)",s)
     ini=g.query_selector('[data-a=cont]')
     if ini:ini.click();g.wait_for_timeout(400)

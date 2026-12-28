@@ -36,6 +36,6 @@ if os.path.isdir(APP):
     os.makedirs(APP+'licencas',exist_ok=True);import re
     a=re.sub(r'<meta name="claude:search"[^>]*>\n','',open('web/index.html',encoding='utf8').read())
     aviso='<script>try{new Function("a?.b??1")}catch(e){document.body.innerHTML=\'<p style="padding:32px;color:#fff;font-size:18px">Atualize o app Android System WebView na Play Store para jogar.</p>\'}</script>'
-    a=a.replace('class="b" target="_blank" rel="noopener" href=','class="b" href=');a=a.replace('<script id="logic">',aviso+'\n<script id="logic">',1);open(APP+'index.html','w',encoding='utf8').write(a)
+    a=a.replace(' target="_blank" rel="noopener" href=',' href=');a=a.replace('<script id="logic">',aviso+'\n<script id="logic">',1);open(APP+'index.html','w',encoding='utf8').write(a)
     for n in [n for n in os.listdir('fontes') if n.endswith('.txt')]: open(APP+'licencas/'+n,'w').write(open('fontes/'+n).read())
     print('app',os.path.getsize(APP+'index.html')//1024,'KB')

@@ -1,12 +1,14 @@
 # My Game Studio Corp para Android e Windows
 
-> **Versão de validação, com nomes reais.** Esta versão cita empresas, consoles e jogos de verdade, só em texto. Instale direto no celular ou use com o seu grupo de teste, e não envie para a Play Store aberta ao público: a loja não aceita marcas de outras empresas sem autorização. Se um dia for publicar, troque os nomes em `codigo-fonte/src/mercado_mundial.js` e monte de novo.
+> **Este é o guia técnico.** A apresentação do projeto está em [README.md](README.md).
+
+> **Nomes reais.** O jogo cita empresas, consoles e jogos de verdade, só em texto, para contar a história dos games. É um projeto pessoal e gratuito, sem ligação com as marcas. Por isso, ele não vai para a Play Store nem para nenhuma loja: elas têm regras próprias sobre marcas de terceiros. Para uma versão sem nomes reais, troque os textos em `codigo-fonte/src/mercado_mundial.js` e na lista de sucessos de `codigo-fonte/src/futuro.js`, e monte de novo.
 
 O jogo inteiro está em `app/src/main/assets/index.html`. O resto é o app que abre esse arquivo, guarda o progresso no aparelho e cuida do botão voltar, das bordas da tela e do exportar e importar.
 
 - Identificador: `com.gamesdani.mygamestudiocorp`. **Depois do primeiro envio para a Play Store ele não muda mais.** Se quiser outro, troque agora em `app/build.gradle.kts`, na linha `applicationId`.
 - Android 7 ou mais novo (`minSdk 24`), com alvo no Android 16 (`targetSdk 36`), que a Play Store exige desde agosto de 2026.
-- Nenhuma permissão, nem internet. O botão **Ver o trailer** abre o YouTube fora do jogo.
+- Nenhuma permissão, nem internet. Só três endereços abrem fora do jogo: os trailers no YouTube, este código no GitHub e o LinkedIn de quem criou.
 
 ## Caminho 1: pelo computador, com o Android Studio
 
@@ -16,7 +18,7 @@ O jogo inteiro está em `app/src/main/assets/index.html`. O resto é o app que a
 
 ## Caminho 2: só pelo celular ou navegador, com o GitHub
 
-1. Crie um repositório **privado** no GitHub e envie todos os arquivos desta pasta, inclusive a pasta `.github`. O ramo principal precisa se chamar `main`.
+1. Crie um repositório no GitHub e envie todos os arquivos desta pasta, inclusive a pasta `.github`. O ramo principal precisa se chamar `main`.
 2. Abra a aba **Actions**. O fluxo **Montar o app** roda sozinho a cada envio.
 3. No fim, troque o ramo de `main` para `instalador` na página do repositório, abra **My-Game-Studio-Corp.apk** e baixe. Toque no arquivo para instalar.
 4. Para atualizar, instale a versão nova por cima da antiga, sem desinstalar. O progresso continua.
@@ -96,6 +98,7 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `src/capas.js`: símbolos dos temas e desenho das capas
 - `src/telas.js`, `src/telas2.js`, `src/acoes.js`, `src/head.html`: telas, botões e visual
 - `src/cena.js`, `src/tv.js`, `src/som.js`: desenho do estúdio, TV e som
+- `teste/todos.js`: roda os testes de regras e resume. É o que `npm test` chama, e também o fluxo **Testar as regras**
 - `teste/sim3.js`, `teste/grupo.js`, `teste/cidade.js`: robôs que jogam partidas inteiras para medir o equilíbrio
 - `teste/textos.js`: joga 70 anos e procura textos quebrados
 - `teste/rumo.js`, `teste/tarde.js`, `teste/rumo.py`: vidas inteiras por outros caminhos, estúdio aberto tarde e as telas novas
@@ -109,6 +112,10 @@ O código fica em `codigo-fonte/`, separado em partes:
 - `teste/cenasE.py`, `teste/cenasW.py`, `teste/casa.py`, `teste/expr.py`, `teste/idades.py`: fotografam cenas, casa, expressões e idades
 
 Para montar, com Python e Node: `python3 src/montar.py` dentro de `codigo-fonte`. A página sai em `web/index.html`, e a versão dos apps vai sozinha para `app/src/main/assets/index.html`. As duas são um pouco diferentes: não copie uma por cima da outra. Depois, aumente o `versionCode` em `app/build.gradle.kts` e a `Version` em `windows/MyGameStudioCorp.csproj`.
+
+## Página pública
+
+O fluxo **Colocar o jogo no ar** monta a página com `src/site.py` e a envia para o GitHub Pages. Ele só age com o repositório público e com **Settings > Pages > Source** em **GitHub Actions**. As imagens da apresentação ficam em `vitrine/`.
 
 ## Fontes de letra
 

@@ -1,0 +1,10 @@
+{
+  "name": "my-game-studio-corp",
+  "version": "5.2.1",
+  "private": true,
+  "description": "Jogo de gestão em português, feito dirigindo uma IA",
+  "scripts": {
+    "montar": "python3 src/montar.py",
+    "test": "node teste/todos.js"
+  }
+}

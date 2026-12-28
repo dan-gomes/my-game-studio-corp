@@ -6,7 +6,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);er=[]
         c=await b.new_context(viewport={'width':W,'height':H},has_touch=W<900,device_scale_factor=2);g=await c.new_page();g.on('pageerror',lambda e:er.append(str(e.stack)[:400]));g.on('console',lambda m:er.append('C '+m.text[:300]) if m.type=='error' else None)
-        await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;sessionStorage.v13=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(E['e'])));await g.goto('file:///home/claude/mgsc/web/teste.html',wait_until='domcontentloaded');await g.wait_for_timeout(300)
+        await g.add_init_script("if(!sessionStorage.ok){sessionStorage.ok=1;sessionStorage.v13=1;localStorage.setItem('estudio-garagem-1',%s)}"%json.dumps(json.dumps(E['e'])));await g.goto('file://'+__import__('os').path.abspath('web/teste.html'),wait_until='domcontentloaded');await g.wait_for_timeout(300)
         X=lambda s:g.evaluate('s=>__ev(s)',s);bad=[]
         async def larg(n):
             r=await g.evaluate("()=>[...document.querySelectorAll('#panel,#dlg[open] .stack')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className+e.scrollWidth+'>'+e.clientWidth)")
