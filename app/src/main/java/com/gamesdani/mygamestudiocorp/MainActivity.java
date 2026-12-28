@@ -3,6 +3,7 @@ package com.gamesdani.mygamestudiocorp;
 import android.annotation.TargetApi;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -62,6 +63,10 @@ public class MainActivity extends Activity {
     }
 
     private void abrirJogo() {
+        // Só na montagem de teste: deixa o robô do teste ler a página pelo cabo.
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            WebView.setWebContentsDebuggingEnabled(true);
+        }
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(11, 85, 88));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);

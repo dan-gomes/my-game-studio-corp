@@ -22,8 +22,8 @@ android {
         minSdk = 24
         targetSdk = 36
         // A cada envio novo para a loja, aumente o versionCode em 1.
-        versionCode = 20
-        versionName = "5.3.0"
+        versionCode = 21
+        versionName = "5.3.1"
     }
 
     signingConfigs {

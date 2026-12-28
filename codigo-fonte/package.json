@@ -1,6 +1,6 @@
 {
   "name": "my-game-studio-corp",
-  "version": "5.3.0",
+  "version": "5.3.1",
   "private": true,
   "description": "Jogo de gestão em português e inglês, feito dirigindo uma IA",
   "scripts": {
