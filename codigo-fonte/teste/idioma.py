@@ -1,5 +1,5 @@
 # a escolha do idioma: aparelho, botão, partida que continua, e nenhum erro. uso: idioma.py [largura]
-import asyncio,sys,os
+import asyncio,sys,os,json
 from playwright.async_api import async_playwright
 W=int(sys.argv[1]) if len(sys.argv)>1 else 390;U='file://'+os.path.abspath('web/teste.html');er=[]
 def ok(c,t):
@@ -22,11 +22,27 @@ async def main():
         await X("document.querySelector('[data-a=nova]').click()");await g.fill('#nm','Games Dani');await X("(()=>{for(const a of['psegue','psegue','begin'])document.querySelector('[data-a='+a+']').click()})()");await g.wait_for_timeout(300)
         await X("(()=>{spd=0;S.cash=1e7;for(let k=0;k<200;k++){S.pend=[];G.tick(S)}S.pend=[];close();store();paint()})()");a=await X("JSON.stringify([S.week,S.studio,S.cash,S.id])")
         await X("menu()");await g.wait_for_timeout(200);await g.screenshot(path='/tmp/en/menu_pt.png')
-        async with g.expect_navigation(): await g.click('#dlg [data-a=idi][data-x=en]')
+        sv=json.dumps({**json.loads(await X('JSON.stringify(S)')),'idi':'en'});nav=[];g.on('framenavigated',lambda f:nav.append(f.url));await g.click('#dlg [data-a=idi][data-x=en]')
         await g.wait_for_timeout(600);ok(await X("JSON.stringify([S.week,S.studio,S.cash,S.id])")==a,'a partida continua a mesma '+a);ok(await X('IDI')=='en','trocou para inglês');ok(await X('T')is None,'volta direto para a partida, não para o menu');await g.screenshot(path='/tmp/en/jogo_en.png')
         await X("(()=>{S.cash=1e7;for(let k=0;k<96;k++){S.pend=[];G.tick(S)}S.pend=[];close();store();paint();menu()})()");await g.wait_for_timeout(200);await g.screenshot(path='/tmp/en/menu_en.png')
-        async with g.expect_navigation(): await g.click('#dlg [data-a=idi][data-x=pt]')
-        await g.wait_for_timeout(500);ok(await X('IDI')=='pt' and await X('S.week')==296,'volta para o português na mesma semana');await c.close()
+        await g.click('#dlg [data-a=idi][data-x=pt]')
+        await g.wait_for_timeout(500);ok(await X('IDI')=='pt' and await X('S.week')==296,'volta para o português na mesma semana');ok(nav==[],'a página não recarrega: há aparelhos que recusam')
+        # muitas trocas seguidas: o tempo não acelera, um toque vale por um, e nada da rodada anterior continua vivo
+        async def ritmo():
+            await X("(()=>{close();S.pend=[];S.cash=1e9;spd=2;acc=0;window.__n=0;const t=G.tick;if(!t.c){G.tick=s=>{window.__n++;const r=t(s);s.pend=[];return r};G.tick.c=1}})()");await g.wait_for_timeout(4000);n=await g.evaluate('__n');await X("(()=>{spd=0;S.pend=[];close();paint()})()");return n
+        await ritmo();r1=await ritmo() # a primeira vez passa pelo aviso de época nova
+        for k in range(10):
+            await X("A.idi(IDI==='pt'?'en':'pt')");await g.wait_for_timeout(350)
+        r2=await ritmo();ok(abs(r1-r2)<=1,f'o tempo anda igual depois de dez trocas: {r1} e {r2} semanas');ok(await g.evaluate("document.querySelectorAll('#jogo').length+','+document.querySelectorAll('#app').length+','+document.querySelectorAll('dialog').length")=='1,1,1','a página continua com uma peça de cada')
+        o=await X('O.som');await X("menu()");await X("A.opcoes()");await g.wait_for_timeout(200);await g.click('#dlg [data-a=opt][data-x=som]');await g.wait_for_timeout(150);ok(await X('O.som')!=o,'um toque vale por um');await g.keyboard.press('Escape');await g.wait_for_timeout(200)
+        for k in ['som']: await X("(O.som=1,close(),onde='estudio',tab='team',paint())")
+        await X("A.idi(IDI==='pt'?'en':'pt')");await g.wait_for_timeout(400);ok(await X('tab')=='team','volta para a mesma aba');await c.close()
+        # aparelho que não deixa guardar nada: a troca vale na hora mesmo assim
+        SEM="Object.defineProperty(window,'localStorage',{get(){throw new DOMException('bloqueado','SecurityError')}});Object.defineProperty(window,'sessionStorage',{value:{vida:1,mu:1}});"
+        c,g=await nova('pt-BR',U,SEM);await g.click('#panel [data-a=idi][data-x=en]');await g.wait_for_timeout(500);ok('Start my company' in await tx(g) and await g.get_attribute('#panel [data-a=idi][data-x=en]','aria-pressed')=='true','troca sem armazenamento');await c.close()
+        # partida em inglês só na conta: o aparelho novo, em português, abre em inglês
+        NUV=SEM+"window.claude={use:async n=>n==='user'?{id:async()=>'eu'}:{doc:c=>({get:async()=>({exists:c.endsWith('/save'),metadata:{},data:()=>window.__salvo}),set:async()=>{}})}};window.__salvo=JSON.parse("+__import__('json').dumps(sv)+");"
+        c,g=await nova('pt-BR',U,NUV);await g.wait_for_timeout(900);ok('Games Dani' in await tx(g) and 'Continue' in await tx(g),'a partida da conta traz o idioma dela');await g.click('#panel [data-a=idi][data-x=pt]');await g.wait_for_timeout(900);ok('Continuar' in await tx(g),'e a escolha da pessoa vale mais');await c.close()
         # quem começa em inglês, sem escolher nada, volta em inglês
         c,g=await nova('en-US');X=lambda s:g.evaluate('s=>__ev(s)',s);await X("document.querySelector('[data-a=nova]').click()");await g.fill('#nm','Games Dani');await X("(()=>{for(const a of['psegue','psegue','begin'])document.querySelector('[data-a='+a+']').click()})()");await g.wait_for_timeout(300);await X("store()");await g.reload();await g.wait_for_timeout(500);ok(await g.evaluate('IDI')=='en' and 'Continue' in await tx(g),'quem começou em inglês reabre em inglês');await c.close()
         # quem já jogava, em um aparelho em inglês, não troca de idioma sozinho

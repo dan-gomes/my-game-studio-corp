@@ -12,6 +12,7 @@ permissions:
 jobs:
   montar:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     env:
       TEM_CHAVE: ${{ secrets.CHAVE_BASE64 != '' }}
     steps:
@@ -20,6 +21,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
 
       - name: App de teste (APK para instalar direto no celular)
         run: ./gradlew assembleDebug --no-daemon
@@ -32,10 +36,38 @@ jobs:
           "$F/apksigner" verify --print-certs "$APK" | grep -E "DN|SHA-256"
           unzip -p "$APK" assets/index.html | cmp - app/src/main/assets/index.html && echo "O jogo dentro do APK é o mesmo do projeto"
 
+      - name: Ligar o emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          IMG="system-images;android-34;google_apis;x86_64"
+          yes | sdkmanager --install emulator platform-tools "$IMG" > /dev/null
+          echo no | avdmanager create avd -n celular -k "$IMG" -d pixel_6
+          nohup emulator -avd celular -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 -gpu swiftshader_indirect -change-locale pt-BR > emulador.txt 2>&1 &
+          timeout 120 adb wait-for-device || { cat emulador.txt; exit 1; }
+          timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done' || { tail -40 emulador.txt; exit 1; }
+          # na primeira vez o sistema ainda reinicia peças: espera ele ficar de pé por um minuto seguido
+          n=0; for i in $(seq 1 60); do if adb shell pidof system_server > agora.txt 2>/dev/null && adb shell pm path android > /dev/null 2>&1 && cmp -s agora.txt antes.txt; then n=$((n+1)); else n=0; fi; cp agora.txt antes.txt; [ $n -ge 12 ] && break; sleep 5; done
+          echo "sistema pronto depois de $i voltas"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+      - name: Abrir e jogar no Android
+        timeout-minutes: 8
+        run: |
+          for i in 1 2 3 4 5; do adb install -r app/build/outputs/apk/debug/*.apk && break; sleep 10; done
+          node app/teste/celular.mjs fotos
       - uses: actions/upload-artifact@v7
         with:
           name: app-de-teste
           path: app/build/outputs/apk/debug/*.apk
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: fotos-do-android
+          path: fotos
+          if-no-files-found: ignore
 
       - name: Guardar o instalador no ramo "instalador"
         env:

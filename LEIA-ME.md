@@ -54,7 +54,11 @@ Quando um texto em português muda ou nasce, `montar.py` avisa o que ficou sem t
 3. `node guarda.js vida arquivo.txt 0` confere e guarda
 4. `node limpa.js` tira as traduções que não são mais usadas
 
+A troca não recarrega a página, porque o app de Android recusa: o jogo recomeça no outro idioma com a mesma partida.
+
 Para conferir: `python3 teste/idioma.py` troca de idioma no navegador, `python3 teste/ingles.py 1 600` aperta botões ao acaso em inglês, e `node -r ./teste/ingles.js teste/vida.js` roda qualquer teste de regras em inglês e mostra o português que sobrou.
+
+`node app/teste/celular.mjs fotos` faz a conferência no app de Android, em um emulador ou em um aparelho com depuração USB: abre, troca o idioma tocando na tela, cria uma empresa, fecha, abre de novo e fotografa cada passo. A montagem no GitHub roda esse teste antes de guardar o instalador.
 
 ## Mudar o jogo
 
