@@ -1,3 +1,5 @@
+**🇧🇷 Português** · [🇺🇸 English](README.en.md)
+
 # My Game Studio Corp
 
 **Um jogo de gestão em português, feito dirigindo uma IA do primeiro ao último arquivo.**
@@ -7,7 +9,7 @@ Você começa numa garagem em 1986, cria jogos por décadas, funda uma cidade e 
 
 ### [▶ Jogar agora no navegador](https://dan-gomes.github.io/my-game-studio-corp/)
 
-[Android](https://github.com/dan-gomes/my-game-studio-corp/blob/instalador/My-Game-Studio-Corp.apk) · [Windows](https://github.com/dan-gomes/my-game-studio-corp/blob/instalador-windows/My-Game-Studio-Corp.exe) · [English](README.en.md) · [Falar comigo no LinkedIn](https://www.linkedin.com/in/daniel-sg/)
+[Android](https://github.com/dan-gomes/my-game-studio-corp/blob/instalador/My-Game-Studio-Corp.apk) · [Windows](https://github.com/dan-gomes/my-game-studio-corp/blob/instalador-windows/My-Game-Studio-Corp.exe) · [Falar comigo no LinkedIn](https://www.linkedin.com/in/daniel-sg/)
 
 ![Testes](https://github.com/dan-gomes/my-game-studio-corp/actions/workflows/testes.yml/badge.svg) ![Android](https://github.com/dan-gomes/my-game-studio-corp/actions/workflows/android.yml/badge.svg) ![Windows](https://github.com/dan-gomes/my-game-studio-corp/actions/workflows/windows.yml/badge.svg)
 

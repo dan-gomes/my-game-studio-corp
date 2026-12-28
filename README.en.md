@@ -1,3 +1,5 @@
+[🇧🇷 Português](README.md) · **🇺🇸 English**
+
 # My Game Studio Corp
 
 **A management game in Brazilian Portuguese, built by directing an AI from the first file to the last.**
@@ -7,7 +9,7 @@ You start in a garage in 1986, make games for decades, found a city, and still h
 
 ### [▶ Play in the browser](https://dan-gomes.github.io/my-game-studio-corp/)
 
-[Android](https://github.com/dan-gomes/my-game-studio-corp/blob/instalador/My-Game-Studio-Corp.apk) · [Windows](https://github.com/dan-gomes/my-game-studio-corp/blob/instalador-windows/My-Game-Studio-Corp.exe) · [Português](README.md) · [Talk to me on LinkedIn](https://www.linkedin.com/in/daniel-sg/)
+[Android](https://github.com/dan-gomes/my-game-studio-corp/blob/instalador/My-Game-Studio-Corp.apk) · [Windows](https://github.com/dan-gomes/my-game-studio-corp/blob/instalador-windows/My-Game-Studio-Corp.exe) · [Talk to me on LinkedIn](https://www.linkedin.com/in/daniel-sg/)
 
 The game itself is in Portuguese only.
 
